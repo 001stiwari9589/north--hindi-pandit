@@ -1,5 +1,35 @@
 [
   {
+    "id": "google-real-naveendevriyal",
+    "name": "Naveen Devriyal",
+    "loc": "Hyderabad",
+    "puja": "Satyanarayan Katha & Hawan",
+    "tradition": "Kashi Vedic Vidhi",
+    "rating": 5,
+    "text": "We had a wonderful experience with the pandit ji from North Hindi Pandit. We booked him through their website for Satyanarayan Katha, and everything was arranged perfectly. Pandit ji was very knowledgeable, polite, and performed the puja with great devotion and proper rituals. He explained everything clearly and made the entire experience peaceful and spiritually fulfilling. We are very satisfied with the service and truly appreciate his dedication and professionalism. Highly recommended to anyone looking for a genuine and experienced pandit ji. 🙏",
+    "color": "#4E0A17",
+    "source": "Google Review",
+    "verified": true,
+    "date": "5 days ago",
+    "badge": "Verified Devotee",
+    "photos": []
+  },
+  {
+    "id": "google-real-raushanyadav",
+    "name": "Raushan yadav",
+    "loc": "Hyderabad",
+    "puja": "Vedic Puja & Hawan Services",
+    "tradition": "North Indian Parampara",
+    "rating": 5,
+    "text": "We had a wonderful experience with the Naamkaran Pooja. Pandit Ji performed all the rituals with great dedication, devotion, and perfection. He explained everything clearly and conducted the entire pooja very smoothly and peacefully.\nWe are truly satisfied and grateful for his excellent service, positive attitude, and spiritual guidance. Everything was beautifully arranged and performed according to the traditions.\nHighly recommended! Thank you, Pandit Ji, for making our special occasion so memorable. 🙏❤️",
+    "color": "#991B1B",
+    "source": "Google Review",
+    "verified": true,
+    "date": "6 days ago",
+    "badge": "Verified Devotee",
+    "photos": []
+  },
+  {
     "id": "google-real-sonukumarsonukumar",
     "name": "sonu kumar sonu kumar",
     "loc": "Hyderabad",
