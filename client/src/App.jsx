@@ -92,15 +92,26 @@ export default function App() {
       setShowContactPage(isCon);
       setShowAboutPage(isAbt);
 
-      // Dynamic SEO Title Updates
+      // Dynamic SEO Title, Description & Canonical Updates
+      const canonicalLink = document.querySelector('link[rel="canonical"]');
+      const metaDesc = document.querySelector('meta[name="description"]');
+
       if (isAbt) {
-        document.title = "About Us | Banarasi & North Indian Hindi Pandit in Hyderabad";
+        document.title = "About Us | North Indian Hindi Pandit in Hyderabad";
+        if (canonicalLink) canonicalLink.setAttribute('href', 'https://www.northhindipandit.in/about');
+        if (metaDesc) metaDesc.setAttribute('content', 'Learn about our 20+ yrs experienced Varanasi & Ayodhya Vedic Pandits in Hyderabad & Secunderabad. Authentic Hindi Puja & pure Samagri.');
       } else if (isCon) {
-        document.title = "Contact Us | North Indian Hindi Pandit Helpline Hyderabad";
+        document.title = "Contact Us | North Indian Hindi Pandit in Hyderabad";
+        if (canonicalLink) canonicalLink.setAttribute('href', 'https://www.northhindipandit.in/contact');
+        if (metaDesc) metaDesc.setAttribute('content', 'Contact our senior North Indian Hindi Pandits in Hyderabad for Shubh Muhurat, Grihapravesh, Satyanarayan Puja & Hawan. Call +91 91830 89880.');
       } else if (isRev) {
-        document.title = "Devotee Experiences & Reviews | North Hindi Pandit Hyderabad";
+        document.title = "Devotee Reviews | North Indian Hindi Pandit Hyderabad";
+        if (canonicalLink) canonicalLink.setAttribute('href', 'https://www.northhindipandit.in/review');
+        if (metaDesc) metaDesc.setAttribute('content', 'Read verified 5-star devotee reviews for our North Indian Hindi Pandits in Hyderabad across Grihapravesh, Satyanarayan Katha & Rudrabhishek.');
       } else {
-        document.title = "Pandit Ji Near Me | Best North Indian Hindi Pandit in Hyderabad & Secunderabad";
+        document.title = "North Indian Hindi Pandit in Hyderabad | Vedic Puja & Hawan";
+        if (canonicalLink) canonicalLink.setAttribute('href', 'https://www.northhindipandit.in/');
+        if (metaDesc) metaDesc.setAttribute('content', 'Book 20+ yrs experienced North Indian Hindi Pandits in Hyderabad for Grihapravesh, Satyanarayan & Hawan with pure Samagri. Call +91 91830 89880.');
       }
 
       if (window.location.hash === '#admin' || window.location.search.includes('admin=true')) {

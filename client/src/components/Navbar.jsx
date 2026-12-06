@@ -187,8 +187,8 @@ export default function Navbar({ onOpenBooking, onOpenAdmin, onOpenContact, onOp
           {/* Desktop Navigation Links */}
           <nav className="header-nav">
             <a href="#services" onClick={() => { if (onGoHome) onGoHome(); }}>{t.navServices}</a>
-            <a href="#about" onClick={(e) => { e.preventDefault(); if (onOpenAbout) onOpenAbout(); }}>{t.navAbout || 'About Us'}</a>
-            <a href="#contact" onClick={(e) => { e.preventDefault(); if (onOpenContact) onOpenContact(); }}>{t.navContact || 'Contact Us'}</a>
+            <a href="/about" onClick={(e) => { e.preventDefault(); if (onOpenAbout) onOpenAbout(); }}>{t.navAbout || 'About Us'}</a>
+            <a href="/contact" onClick={(e) => { e.preventDefault(); if (onOpenContact) onOpenContact(); }}>{t.navContact || 'Contact Us'}</a>
             <a href="#team" onClick={() => { if (onGoHome) onGoHome(); }}>{t.navPandits}</a>
             <a href="#testimonials" onClick={() => { if (onGoHome) onGoHome(); }}>{t.navReviews}</a>
             <a href="#coverage" onClick={() => { if (onGoHome) onGoHome(); }}>{t.navCoverage}</a>
@@ -258,7 +258,7 @@ export default function Navbar({ onOpenBooking, onOpenAdmin, onOpenContact, onOp
             <span>→</span>
           </a>
           <a
-            href="#about"
+            href="/about"
             className="mobile-nav-link"
             onClick={(e) => {
               e.preventDefault();
@@ -270,7 +270,7 @@ export default function Navbar({ onOpenBooking, onOpenAdmin, onOpenContact, onOp
             <span>→</span>
           </a>
           <a
-            href="#contact"
+            href="/contact"
             className="mobile-nav-link"
             onClick={(e) => {
               e.preventDefault();

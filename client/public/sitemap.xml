@@ -4,7 +4,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://www.northhindipandit.in/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -16,7 +16,7 @@
   <!-- About Us -->
   <url>
     <loc>https://www.northhindipandit.in/about</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -24,7 +24,7 @@
   <!-- Contact Us -->
   <url>
     <loc>https://www.northhindipandit.in/contact</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -32,7 +32,7 @@
   <!-- Devotee Reviews -->
   <url>
     <loc>https://www.northhindipandit.in/review</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>

@@ -183,11 +183,11 @@ export default function Footer({ onOpenBooking, currentLang = 'en' }) {
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: '14px', lineHeight: '2.1', color: 'rgba(255, 255, 255, 0.75)' }}>
             <li>
               <a
-                href="/griha-pravesh-puja-in-hyderabad"
+                href="#services"
                 onClick={(e) => {
                   e.preventDefault();
-                  window.history.pushState(null, '', '/griha-pravesh-puja-in-hyderabad');
-                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  const el = document.getElementById('services');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
                 style={{ color: 'inherit', textDecoration: 'none' }}
                 onMouseOver={(e) => (e.target.style.color = '#F59E0B')}
@@ -198,11 +198,11 @@ export default function Footer({ onOpenBooking, currentLang = 'en' }) {
             </li>
             <li>
               <a
-                href="/satyanarayan-puja-in-hyderabad"
+                href="#services"
                 onClick={(e) => {
                   e.preventDefault();
-                  window.history.pushState(null, '', '/satyanarayan-puja-in-hyderabad');
-                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  const el = document.getElementById('services');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
                 style={{ color: 'inherit', textDecoration: 'none' }}
                 onMouseOver={(e) => (e.target.style.color = '#F59E0B')}
@@ -213,11 +213,11 @@ export default function Footer({ onOpenBooking, currentLang = 'en' }) {
             </li>
             <li>
               <a
-                href="/rudrabhishek-puja-in-hyderabad"
+                href="#services"
                 onClick={(e) => {
                   e.preventDefault();
-                  window.history.pushState(null, '', '/rudrabhishek-puja-in-hyderabad');
-                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  const el = document.getElementById('services');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
                 style={{ color: 'inherit', textDecoration: 'none' }}
                 onMouseOver={(e) => (e.target.style.color = '#F59E0B')}
@@ -228,11 +228,11 @@ export default function Footer({ onOpenBooking, currentLang = 'en' }) {
             </li>
             <li>
               <a
-                href="/vivah-puja-in-hyderabad"
+                href="#services"
                 onClick={(e) => {
                   e.preventDefault();
-                  window.history.pushState(null, '', '/vivah-puja-in-hyderabad');
-                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  const el = document.getElementById('services');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
                 style={{ color: 'inherit', textDecoration: 'none' }}
                 onMouseOver={(e) => (e.target.style.color = '#F59E0B')}
@@ -243,11 +243,11 @@ export default function Footer({ onOpenBooking, currentLang = 'en' }) {
             </li>
             <li>
               <a
-                href="/vastu-shanti-puja-in-hyderabad"
+                href="#services"
                 onClick={(e) => {
                   e.preventDefault();
-                  window.history.pushState(null, '', '/vastu-shanti-puja-in-hyderabad');
-                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  const el = document.getElementById('services');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
                 style={{ color: 'inherit', textDecoration: 'none' }}
                 onMouseOver={(e) => (e.target.style.color = '#F59E0B')}
@@ -258,17 +258,32 @@ export default function Footer({ onOpenBooking, currentLang = 'en' }) {
             </li>
             <li>
               <a
-                href="/pandit-in-hyderabad"
-                onClick={(e) => {
-                  e.preventDefault();
-                  window.history.pushState(null, '', '/pandit-in-hyderabad');
-                  window.dispatchEvent(new PopStateEvent('popstate'));
-                }}
+                href="/about"
                 style={{ color: 'inherit', textDecoration: 'none' }}
                 onMouseOver={(e) => (e.target.style.color = '#F59E0B')}
                 onMouseOut={(e) => (e.target.style.color = 'inherit')}
               >
-                Best Hindi Pandit in Hyderabad
+                About Our Varanasi Pandits
+              </a>
+            </li>
+            <li>
+              <a
+                href="/contact"
+                style={{ color: 'inherit', textDecoration: 'none' }}
+                onMouseOver={(e) => (e.target.style.color = '#F59E0B')}
+                onMouseOut={(e) => (e.target.style.color = 'inherit')}
+              >
+                Contact &amp; Booking Helpline
+              </a>
+            </li>
+            <li>
+              <a
+                href="/review"
+                style={{ color: 'inherit', textDecoration: 'none' }}
+                onMouseOver={(e) => (e.target.style.color = '#F59E0B')}
+                onMouseOut={(e) => (e.target.style.color = 'inherit')}
+              >
+                Devotee Reviews &amp; Ratings
               </a>
             </li>
           </ul>
