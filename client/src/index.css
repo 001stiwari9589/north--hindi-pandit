@@ -989,16 +989,16 @@ input:-webkit-autofill:focus {
     color: #FFFDF0;
   }
 
-  /* Android Material Dialog: Clean, Spacious White Card with Radio Buttons (Matches Reference Image) */
+  /* Android Material Dialog: Clean, Compact White Card with Radio Buttons */
   .android-dialog-card {
     background: #FFFFFF !important;
     border: 1px solid rgba(0, 0, 0, 0.08) !important;
-    border-radius: 26px !important;
-    width: calc(100% - 20px) !important;
-    max-width: 430px !important;
-    max-height: min(640px, calc(100vh - 110px)) !important;
+    border-radius: 20px !important;
+    width: calc(100% - 32px) !important;
+    max-width: 390px !important;
+    max-height: min(400px, 62vh) !important;
     margin-top: 8px !important;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38), 0 4px 16px rgba(0, 0, 0, 0.14) !important;
     color: #1C1917 !important;
     overflow: hidden !important;
     overscroll-behavior: contain !important;
@@ -1008,9 +1008,9 @@ input:-webkit-autofill:focus {
     background: #FFFFFF !important;
     border-bottom: 1.5px solid #E7E5E4 !important;
     color: #57534E !important;
-    font-size: 16.5px !important;
-    font-weight: 500 !important;
-    padding: 18px 22px 16px 22px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    padding: 13px 18px 12px 18px !important;
     letter-spacing: -0.2px !important;
     text-transform: none !important;
   }
@@ -1019,8 +1019,8 @@ input:-webkit-autofill:focus {
     background: #F5F5F4 !important;
     border: 1px solid #E7E5E4 !important;
     color: #44403C !important;
-    width: 32px !important;
-    height: 32px !important;
+    width: 28px !important;
+    height: 28px !important;
     border-radius: 50% !important;
     transition: all 0.15s ease !important;
   }
@@ -1034,7 +1034,7 @@ input:-webkit-autofill:focus {
 
   .android-dialog-list {
     padding: 2px 0 !important;
-    max-height: min(540px, calc(100vh - 190px)) !important;
+    max-height: min(338px, calc(62vh - 54px)) !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
     overscroll-behavior: contain !important;
@@ -1061,7 +1061,7 @@ input:-webkit-autofill:focus {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
-    padding: 17px 22px !important;
+    padding: 12px 18px !important;
     border-radius: 0 !important;
     border-bottom: 1px solid #E7E5E4 !important;
     background: #FFFFFF !important;
@@ -1082,13 +1082,13 @@ input:-webkit-autofill:focus {
 
   .android-item-text {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 16.5px !important;
+    font-size: 14.5px !important;
     font-weight: 500 !important;
     color: #1C1917 !important;
     letter-spacing: -0.2px !important;
     line-height: 1.35 !important;
     flex: 1 !important;
-    padding-right: 14px !important;
+    padding-right: 12px !important;
     text-align: left !important;
   }
 
@@ -1097,12 +1097,12 @@ input:-webkit-autofill:focus {
     color: #7B1A00 !important;
   }
 
-  /* Android Big Radio Button on Right */
+  /* Android Radio Button on Right */
   .android-radio-circle {
-    width: 24px !important;
-    height: 24px !important;
+    width: 20px !important;
+    height: 20px !important;
     border-radius: 50% !important;
-    border: 2.2px solid #57534E !important;
+    border: 2px solid #57534E !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
