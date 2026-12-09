@@ -120,7 +120,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
       const rect = calendarRef.current.getBoundingClientRect();
       const spaceBelow = window.innerHeight - rect.bottom;
       const spaceAbove = rect.top;
-      const requiredHeight = 390; // estimated calendar height
+      const requiredHeight = 320; // estimated compact calendar height
       if (spaceBelow < requiredHeight && spaceAbove > spaceBelow) {
         setCalOpenUpwards(true);
       } else {
@@ -1063,7 +1063,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                             </button>
                           </div>
 
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 18px 4px' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 14px 2px' }}>
                             <button
                               type="button"
                               className="android-cal-nav-btn"
@@ -1079,7 +1079,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                             >
                               ‹
                             </button>
-                            <strong style={{ fontSize: '15px', color: '#1C1917' }}>
+                            <strong style={{ fontSize: '13.5px', color: '#1C1917' }}>
                               {new Date(calYear, calMonth).toLocaleString('en-IN', { month: 'long', year: 'numeric' })}
                             </strong>
                             <button
