@@ -80,7 +80,6 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
       } else if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
         setDeviceType('ios');
       } else if (window.innerWidth <= 768) {
-        // In mobile viewports if unspecified, default based on touch or Android
         setDeviceType(/iPhone|iPad|iPod/i.test(navigator.platform) ? 'ios' : 'android');
       } else {
         setDeviceType('desktop');
@@ -827,6 +826,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                     className={`custom-select-trigger ${dropdownOpen ? 'is-open' : ''}`}
                     onClick={toggleDropdown}
                     role="button"
+                    aria-expanded={dropdownOpen}
                     tabIndex={0}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
