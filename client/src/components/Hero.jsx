@@ -975,16 +975,23 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                 )}
               </div>
 
-              {/* Field 5: PUJA DATE (Optional) - Native System Picker on iPhone/Desktop, Styled Material Calendar on Android */}
+              {/* Field 5: PUJA DATE - Default Native System Picker on iPhone, Styled Calendar on Android & Laptop */}
               <div className="form-group">
-                <label>{t.labelDate || 'Puja Date (Optional)'}</label>
-                {deviceType === 'android' ? (
+                <label>{t.labelDate || 'Puja Date'}</label>
+                {deviceType === 'ios' ? (
+                  <input
+                    type="date"
+                    min={todayStr}
+                    value={formData.puja_date}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, puja_date: e.target.value }))}
+                    aria-label={t.labelDate || 'Puja Date'}
+                    style={{ fontSize: '16px', colorScheme: 'dark' }}
+                  />
+                ) : (
                   <div className="puja-select-container">
                     <div
                       className={`custom-select-trigger ${calendarOpen ? 'is-open' : ''}`}
-                      onClick={() => {
-                        setCalendarOpen(true);
-                      }}
+                      onClick={() => setCalendarOpen(true)}
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => {
@@ -995,24 +1002,24 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                       }}
                     >
                       <span className="selected-puja-label">
-                        {formData.puja_date || 'Select Puja Date (Optional)'}
+                        {formData.puja_date || 'Select Puja Date'}
                       </span>
                       <Calendar size={17} style={{ opacity: 0.85, flexShrink: 0 }} />
                     </div>
 
                     {calendarOpen && (
-                      <div className="ios-modal-wrapper">
+                      <div className="cal-modal-wrapper">
                         <div
-                          className="ios-modal-backdrop"
+                          className="cal-modal-backdrop"
                           onClick={() => setCalendarOpen(false)}
                           aria-label="Close"
                         />
-                        <div className="ios-modal-card android-dialog-card" role="dialog" aria-modal="true">
-                          <div className="ios-modal-header android-dialog-header">
+                        <div className="cal-dialog-card" role="dialog" aria-modal="true">
+                          <div className="cal-dialog-header">
                             <span>Select Puja Date</span>
                             <button
                               type="button"
-                              className="ios-modal-close-btn"
+                              className="cal-close-btn"
                               onClick={() => setCalendarOpen(false)}
                               aria-label="Close"
                             >
@@ -1112,15 +1119,6 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                       </div>
                     )}
                   </div>
-                ) : (
-                  <input
-                    type="date"
-                    min={todayStr}
-                    value={formData.puja_date}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, puja_date: e.target.value }))}
-                    aria-label={t.labelDate || 'Puja Date'}
-                    style={{ fontSize: '16px', colorScheme: 'dark' }}
-                  />
                 )}
               </div>
 
