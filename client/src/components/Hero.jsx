@@ -820,101 +820,142 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
               <div className={`form-group puja-form-group ${errors.puja_type && touched.puja_type ? 'has-error' : ''}`} ref={dropdownRef}>
                 <label>{t.labelPuja}</label>
 
-                <div className="puja-select-container">
-                  {/* Visible Select Trigger (Royal Maroon & Temple Gold) */}
-                  <div
-                    className={`custom-select-trigger ${dropdownOpen ? 'is-open' : ''}`}
-                    onClick={toggleDropdown}
-                    role="button"
-                    aria-expanded={dropdownOpen}
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        toggleDropdown();
-                      }
-                    }}
-                  >
-                    <span className="selected-puja-label">
-                      {formData.puja_type || t.selectPujaPlaceholder || 'Choose a Vedic Puja...'}
-                    </span>
-                    <ChevronDown
-                      size={18}
-                      className={`dropdown-chevron ${dropdownOpen ? 'chevron-up' : ''}`}
-                    />
-                  </div>
+                <div className="puja-select-container" style={{ position: 'relative' }}>
+                  {deviceType === 'ios' ? (
+                    <>
+                      {/* Visual Trigger (Exact same Royal Maroon & Temple Gold look) */}
+                      <div className="custom-select-trigger" aria-hidden="true">
+                        <span className="selected-puja-label">
+                          {formData.puja_type || t.selectPujaPlaceholder || 'Choose a Vedic Puja...'}
+                        </span>
+                        <ChevronDown size={18} className="dropdown-chevron" />
+                      </div>
 
-                  {/* Dropdown / iPhone Popover Modal */}
-                  {dropdownOpen && (
-                    <div className="ios-modal-wrapper">
-                      {/* Dimmed Blurred Backdrop on Mobile */}
-                      <div
-                        className="ios-modal-backdrop"
-                        onClick={() => setDropdownOpen(false)}
-                        aria-label="Close"
-                      />
-
-                      {/* Modal Card: Android White Dialog vs iPhone/Desktop Royal Burgundy */}
-                      <div
-                        className={`ios-modal-card ${deviceType === 'android' ? 'android-dialog-card' : ''} ${openUpwards ? 'open-upwards' : ''}`}
-                        role="dialog"
-                        aria-modal="true"
+                      {/* Native iOS System <select> (Opens Apple's default picker for iOS 13/14/15/16/18+) */}
+                      <select
+                        aria-label={t.labelPuja || 'Select Puja / Ceremony'}
+                        value={formData.puja_type}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setFormData((prev) => ({ ...prev, puja_type: val }));
+                          setErrors((prev) => ({ ...prev, puja_type: val ? '' : prev.puja_type }));
+                          setTouched((prev) => ({ ...prev, puja_type: true }));
+                        }}
+                        onBlur={() => handleBlur('puja_type')}
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          width: '100%',
+                          height: '100%',
+                          opacity: 0,
+                          fontSize: '16px',
+                          cursor: 'pointer',
+                          zIndex: 5,
+                          WebkitAppearance: 'menulist'
+                        }}
                       >
-                        {/* Dropdown Header with Close (कट) Button */}
-                        <div className={`ios-modal-header ${deviceType === 'android' ? 'android-dialog-header' : ''}`}>
-                          <span>{deviceType === 'android' ? 'Choose a Vedic Puja...' : (t.labelPuja || 'Select Puja / Ceremony')}</span>
-                          <button
-                            type="button"
-                            className="ios-modal-close-btn"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setDropdownOpen(false);
-                            }}
-                            aria-label="Close"
-                            title="Close"
-                          >
-                            <X size={deviceType === 'android' ? 18 : 16} strokeWidth={2.4} />
-                          </button>
-                        </div>
+                        <option value="">{t.selectPujaPlaceholder || 'Choose a Vedic Puja...'}</option>
+                        {pujaOptionsList.map((puja) => (
+                          <option key={puja} value={puja}>
+                            {puja}
+                          </option>
+                        ))}
+                      </select>
+                    </>
+                  ) : (
+                    <>
+                      {/* Visible Select Trigger (Royal Maroon & Temple Gold) */}
+                      <div
+                        className={`custom-select-trigger ${dropdownOpen ? 'is-open' : ''}`}
+                        onClick={toggleDropdown}
+                        role="button"
+                        aria-expanded={dropdownOpen}
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            toggleDropdown();
+                          }
+                        }}
+                      >
+                        <span className="selected-puja-label">
+                          {formData.puja_type || t.selectPujaPlaceholder || 'Choose a Vedic Puja...'}
+                        </span>
+                        <ChevronDown
+                          size={18}
+                          className={`dropdown-chevron ${dropdownOpen ? 'chevron-up' : ''}`}
+                        />
+                      </div>
 
-                        {/* Options List */}
-                        <div className={`ios-modal-list ${deviceType === 'android' ? 'android-dialog-list' : ''}`}>
-                          {pujaOptionsList.map((puja) => {
-                            const isSelected = formData.puja_type === puja;
-                            return (
-                              <div
-                                key={puja}
-                                className={`ios-modal-item ${deviceType === 'android' ? 'android-dialog-item' : ''} ${isSelected ? 'is-selected' : ''}`}
-                                onClick={() => {
-                                  setFormData((prev) => ({ ...prev, puja_type: puja }));
-                                  setErrors((prev) => ({ ...prev, puja_type: '' }));
-                                  setTouched((prev) => ({ ...prev, puja_type: true }));
+                      {/* Dropdown Modal (Android & Desktop unchanged) */}
+                      {dropdownOpen && (
+                        <div className="ios-modal-wrapper">
+                          <div
+                            className="ios-modal-backdrop"
+                            onClick={() => setDropdownOpen(false)}
+                            aria-label="Close"
+                          />
+
+                          <div
+                            className={`ios-modal-card ${deviceType === 'android' ? 'android-dialog-card' : ''} ${openUpwards ? 'open-upwards' : ''}`}
+                            role="dialog"
+                            aria-modal="true"
+                          >
+                            <div className={`ios-modal-header ${deviceType === 'android' ? 'android-dialog-header' : ''}`}>
+                              <span>{deviceType === 'android' ? 'Choose a Vedic Puja...' : (t.labelPuja || 'Select Puja / Ceremony')}</span>
+                              <button
+                                type="button"
+                                className="ios-modal-close-btn"
+                                onClick={(e) => {
+                                  e.stopPropagation();
                                   setDropdownOpen(false);
                                 }}
+                                aria-label="Close"
+                                title="Close"
                               >
-                                {deviceType === 'android' ? (
-                                  <>
-                                    <span className="android-item-text">{puja}</span>
-                                    <span className={`android-radio-circle ${isSelected ? 'is-checked' : ''}`}>
-                                      {isSelected && <span className="android-radio-dot" />}
-                                    </span>
-                                  </>
-                                ) : (
-                                  <>
-                                    <span className="ios-modal-text">{puja}</span>
-                                    {isSelected && (
-                                      <span className="ios-modal-check">
-                                        <Check size={18} strokeWidth={2.5} color="#E8C37D" />
-                                      </span>
+                                <X size={deviceType === 'android' ? 18 : 16} strokeWidth={2.4} />
+                              </button>
+                            </div>
+
+                            <div className={`ios-modal-list ${deviceType === 'android' ? 'android-dialog-list' : ''}`}>
+                              {pujaOptionsList.map((puja) => {
+                                const isSelected = formData.puja_type === puja;
+                                return (
+                                  <div
+                                    key={puja}
+                                    className={`ios-modal-item ${deviceType === 'android' ? 'android-dialog-item' : ''} ${isSelected ? 'is-selected' : ''}`}
+                                    onClick={() => {
+                                      setFormData((prev) => ({ ...prev, puja_type: puja }));
+                                      setErrors((prev) => ({ ...prev, puja_type: '' }));
+                                      setTouched((prev) => ({ ...prev, puja_type: true }));
+                                      setDropdownOpen(false);
+                                    }}
+                                  >
+                                    {deviceType === 'android' ? (
+                                      <>
+                                        <span className="android-item-text">{puja}</span>
+                                        <span className={`android-radio-circle ${isSelected ? 'is-checked' : ''}`}>
+                                          {isSelected && <span className="android-radio-dot" />}
+                                        </span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <span className="ios-modal-text">{puja}</span>
+                                        {isSelected && (
+                                          <span className="ios-modal-check">
+                                            <Check size={18} strokeWidth={2.5} color="#E8C37D" />
+                                          </span>
+                                        )}
+                                      </>
                                     )}
-                                  </>
-                                )}
-                              </div>
-                            );
-                          })}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </div>
+                      )}
+                    </>
                   )}
                 </div>
 
