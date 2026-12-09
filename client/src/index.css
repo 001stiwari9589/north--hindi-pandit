@@ -996,7 +996,7 @@ input:-webkit-autofill:focus {
     border-radius: 20px !important;
     width: calc(100% - 32px) !important;
     max-width: 390px !important;
-    max-height: min(400px, 62vh) !important;
+    max-height: min(475px, 70vh) !important;
     margin-top: 8px !important;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38), 0 4px 16px rgba(0, 0, 0, 0.14) !important;
     color: #1C1917 !important;
@@ -1034,7 +1034,7 @@ input:-webkit-autofill:focus {
 
   .android-dialog-list {
     padding: 2px 0 !important;
-    max-height: min(338px, calc(62vh - 54px)) !important;
+    max-height: min(415px, calc(70vh - 54px)) !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
     overscroll-behavior: contain !important;
@@ -3522,34 +3522,34 @@ body.review-modal-active {
 @media (max-width: 767px) {
   @-webkit-keyframes mobileBtnLoadStrip {
     0% {
-      left: -30px;
+      left: -55px;
       opacity: 0.95;
     }
     30% {
-      left: calc(100% + 20px);
+      left: calc(100% + 45px);
       opacity: 0.95;
     }
     30.01%, 100% {
-      left: calc(100% + 20px);
+      left: calc(100% + 45px);
       opacity: 0;
     }
   }
   @keyframes mobileBtnLoadStrip {
     0% {
-      left: -30px;
+      left: -55px;
       opacity: 0.95;
     }
     30% {
-      left: calc(100% + 20px);
+      left: calc(100% + 45px);
       opacity: 0.95;
     }
     30.01%, 100% {
-      left: calc(100% + 20px);
+      left: calc(100% + 45px);
       opacity: 0;
     }
   }
 
-  /* Staggered 13px Full-Height White Line across the 3 Hero CTA Buttons */
+  /* Staggered 26px Slanted Full-Height White Line across the 3 Hero CTA Buttons */
   #hero .hero-action-btns > a {
     position: relative;
     overflow: hidden;
@@ -3560,19 +3560,19 @@ body.review-modal-active {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: -30px;
-    width: 13px;
+    left: -55px;
+    width: 26px;
     height: 100%;
     z-index: 2;
     background: linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.18) 0%,
       rgba(255, 255, 255, 0.92) 50%,
-      rgba(255, 255, 255, 0.2) 100%
+      rgba(255, 255, 255, 0.18) 100%
     );
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
-    -webkit-transform: skewX(-18deg);
-    transform: skewX(-18deg);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
+    -webkit-transform: skewX(-32deg);
+    transform: skewX(-32deg);
     pointer-events: none;
     will-change: left, opacity;
   }
