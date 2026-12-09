@@ -72,9 +72,11 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
   const [calYear, setCalYear] = useState(todayObj.getFullYear());
   const todayStr = `${todayObj.getFullYear()}-${String(todayObj.getMonth() + 1).padStart(2, '0')}-${String(todayObj.getDate()).padStart(2, '0')}`;
   const [openUpwards, setOpenUpwards] = useState(false);
+  const [calOpenUpwards, setCalOpenUpwards] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
   const [deviceType, setDeviceType] = useState('desktop'); // 'android' | 'ios' | 'desktop'
   const dropdownRef = useRef(null);
+  const calendarRef = useRef(null);
 
   // Detect Device Type: iPhone vs Android vs Desktop
   useEffect(() => {
@@ -112,20 +114,46 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
     }
   };
 
+  // Auto-placement check for calendar: dynamically flip between opening downwards vs upwards
+  const checkCalPlacement = () => {
+    if (calendarRef.current) {
+      const rect = calendarRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const spaceAbove = rect.top;
+      const requiredHeight = 390; // estimated calendar height
+      if (spaceBelow < requiredHeight && spaceAbove > spaceBelow) {
+        setCalOpenUpwards(true);
+      } else {
+        setCalOpenUpwards(false);
+      }
+    }
+  };
+
   // Toggle dropdown with dynamic viewport placement
   const toggleDropdown = () => {
     if (!dropdownOpen) {
       checkPlacement();
+      setCalendarOpen(false);
     }
     setDropdownOpen((prev) => !prev);
     setTouched((prev) => ({ ...prev, puja_type: true }));
   };
 
+  // Toggle calendar with dynamic viewport placement
+  const toggleCalendar = () => {
+    if (!calendarOpen) {
+      checkCalPlacement();
+      setDropdownOpen(false);
+    }
+    setCalendarOpen((prev) => !prev);
+  };
+
   // Re-check placement on scroll or resize while open
   useEffect(() => {
-    if (!dropdownOpen) return;
+    if (!dropdownOpen && !calendarOpen) return;
     const handleScrollOrResize = () => {
-      checkPlacement();
+      if (dropdownOpen) checkPlacement();
+      if (calendarOpen) checkCalPlacement();
     };
     window.addEventListener('resize', handleScrollOrResize);
     window.addEventListener('scroll', handleScrollOrResize, true);
@@ -133,13 +161,13 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
       window.removeEventListener('resize', handleScrollOrResize);
       window.removeEventListener('scroll', handleScrollOrResize, true);
     };
-  }, [dropdownOpen]);
+  }, [dropdownOpen, calendarOpen]);
 
-  // Lock background body scroll ONLY on mobile devices (<= 768px) when dropdown is open
+  // Lock background body scroll ONLY on mobile devices (<= 768px) when dropdown or calendar is open
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
-    if (dropdownOpen && isMobile) {
+    if ((dropdownOpen || calendarOpen) && isMobile) {
       const prevBodyOverflow = document.body.style.overflow;
       const prevHtmlOverflow = document.documentElement.style.overflow;
       const prevTouchAction = document.body.style.touchAction;
@@ -154,7 +182,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
         document.body.style.touchAction = prevTouchAction;
       };
     }
-  }, [dropdownOpen]);
+  }, [dropdownOpen, calendarOpen]);
 
   // Detect touch-capable devices (iPhone, Android, iPad, Tablets)
   useEffect(() => {
@@ -652,8 +680,8 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
         </div>
 
         {/* Right Column: Clean & Stylish Luxury Glass Consultation Form */}
-        <div id="heroBookingForm" className={`hero-form-wrap ${dropdownOpen ? 'dropdown-active' : ''}`} style={{ zIndex: dropdownOpen ? 2500 : undefined }}>
-        <div className={`form-card ${dropdownOpen ? 'dropdown-active' : ''}`} style={{ zIndex: dropdownOpen ? 2501 : undefined }}>
+        <div id="heroBookingForm" className={`hero-form-wrap ${(dropdownOpen || calendarOpen) ? 'dropdown-active' : ''}`} style={{ zIndex: (dropdownOpen || calendarOpen) ? 2500 : undefined }}>
+        <div className={`form-card ${(dropdownOpen || calendarOpen) ? 'dropdown-active' : ''}`} style={{ zIndex: (dropdownOpen || calendarOpen) ? 2501 : undefined }}>
           <div className="form-header">
             <div className="form-om">ॐ</div>
             <div className="form-title">{t.formTitle}</div>
@@ -979,36 +1007,44 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
               <div className="form-group">
                 <label>{t.labelDate || 'Puja Date'}</label>
                 {deviceType === 'ios' ? (
-                  <input
-                    type="date"
-                    min={todayStr}
-                    value={formData.puja_date}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, puja_date: e.target.value }))}
-                    aria-label={t.labelDate || 'Puja Date'}
-                    style={{ fontSize: '16px', colorScheme: 'dark' }}
-                  />
+                  <div className="ios-date-wrapper">
+                    <div className="custom-select-trigger" aria-hidden="true">
+                      <span className={`selected-puja-label ${!formData.puja_date ? 'is-placeholder' : ''}`}>
+                        {formData.puja_date || 'Select Date'}
+                      </span>
+                      <Calendar size={17} style={{ opacity: 0.85, flexShrink: 0 }} />
+                    </div>
+                    <input
+                      type="date"
+                      min={todayStr}
+                      value={formData.puja_date}
+                      onChange={(e) => setFormData((prev) => ({ ...prev, puja_date: e.target.value }))}
+                      aria-label={t.labelDate || 'Puja Date'}
+                      className="ios-native-date-overlay"
+                    />
+                  </div>
                 ) : (
-                  <div className="puja-select-container">
+                  <div className="puja-select-container" ref={calendarRef}>
                     <div
                       className={`custom-select-trigger ${calendarOpen ? 'is-open' : ''}`}
-                      onClick={() => setCalendarOpen(true)}
+                      onClick={toggleCalendar}
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          setCalendarOpen(true);
+                          toggleCalendar();
                         }
                       }}
                     >
                       <span className={`selected-puja-label ${!formData.puja_date ? 'is-placeholder' : ''}`}>
-                        {formData.puja_date || 'Select Puja Date'}
+                        {formData.puja_date || 'Select Date'}
                       </span>
                       <Calendar size={17} style={{ opacity: 0.85, flexShrink: 0 }} />
                     </div>
 
                     {calendarOpen && (
-                      <div className="cal-modal-wrapper">
+                      <div className={`cal-modal-wrapper ${calOpenUpwards ? 'open-upwards' : ''}`}>
                         <div
                           className="cal-modal-backdrop"
                           onClick={() => setCalendarOpen(false)}

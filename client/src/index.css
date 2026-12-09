@@ -708,6 +708,8 @@ main {
 .form-group input,
 .form-group select {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: rgba(99, 41, 53, 0.45);
   border: 1.5px solid rgba(232, 195, 125, 0.35);
   color: #FFFFFF;
@@ -720,6 +722,31 @@ main {
   outline: none;
   transition: all 0.2s ease;
   box-sizing: border-box;
+}
+.ios-date-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.ios-native-date-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+  font-size: 16px !important;
+  -webkit-appearance: none;
+  appearance: none;
+  border: none !important;
+  margin: 0;
+  padding: 0;
 }
 .form-group input::placeholder {
   color: rgba(255, 255, 255, 0.55);
@@ -3875,6 +3902,7 @@ body.review-modal-active {
   justify-content: center;
   padding: 16px;
   box-sizing: border-box;
+  touch-action: none;
 }
 
 .cal-modal-backdrop {
@@ -3884,6 +3912,7 @@ body.review-modal-active {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   z-index: 1;
+  touch-action: none;
 }
 
 .cal-dialog-card {
@@ -3936,6 +3965,12 @@ body.review-modal-active {
     padding: 0;
     display: block;
     z-index: 2505;
+    touch-action: auto;
+  }
+
+  .cal-modal-wrapper.open-upwards {
+    top: auto;
+    bottom: calc(100% + 6px);
   }
 
   .cal-modal-backdrop {
