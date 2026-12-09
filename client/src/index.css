@@ -996,7 +996,7 @@ input:-webkit-autofill:focus {
     border-radius: 20px !important;
     width: calc(100% - 32px) !important;
     max-width: 390px !important;
-    max-height: min(475px, 70vh) !important;
+    max-height: min(540px, 76vh) !important;
     margin-top: 8px !important;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38), 0 4px 16px rgba(0, 0, 0, 0.14) !important;
     color: #1C1917 !important;
@@ -1034,7 +1034,7 @@ input:-webkit-autofill:focus {
 
   .android-dialog-list {
     padding: 2px 0 !important;
-    max-height: min(415px, calc(70vh - 54px)) !important;
+    max-height: min(480px, calc(76vh - 54px)) !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
     overscroll-behavior: contain !important;
@@ -3522,34 +3522,34 @@ body.review-modal-active {
 @media (max-width: 767px) {
   @-webkit-keyframes mobileBtnLoadStrip {
     0% {
-      left: -55px;
+      left: -75px;
       opacity: 0.95;
     }
     30% {
-      left: calc(100% + 45px);
+      left: calc(100% + 60px);
       opacity: 0.95;
     }
     30.01%, 100% {
-      left: calc(100% + 45px);
+      left: calc(100% + 60px);
       opacity: 0;
     }
   }
   @keyframes mobileBtnLoadStrip {
     0% {
-      left: -55px;
+      left: -75px;
       opacity: 0.95;
     }
     30% {
-      left: calc(100% + 45px);
+      left: calc(100% + 60px);
       opacity: 0.95;
     }
     30.01%, 100% {
-      left: calc(100% + 45px);
+      left: calc(100% + 60px);
       opacity: 0;
     }
   }
 
-  /* Staggered 26px Slanted Full-Height White Line across the 3 Hero CTA Buttons */
+  /* Staggered 44px Slanted Full-Height White Line across the 3 Hero CTA Buttons */
   #hero .hero-action-btns > a {
     position: relative;
     overflow: hidden;
@@ -3560,8 +3560,8 @@ body.review-modal-active {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: -55px;
-    width: 26px;
+    left: -75px;
+    width: 44px;
     height: 100%;
     z-index: 2;
     background: linear-gradient(
