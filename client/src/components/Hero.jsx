@@ -833,7 +833,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                     <>
                       {/* Visual Trigger (Exact same Royal Maroon & Temple Gold look) */}
                       <div className="custom-select-trigger" aria-hidden="true">
-                        <span className="selected-puja-label">
+                        <span className={`selected-puja-label ${!formData.puja_type ? 'is-placeholder' : ''}`}>
                           {formData.puja_type || t.selectPujaPlaceholder || 'Choose a Vedic Puja...'}
                         </span>
                         <ChevronDown size={18} className="dropdown-chevron" />
@@ -886,7 +886,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                           }
                         }}
                       >
-                        <span className="selected-puja-label">
+                        <span className={`selected-puja-label ${!formData.puja_type ? 'is-placeholder' : ''}`}>
                           {formData.puja_type || t.selectPujaPlaceholder || 'Choose a Vedic Puja...'}
                         </span>
                         <ChevronDown
@@ -1001,7 +1001,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                         }
                       }}
                     >
-                      <span className="selected-puja-label">
+                      <span className={`selected-puja-label ${!formData.puja_date ? 'is-placeholder' : ''}`}>
                         {formData.puja_date || 'Select Puja Date'}
                       </span>
                       <Calendar size={17} style={{ opacity: 0.85, flexShrink: 0 }} />
