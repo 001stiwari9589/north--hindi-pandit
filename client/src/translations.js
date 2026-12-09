@@ -17,7 +17,7 @@ export const translations = {
     chooseLang: 'Choose Language',
 
     // Hero Section
-    heroBadge: '⭐ #1 Best Hindi & Banarasi Pandit in Hyderabad & Secunderabad • Since 2015',
+    heroBadge: '⭐ #1 Best Hindi & Banarasi Pandit in Hyderabad & Secunderabad • Since 2011',
     heroH1Prefix: 'Book Best ',
     heroH1Accent: 'North Indian Hindi & Banarasi Pandit',
     heroH1Suffix: ' in Hyderabad & Near You',
@@ -41,7 +41,7 @@ export const translations = {
     placeholderLocation: 'Enter your location',
     labelPuja: 'SELECT PUJA / CEREMONY',
     selectPujaPlaceholder: 'Choose a Vedic Puja...',
-    btnBookNow: 'Confirm Booking & Call Back',
+    btnBookNow: 'Book Now',
     btnSubmitting: 'Connecting with Pandit Ji...',
     emergencyDirectCall: 'Instant Urgent Booking: Call +91 91830 89880',
     successHarHar: 'Har Har Mahadev! Puja Consultation Requested',
@@ -450,7 +450,7 @@ export const translations = {
     chooseLang: 'भाषा का चयन करें',
 
     // Hero Section
-    heroBadge: '⭐ #1 हैदराबाद में सर्वश्रेष्ठ बनारसी व उत्तर भारतीय हिंदी पंडित • 2015 से',
+    heroBadge: '⭐ #1 हैदराबाद में सर्वश्रेष्ठ बनारसी व उत्तर भारतीय हिंदी पंडित • 2011 से',
     heroH1Prefix: 'बुक करें सर्वश्रेष्ठ ',
     heroH1Accent: 'उत्तर भारतीय हिंदी व बनारसी पंडित जी',
     heroH1Suffix: ' हैदराबाद व अपने नजदीकी क्षेत्र में (पंडित जी नियर मी)',
@@ -474,7 +474,7 @@ export const translations = {
     placeholderLocation: 'Enter your location', // Exactly as requested
     labelPuja: 'पूजा / अनुष्ठान का प्रकार',
     selectPujaPlaceholder: 'वैदिक पूजा का चयन करें...',
-    btnBookNow: 'बुकिंग कन्फर्म करें व कॉल पाएं',
+    btnBookNow: 'Book Now',
     btnSubmitting: 'पंडित जी से संपर्क हो रहा है...',
     emergencyDirectCall: 'तत्काल बुकिंग हेतु सीधे कॉल करें: +91 91830 89880',
     successHarHar: 'हर हर महादेव! पूजा परामर्श अनुरोध प्राप्त हुआ',
@@ -883,7 +883,7 @@ export const translations = {
     chooseLang: 'భాషను ఎంచుకోండి',
 
     // Hero Section
-    heroBadge: '⭐ హైదరాబాద్ మరియు సికింద్రాబాద్‌లో ప్రముఖ నార్త్ ఇండియన్ హిందీ పండితులు • 2015 నుండి',
+    heroBadge: '⭐ హైదరాబాద్ మరియు సికింద్రాబాద్‌లో ప్రముఖ నార్త్ ఇండియన్ హిందీ పండితులు • 2011 నుండి',
     heroH1Prefix: 'హైదరాబాద్‌లో ఉత్తమ ',
     heroH1Accent: 'నార్త్ ఇండియన్ హిందీ పండిట్ జీని',
     heroH1Suffix: ' బుక్ చేసుకోండి',
@@ -907,7 +907,7 @@ export const translations = {
     placeholderLocation: 'Enter your location', // Exactly as requested
     labelPuja: 'పూజ లేదా హోమం రకం',
     selectPujaPlaceholder: 'వేద పూజను ఎంచుకోండి...',
-    btnBookNow: 'బుకింగ్ ధృవీకరించండి & కాల్ పొందండి',
+    btnBookNow: 'Book Now',
     btnSubmitting: 'పండిట్ జీతో అనుసంధానించబడుతోంది...',
     emergencyDirectCall: 'తక్షణ బుకింగ్ కోసం కాల్ చేయండి: +91 91830 89880',
     successHarHar: 'హర హర మహాదేవ్! మీ పూజా అభ్యర్థన అందింది',
@@ -1316,7 +1316,7 @@ export const translations = {
     chooseLang: 'ভাষা নির্বাচন করুন',
 
     // Hero Section
-    heroBadge: '⭐ হায়দ্রাবাদ ও সেকেন্দ্রাবাদের শীর্ষস্থানীয় উত্তর ভারতীয় বৈদিক পণ্ডিত • ২০১৫ থেকে',
+    heroBadge: '⭐ হায়দ্রাবাদ ও সেকেন্দ্রাবাদের শীর্ষস্থানীয় উত্তর ভারতীয় বৈদিক পণ্ডিত • ২০১১ থেকে',
     heroH1Prefix: 'বুক করুন সেরা ',
     heroH1Accent: 'উত্তর ভারতীয় হিন্দি পণ্ডিত জি',
     heroH1Suffix: ' আপনার শহরে',
@@ -1340,7 +1340,7 @@ export const translations = {
     placeholderLocation: 'Enter your location', // Exactly as requested
     labelPuja: 'পূজা বা যজ্ঞের প্রকার',
     selectPujaPlaceholder: 'বৈদিক পূজা নির্বাচন করুন...',
-    btnBookNow: 'বুকিং নিশ্চিত করুন ও কল পান',
+    btnBookNow: 'Book Now',
     btnSubmitting: 'পণ্ডিত জির সাথে যোগাযোগ করা হচ্ছে...',
     emergencyDirectCall: 'জরুরি বুকিংয়ের জন্য সরাসরি কল করুন: +91 91830 89880',
     successHarHar: 'হর হর মহাদেব! পূজা পরামর্শের অনুরোধ গৃহীত হয়েছে',

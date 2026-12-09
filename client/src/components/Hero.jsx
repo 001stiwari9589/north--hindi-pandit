@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
-import { Phone, AlertCircle, Check, ChevronDown, X } from 'lucide-react';
+import { Phone, AlertCircle, Check, ChevronDown, X, Calendar } from 'lucide-react';
 import { translations } from '../translations';
 import { validateDevoteeName, validateDevoteePhone } from '../data/security';
 
@@ -42,6 +42,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
     phone: '',
     location: '',
     puja_type: '',
+    puja_date: '',
     hp_trap: ''
   });
   const [errors, setErrors] = useState({
@@ -65,6 +66,11 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
 
   // Dropdown States: Clean separation of Touch/Mobile vs Desktop
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const todayObj = new Date();
+  const [calMonth, setCalMonth] = useState(todayObj.getMonth());
+  const [calYear, setCalYear] = useState(todayObj.getFullYear());
+  const todayStr = `${todayObj.getFullYear()}-${String(todayObj.getMonth() + 1).padStart(2, '0')}-${String(todayObj.getDate()).padStart(2, '0')}`;
   const [openUpwards, setOpenUpwards] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
   const [deviceType, setDeviceType] = useState('desktop'); // 'android' | 'ios' | 'desktop'
@@ -343,6 +349,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
 
     const chosenLocation = formData.location.trim() || 'Local Area';
     const chosenPuja = formData.puja_type || 'Satyanarayan Puja';
+    const chosenDate = formData.puja_date || 'Earliest Shubh Muhurat';
 
     const message =
       `Namaste Acharya Ji! I want to book a verified North Indian Hindi Pandit for Puja.\n\n` +
@@ -350,7 +357,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
       `*Phone:* ${formData.phone.trim()}\n` +
       `*Location / City:* ${chosenLocation}\n` +
       `*Puja Type:* ${chosenPuja}\n` +
-      `*Preferred Date:* Earliest Shubh Muhurat`;
+      `*Preferred Date:* ${chosenDate}`;
 
     const waUrl = `https://wa.me/919183089880?text=${encodeURIComponent(message)}`;
 
@@ -362,7 +369,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
           devoteeName: formData.name.trim(),
           phoneNumber: formData.phone.trim(),
           pujaType: chosenPuja,
-          pujaDate: new Date().toISOString().split('T')[0],
+          pujaDate: formData.puja_date || new Date().toISOString().split('T')[0],
           cityArea: chosenLocation,
           notes: 'Hero Consultation Form',
           brij_hp_check: formData.hp_trap || ''
@@ -424,7 +431,8 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
       name: '',
       phone: '',
       location: '',
-      puja_type: ''
+      puja_type: '',
+      puja_date: ''
     });
     setErrors({
       name: '',
@@ -967,6 +975,155 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                 )}
               </div>
 
+              {/* Field 5: PUJA DATE (Optional) - Native System Picker on iPhone/Desktop, Styled Material Calendar on Android */}
+              <div className="form-group">
+                <label>{t.labelDate || 'Puja Date (Optional)'}</label>
+                {deviceType === 'android' ? (
+                  <div className="puja-select-container">
+                    <div
+                      className={`custom-select-trigger ${calendarOpen ? 'is-open' : ''}`}
+                      onClick={() => {
+                        setCalendarOpen(true);
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setCalendarOpen(true);
+                        }
+                      }}
+                    >
+                      <span className="selected-puja-label">
+                        {formData.puja_date || 'Select Puja Date (Optional)'}
+                      </span>
+                      <Calendar size={17} style={{ opacity: 0.85, flexShrink: 0 }} />
+                    </div>
+
+                    {calendarOpen && (
+                      <div className="ios-modal-wrapper">
+                        <div
+                          className="ios-modal-backdrop"
+                          onClick={() => setCalendarOpen(false)}
+                          aria-label="Close"
+                        />
+                        <div className="ios-modal-card android-dialog-card" role="dialog" aria-modal="true">
+                          <div className="ios-modal-header android-dialog-header">
+                            <span>Select Puja Date</span>
+                            <button
+                              type="button"
+                              className="ios-modal-close-btn"
+                              onClick={() => setCalendarOpen(false)}
+                              aria-label="Close"
+                            >
+                              <X size={18} strokeWidth={2.4} />
+                            </button>
+                          </div>
+
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 18px 4px' }}>
+                            <button
+                              type="button"
+                              className="android-cal-nav-btn"
+                              onClick={() => {
+                                if (calMonth === 0) {
+                                  setCalMonth(11);
+                                  setCalYear((y) => y - 1);
+                                } else {
+                                  setCalMonth((m) => m - 1);
+                                }
+                              }}
+                              aria-label="Previous Month"
+                            >
+                              ‹
+                            </button>
+                            <strong style={{ fontSize: '15px', color: '#1C1917' }}>
+                              {new Date(calYear, calMonth).toLocaleString('en-IN', { month: 'long', year: 'numeric' })}
+                            </strong>
+                            <button
+                              type="button"
+                              className="android-cal-nav-btn"
+                              onClick={() => {
+                                if (calMonth === 11) {
+                                  setCalMonth(0);
+                                  setCalYear((y) => y + 1);
+                                } else {
+                                  setCalMonth((m) => m + 1);
+                                }
+                              }}
+                              aria-label="Next Month"
+                            >
+                              ›
+                            </button>
+                          </div>
+
+                          <div className="android-cal-grid">
+                            {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((d) => (
+                              <div key={d} className="android-cal-dow">{d}</div>
+                            ))}
+                            {Array.from({ length: new Date(calYear, calMonth, 1).getDay() }).map((_, i) => (
+                              <div key={`empty-${i}`} />
+                            ))}
+                            {Array.from({ length: new Date(calYear, calMonth + 1, 0).getDate() }).map((_, idx) => {
+                              const day = idx + 1;
+                              const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                              const isPast = dateStr < todayStr;
+                              const isToday = dateStr === todayStr;
+                              const isSelected = formData.puja_date === dateStr;
+                              return (
+                                <button
+                                  key={dateStr}
+                                  type="button"
+                                  disabled={isPast}
+                                  className={`android-cal-day ${isToday ? 'is-today' : ''} ${isSelected ? 'is-selected' : ''}`}
+                                  onClick={() => {
+                                    setFormData((prev) => ({ ...prev, puja_date: dateStr }));
+                                    setCalendarOpen(false);
+                                  }}
+                                >
+                                  {day}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          <div className="android-cal-footer">
+                            <button
+                              type="button"
+                              className="android-cal-clear"
+                              onClick={() => {
+                                setFormData((prev) => ({ ...prev, puja_date: '' }));
+                                setCalendarOpen(false);
+                              }}
+                            >
+                              Clear
+                            </button>
+                            <button
+                              type="button"
+                              className="android-cal-today-btn"
+                              onClick={() => {
+                                setFormData((prev) => ({ ...prev, puja_date: todayStr }));
+                                setCalendarOpen(false);
+                              }}
+                            >
+                              Today
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <input
+                    type="date"
+                    min={todayStr}
+                    value={formData.puja_date}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, puja_date: e.target.value }))}
+                    aria-label={t.labelDate || 'Puja Date'}
+                    style={{ fontSize: '16px', colorScheme: 'dark' }}
+                  />
+                )}
+              </div>
+
               {/* Submit Button */}
               <button type="submit" className="btn-form-consult" disabled={loading}>
                 {loading ? (
@@ -985,7 +1142,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                     {t.btnSubmitting || 'Booking Pandit Ji...'}
                   </span>
                 ) : (
-                  <span>🔥 {t.btnBookNow || 'Confirm Booking & Call Back'}</span>
+                  <span>🔥 {t.btnBookNow || 'Book Now'}</span>
                 )}
               </button>
             </form>
