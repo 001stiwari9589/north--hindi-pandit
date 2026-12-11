@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import { Phone, AlertCircle, Check, ChevronDown, X, Calendar } from 'lucide-react';
+import { trackFormLead, trackConversionAction } from '../utils/analytics';
 import { translations } from '../translations';
 import { validateDevoteeName, validateDevoteePhone } from '../data/security';
 
@@ -434,6 +435,12 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
     } finally {
       setLoading(false);
       setSubmitted(true);
+      trackFormLead({
+        formSource: 'hero_form',
+        pujaType: chosenPuja,
+        pujaDate: chosenDate,
+        cityArea: chosenLocation
+      });
       try {
         confetti({
           particleCount: 100,
@@ -1265,6 +1272,12 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
               onClick={() => {
                 setShowWaPrompt(false);
                 if (pendingWaUrl) {
+                  trackConversionAction({
+                    eventName: 'whatsapp_booking_confirm',
+                    conversionType: 'whatsapp',
+                    label: 'Hero Booking WhatsApp Confirm',
+                    url: pendingWaUrl
+                  });
                   window.open(pendingWaUrl, '_blank');
                 }
               }}

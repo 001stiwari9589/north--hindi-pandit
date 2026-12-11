@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, MessageSquare } from 'lucide-react';
 import { validateDevoteeName, validateDevoteePhone } from '../data/security';
+import { trackFormLead } from '../utils/analytics';
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -56,6 +57,11 @@ export default function ContactSection() {
     } catch (err) {
       setSubmitted(true);
     } finally {
+      trackFormLead({
+        formSource: 'contact_section',
+        pujaType: formData.preferredPuja || 'General Consultation',
+        cityArea: 'Hyderabad'
+      });
       setLoading(false);
     }
   };

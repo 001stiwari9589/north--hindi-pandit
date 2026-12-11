@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PUJA_LIST } from '../data/pujaData';
 import { Calendar, Clock, MapPin, User, Phone, Mail, Sparkles, CheckCircle2, ArrowRight, ShieldCheck, FileText } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { trackFormLead } from '../utils/analytics';
 import { validateDevoteeName, validateDevoteePhone } from '../data/security';
 
 export default function BookingSection({ preselectedPuja, onBookingSuccess }) {
@@ -89,6 +90,12 @@ export default function BookingSection({ preselectedPuja, onBookingSuccess }) {
           origin: { y: 0.6 }
         });
         if (onBookingSuccess) onBookingSuccess(data.booking);
+        trackFormLead({
+          formSource: 'booking_section',
+          pujaType: formData.pujaType,
+          pujaDate: formData.pujaDate,
+          cityArea: devoteeCity
+        });
 
         // Store WhatsApp URL and show prompt modal instead of abrupt auto-redirect
         if (data.whatsappUrl) {
@@ -130,6 +137,12 @@ export default function BookingSection({ preselectedPuja, onBookingSuccess }) {
       setPendingWaUrl(fallbackWaUrl);
       setShowWaPrompt(true);
       if (onBookingSuccess) onBookingSuccess(mockBooking);
+      trackFormLead({
+        formSource: 'booking_section_fallback',
+        pujaType: formData.pujaType,
+        pujaDate: formData.pujaDate,
+        cityArea: devoteeCity
+      });
     } finally {
       setLoading(false);
     }

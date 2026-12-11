@@ -14,6 +14,7 @@ import Footer from './components/Footer';
 import FloatingWidgets from './components/FloatingWidgets';
 import AdminModal from './components/AdminModal';
 import SmartReviewFunnel from './components/SmartReviewFunnel';
+import { trackConversionAction, trackPageView } from './utils/analytics';
 
 export default function App() {
   const [lang, setLang] = useState(() => {
@@ -126,6 +127,42 @@ export default function App() {
       window.removeEventListener('popstate', handleRouteCheck);
     };
   }, []);
+
+  // Track all Call (tel:) & WhatsApp (wa.me) conversion clicks globally for GTM & Google Ads
+  useEffect(() => {
+    const handleGlobalConversionClick = (e) => {
+      const anchor = e.target.closest('a[href]');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href') || '';
+      const label = (anchor.textContent || anchor.getAttribute('aria-label') || '').trim().slice(0, 80);
+
+      if (href.startsWith('tel:')) {
+        trackConversionAction({
+          eventName: 'phone_call_click',
+          conversionType: 'phone_call',
+          label: label || href,
+          url: href
+        });
+      } else if (href.includes('wa.me') || href.includes('whatsapp.com')) {
+        trackConversionAction({
+          eventName: 'whatsapp_click',
+          conversionType: 'whatsapp',
+          label: label || 'WhatsApp Chat',
+          url: href
+        });
+      }
+    };
+
+    document.addEventListener('click', handleGlobalConversionClick);
+    return () => document.removeEventListener('click', handleGlobalConversionClick);
+  }, []);
+
+  // Track virtual page views in GTM when SPA sub-views open
+  useEffect(() => {
+    if (showAboutPage) trackPageView('/about', 'About Us | North Indian Hindi Pandit');
+    else if (showContactPage) trackPageView('/contact', 'Contact Us | North Indian Hindi Pandit');
+    else if (showReviewPage) trackPageView('/review', 'Devotee Reviews | North Indian Hindi Pandit');
+  }, [showAboutPage, showContactPage, showReviewPage]);
 
   const handleLanguageChange = (newLang) => {
     try {
