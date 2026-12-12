@@ -43,6 +43,7 @@ const bookingSchema = new mongoose.Schema({
   samagriOption: { type: String, default: 'with-samagri' },
   estimatedPrice: { type: Number, default: 2100 },
   notes: { type: String, default: '' },
+  assignedPandit: { type: String, default: '' },
   status: { type: String, default: 'Pending Confirmation' },
   createdAt: { type: Date, default: Date.now }
 });
@@ -54,6 +55,7 @@ const inquirySchema = new mongoose.Schema({
   phone: { type: String, required: true },
   preferredPuja: { type: String, default: 'General Consultation' },
   message: { type: String, default: '' },
+  status: { type: String, default: 'New' },
   createdAt: { type: Date, default: Date.now }
 });
 

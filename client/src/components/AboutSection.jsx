@@ -12,6 +12,8 @@ export default function AboutSection({ onBookClick }) {
               <img
                 src="/vedic_pandit_hawan.jpg"
                 alt="Book North Indian Pandit In Hyderabad"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-[380px] sm:h-[450px] object-cover hover:scale-105 transition-transform duration-700"
               />
             </div>

@@ -1,37 +1,95 @@
-import React, { useState, useEffect } from 'react';
-import { X, RefreshCw, Phone, MessageSquare, Database, Search, Calendar, MapPin, Lock, ShieldCheck, LogOut, KeyRound } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  X, RefreshCw, Phone, MessageSquare, Database, Search, Calendar, MapPin,
+  Lock, ShieldCheck, LogOut, KeyRound, Download, Trash2, CheckCircle2,
+  Clock, Users, Star, Inbox, Sparkles, UserCheck, Eye, EyeOff
+} from 'lucide-react';
+
+const BOOKING_STATUSES = [
+  'Pending Confirmation',
+  'Confirmed',
+  'Completed',
+  'Cancelled'
+];
+
+const INQUIRY_STATUSES = ['New', 'Contacted', 'Resolved'];
+
+const STATUS_BADGE_STYLES = {
+  'Pending Confirmation': 'bg-amber-500/20 text-amber-200 border-amber-400/40',
+  'Confirmed': 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40',
+  'Completed': 'bg-sky-500/20 text-sky-200 border-sky-400/40',
+  'Cancelled': 'bg-rose-500/20 text-rose-200 border-rose-400/40',
+  'New': 'bg-amber-500/20 text-amber-200 border-amber-400/40',
+  'Contacted': 'bg-sky-500/20 text-sky-200 border-sky-400/40',
+  'Resolved': 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40'
+};
 
 export default function AdminModal({ isOpen, onClose }) {
   const [bookings, setBookings] = useState([]);
+  const [inquiries, setInquiries] = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState('bookings'); // 'bookings' | 'inquiries' | 'reviews'
   const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState('All');
   const [adminKey, setAdminKey] = useState(() => sessionStorage.getItem('pandit_admin_key') || '');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [keyInput, setKeyInput] = useState('');
+  const [showKey, setShowKey] = useState(false);
   const [authError, setAuthError] = useState('');
+  const [toast, setToast] = useState(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+  const [panditDrafts, setPanditDrafts] = useState({});
 
-  const fetchBookings = async (keyToUse = adminKey) => {
+  const showToast = (msg, type = 'success') => {
+    setToast({ msg, type });
+    setTimeout(() => setToast(null), 2800);
+  };
+
+  const fetchAllData = async (keyToUse = adminKey) => {
     if (!keyToUse) return;
     setLoading(true);
     setAuthError('');
     try {
-      const res = await fetch('/api/bookings', {
-        headers: {
-          'x-admin-key': keyToUse
+      const headers = { 'x-admin-key': keyToUse };
+      const [bRes, iRes, rRes] = await Promise.all([
+        fetch('/api/bookings', { headers }),
+        fetch('/api/inquiries', { headers }),
+        fetch('/api/reviews')
+      ]);
+
+      if (bRes.ok) {
+        const bData = await bRes.json();
+        const list = Array.isArray(bData) ? bData : [];
+        setBookings(list);
+        const drafts = {};
+        list.forEach((b) => {
+          const id = b.bookingId || b._id;
+          if (id) drafts[id] = b.assignedPandit || '';
+        });
+        setPanditDrafts(drafts);
+
+        if (iRes.ok) {
+          const iData = await iRes.json();
+          setInquiries(Array.isArray(iData) ? iData : []);
         }
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setBookings(Array.isArray(data) ? data : []);
+        if (rRes.ok) {
+          const rData = await rRes.json();
+          setReviews(Array.isArray(rData) ? rData : []);
+        }
+
         setIsAuthenticated(true);
         sessionStorage.setItem('pandit_admin_key', keyToUse);
-      } else {
+      } else if (bRes.status === 401 || bRes.status === 403) {
         setIsAuthenticated(false);
         sessionStorage.removeItem('pandit_admin_key');
-        setAuthError('Access Denied: Invalid Security Key or Unauthorized Request.');
+        setAuthError('Access Denied: Invalid Security Key.');
+      } else {
+        setIsAuthenticated(false);
+        setAuthError(`Backend server not reachable (HTTP ${bRes.status}). Make sure "npm run server" is running on port 5000.`);
       }
     } catch (err) {
-      console.error('Error fetching bookings', err);
+      console.error('Error fetching admin data', err);
       setAuthError('Network error connecting to database.');
     } finally {
       setLoading(false);
@@ -43,7 +101,7 @@ export default function AdminModal({ isOpen, onClose }) {
       const savedKey = sessionStorage.getItem('pandit_admin_key');
       if (savedKey) {
         setAdminKey(savedKey);
-        fetchBookings(savedKey);
+        fetchAllData(savedKey);
       } else {
         setIsAuthenticated(false);
         setKeyInput('');
@@ -52,7 +110,23 @@ export default function AdminModal({ isOpen, onClose }) {
     }
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  // Lock background html + body scroll when admin modal is open (desktop & mobile)
+  useEffect(() => {
+    if (!isOpen || typeof document === 'undefined') return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevTouchAction = document.body.style.touchAction;
+
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.touchAction = 'none';
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.touchAction = prevTouchAction;
+    };
+  }, [isOpen]);
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -61,7 +135,7 @@ export default function AdminModal({ isOpen, onClose }) {
       return;
     }
     setAdminKey(keyInput.trim());
-    fetchBookings(keyInput.trim());
+    fetchAllData(keyInput.trim());
   };
 
   const handleLogout = () => {
@@ -70,435 +144,726 @@ export default function AdminModal({ isOpen, onClose }) {
     setKeyInput('');
     setIsAuthenticated(false);
     setBookings([]);
+    setInquiries([]);
+    setReviews([]);
   };
 
-  const filtered = bookings.filter((b) => {
-    const q = search.toLowerCase();
-    return (
-      (b.devoteeName && b.devoteeName.toLowerCase().includes(q)) ||
-      (b.phoneNumber && b.phoneNumber.includes(q)) ||
-      (b.pujaType && b.pujaType.toLowerCase().includes(q)) ||
-      (b.bookingId && b.bookingId.toLowerCase().includes(q)) ||
-      (b.cityArea && b.cityArea.toLowerCase().includes(q))
-    );
-  });
+  const handleBookingUpdate = async (id, payload) => {
+    try {
+      const res = await fetch(`/api/bookings/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-key': adminKey
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setBookings((prev) =>
+          prev.map((b) => ((b.bookingId || b._id) === id ? { ...b, ...payload } : b))
+        );
+        showToast('Booking updated successfully');
+      } else {
+        showToast(data.message || 'Update failed', 'error');
+      }
+    } catch {
+      showToast('Network error updating booking', 'error');
+    }
+  };
+
+  const handleDeleteBooking = async (id) => {
+    try {
+      const res = await fetch(`/api/bookings/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-key': adminKey }
+      });
+      if (res.ok) {
+        setBookings((prev) => prev.filter((b) => (b.bookingId || b._id) !== id));
+        setConfirmDeleteId(null);
+        showToast('Booking deleted');
+      }
+    } catch {
+      showToast('Failed to delete booking', 'error');
+    }
+  };
+
+  const handleInquiryStatus = async (id, status) => {
+    try {
+      const res = await fetch(`/api/inquiries/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-key': adminKey
+        },
+        body: JSON.stringify({ status })
+      });
+      if (res.ok) {
+        setInquiries((prev) =>
+          prev.map((inq) => ((inq.inquiryId || inq._id) === id ? { ...inq, status } : inq))
+        );
+        showToast(`Inquiry marked as ${status}`);
+      }
+    } catch {
+      showToast('Failed to update inquiry', 'error');
+    }
+  };
+
+  const handleDeleteInquiry = async (id) => {
+    try {
+      const res = await fetch(`/api/inquiries/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-key': adminKey }
+      });
+      if (res.ok) {
+        setInquiries((prev) => prev.filter((inq) => (inq.inquiryId || inq._id) !== id));
+        setConfirmDeleteId(null);
+        showToast('Inquiry removed');
+      }
+    } catch {
+      showToast('Failed to delete inquiry', 'error');
+    }
+  };
+
+  const handleDeleteReview = async (id) => {
+    try {
+      const res = await fetch(`/api/reviews/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-key': adminKey }
+      });
+      if (res.ok) {
+        setReviews((prev) => prev.filter((r) => (r.id || r._id) !== id));
+        setConfirmDeleteId(null);
+        showToast('Review deleted');
+      }
+    } catch {
+      showToast('Failed to delete review', 'error');
+    }
+  };
+
+  const filteredBookings = useMemo(() => {
+    const q = search.toLowerCase().trim();
+    return bookings.filter((b) => {
+      const status = b.status || 'Pending Confirmation';
+      if (statusFilter !== 'All' && status !== statusFilter) return false;
+      if (!q) return true;
+      return (
+        (b.devoteeName && b.devoteeName.toLowerCase().includes(q)) ||
+        (b.phoneNumber && b.phoneNumber.includes(q)) ||
+        (b.pujaType && b.pujaType.toLowerCase().includes(q)) ||
+        (b.cityArea && b.cityArea.toLowerCase().includes(q)) ||
+        (b.bookingId && b.bookingId.toLowerCase().includes(q))
+      );
+    });
+  }, [bookings, search, statusFilter]);
+
+  const filteredInquiries = useMemo(() => {
+    const q = search.toLowerCase().trim();
+    return inquiries.filter((inq) => {
+      if (!q) return true;
+      return (
+        (inq.name && inq.name.toLowerCase().includes(q)) ||
+        (inq.phone && inq.phone.includes(q)) ||
+        (inq.preferredPuja && inq.preferredPuja.toLowerCase().includes(q)) ||
+        (inq.message && inq.message.toLowerCase().includes(q))
+      );
+    });
+  }, [inquiries, search]);
+
+  const filteredReviews = useMemo(() => {
+    const q = search.toLowerCase().trim();
+    return reviews.filter((r) => {
+      if (!q) return true;
+      return (
+        (r.name && r.name.toLowerCase().includes(q)) ||
+        (r.loc && r.loc.toLowerCase().includes(q)) ||
+        (r.puja && r.puja.toLowerCase().includes(q)) ||
+        (r.text && r.text.toLowerCase().includes(q))
+      );
+    });
+  }, [reviews, search]);
+
+  const stats = useMemo(() => {
+    const pending = bookings.filter((b) => !b.status || b.status === 'Pending Confirmation').length;
+    const confirmed = bookings.filter(
+      (b) => b.status === 'Confirmed' || b.status === 'Completed'
+    ).length;
+    return {
+      totalBookings: bookings.length,
+      pending,
+      confirmed,
+      inquiriesCount: inquiries.length
+    };
+  }, [bookings, inquiries]);
+
+  const exportBookingsCSV = () => {
+    const headers = ['Booking ID', 'Devotee Name', 'Phone', 'Puja Type', 'Puja Date', 'City/Area', 'Status', 'Assigned Pandit', 'Created At'];
+    const rows = filteredBookings.map((b) => [
+      b.bookingId || '',
+      `"${(b.devoteeName || '').replace(/"/g, '""')}"`,
+      `"${(b.phoneNumber || '').replace(/"/g, '""')}"`,
+      `"${(b.pujaType || '').replace(/"/g, '""')}"`,
+      `"${(b.pujaDate || '').replace(/"/g, '""')}"`,
+      `"${(b.cityArea || '').replace(/"/g, '""')}"`,
+      `"${(b.status || 'Pending Confirmation').replace(/"/g, '""')}"`,
+      `"${(b.assignedPandit || '').replace(/"/g, '""')}"`,
+      b.createdAt ? new Date(b.createdAt).toLocaleString('en-IN') : ''
+    ]);
+    const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `pandit-bookings-${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+    showToast('Bookings CSV downloaded');
+  };
+
+  if (!isOpen) return null;
 
   return (
     <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 9999,
-        background: 'rgba(20, 3, 6, 0.75)',
-        backdropFilter: 'blur(10px)',
-        WebkitBackdropFilter: 'blur(10px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '16px'
-      }}
-      onClick={onClose}
+      className="fixed inset-0 z-[99999] flex items-center justify-center sm:p-4 bg-[#140307]/85 backdrop-blur-md admin-backdrop-in overscroll-none"
+      style={{ touchAction: 'none' }}
     >
       <div
-        style={{
-          maxWidth: '820px',
-          width: '100%',
-          maxHeight: '88vh',
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          border: '2px solid #D4AF37',
-          boxShadow: '0 24px 64px rgba(0, 0, 0, 0.5)',
-          overflow: 'hidden',
-          display: 'flex',
-          flexDirection: 'column',
-          animation: 'fadeIn 0.2s ease'
-        }}
-        onClick={(e) => e.stopPropagation()}
+        className={`w-full h-full sm:h-auto sm:max-h-[92vh] ${
+          isAuthenticated ? 'sm:max-w-6xl' : 'sm:max-w-lg'
+        } bg-gradient-to-b from-[#3A0B16] via-[#2B060F] to-[#1E040A] sm:rounded-2xl shadow-2xl border border-[#E8C37D]/30 overflow-hidden flex flex-col text-white admin-panel-in`}
+        style={{ fontFamily: 'var(--font-sans)', touchAction: 'auto' }}
       >
-        {/* Header */}
+        {/* Top Royal Maroon & Temple Gold Header */}
         <div
-          style={{
-            padding: '18px 24px',
-            background: 'linear-gradient(135deg, #2A040C 0%, #4E0A17 50%, #2A040C 100%)',
-            color: 'white',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            borderBottom: '1px solid rgba(212, 175, 55, 0.3)'
-          }}
+          className="bg-gradient-to-r from-[#4A0E1B] via-[#5C1222] to-[#3B0813] border-b border-[#E8C37D]/25 flex items-center justify-between gap-3 shrink-0"
+          style={{ padding: '14px 20px' }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div
-              style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '10px',
-                background: 'rgba(212, 175, 55, 0.2)',
-                border: '1px solid #D4AF37',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#F7DC6F'
-              }}
-            >
-              <Database className="w-5 h-5" />
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F3D58D] to-[#C8963E] text-[#2A040C] flex items-center justify-center shadow-lg shrink-0">
+              {isAuthenticated ? <ShieldCheck className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
             </div>
-            <div>
+            <div className="min-w-0">
               <h3
-                style={{
-                  fontFamily: "'Cormorant Garamond', serif",
-                  fontSize: '22px',
-                  fontWeight: '700',
-                  color: '#F7DC6F',
-                  margin: 0,
-                  lineHeight: '1.2'
-                }}
+                className="font-bold text-base sm:text-lg text-[#F7E3B5] truncate flex items-center gap-2"
+                style={{ fontFamily: 'var(--font-serif)' }}
               >
-                Devotee Inquiries &amp; Bookings
+                <span>ॐ Acharya Admin Portal</span>
               </h3>
-              <p style={{ margin: 0, fontSize: '11px', color: 'rgba(255, 255, 255, 0.75)' }}>
+              <p className="text-[11px] sm:text-xs text-[#E8C37D]/75 truncate">
                 {isAuthenticated
-                  ? `Confidential Database (${bookings.length} verified bookings)`
-                  : 'Encrypted Administrative Portal'}
+                  ? 'North Hindi Pandit • Live Bookings, Inquiries & Reviews'
+                  : 'Authorized Access Only • Protected Database'}
               </p>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="flex items-center gap-2 shrink-0">
             {isAuthenticated && (
               <>
                 <button
-                  onClick={() => fetchBookings(adminKey)}
-                  disabled={loading}
-                  style={{
-                    padding: '8px',
-                    borderRadius: '8px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(212, 175, 55, 0.3)',
-                    color: 'white',
-                    cursor: 'pointer'
-                  }}
-                  title="Refresh Records"
+                  onClick={() => fetchAllData(adminKey)}
+                  className="p-2 rounded-lg bg-white/10 hover:bg-[#E8C37D]/20 border border-[#E8C37D]/25 text-[#F7E3B5] transition-all"
+                  title="Refresh Data"
                 >
                   <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
                 </button>
                 <button
                   onClick={handleLogout}
-                  style={{
-                    padding: '8px',
-                    borderRadius: '8px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(212, 175, 55, 0.3)',
-                    color: '#FCA5A5',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    fontSize: '12px'
-                  }}
-                  title="Lock & Logout"
+                  className="px-2.5 sm:px-3 py-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-rose-200 text-xs font-semibold flex items-center gap-1.5 transition-all"
+                  title="Lock Portal"
                 >
-                  <LogOut className="w-4 h-4" />
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Lock</span>
                 </button>
               </>
             )}
             <button
               onClick={onClose}
-              style={{
-                padding: '8px',
-                borderRadius: '8px',
-                background: 'rgba(255, 255, 255, 0.1)',
-                border: '1px solid rgba(212, 175, 55, 0.3)',
-                color: 'white',
-                cursor: 'pointer'
-              }}
-              title="Close"
+              className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white/85 hover:text-white transition-all"
+              aria-label="Close Admin Portal"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Security Gate Form (If Not Authenticated) */}
+        {/* Toast Notification */}
+        {toast && (
+          <div
+            className={`mx-4 sm:mx-6 mt-3 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 border shadow-lg admin-card-in ${
+              toast.type === 'error'
+                ? 'bg-rose-500/20 border-rose-400/40 text-rose-100'
+                : 'bg-emerald-500/20 border-emerald-400/40 text-emerald-100'
+            }`}
+          >
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{toast.msg}</span>
+          </div>
+        )}
+
+        {/* Auth Gate vs Full Dashboard */}
         {!isAuthenticated ? (
-          <div style={{ padding: '40px 24px', background: '#FDFBF7', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+          <div className="flex-1 flex flex-col items-center justify-center text-center overflow-y-auto" style={{ padding: '28px 20px' }}>
             <div
-              style={{
-                width: '64px',
-                height: '64px',
-                borderRadius: '50%',
-                background: '#4E0A17',
-                color: '#D4AF37',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginBottom: '16px',
-                boxShadow: '0 8px 24px rgba(78, 10, 23, 0.25)'
-              }}
+              className="w-full max-w-md bg-white/[0.06] backdrop-blur-md border border-[#E8C37D]/30 rounded-2xl shadow-2xl admin-card-in"
+              style={{ padding: '28px 24px' }}
             >
-              <Lock className="w-8 h-8" />
-            </div>
-
-            <h4 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', fontWeight: '700', color: '#2A040C', margin: '0 0 8px' }}>
-              Admin Security Verification
-            </h4>
-            <p style={{ fontSize: '13.5px', color: '#6B4C53', maxWidth: '440px', margin: '0 0 24px', lineHeight: '1.5' }}>
-              This portal contains confidential devotee contact numbers and addresses. Please enter the authorized Admin Security Key to proceed.
-            </p>
-
-            <form onSubmit={handleLogin} style={{ width: '100%', maxWidth: '380px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div style={{ position: 'relative' }}>
-                <KeyRound
-                  style={{
-                    width: '18px',
-                    height: '18px',
-                    color: '#997312',
-                    position: 'absolute',
-                    left: '14px',
-                    top: '50%',
-                    transform: 'translateY(-50%)'
-                  }}
-                />
-                <input
-                  type="password"
-                  placeholder="Enter Admin Security Key..."
-                  value={keyInput}
-                  onChange={(e) => setKeyInput(e.target.value)}
-                  autoFocus
-                  style={{
-                    width: '100%',
-                    padding: '12px 14px 12px 42px',
-                    borderRadius: '12px',
-                    border: authError ? '1.5px solid #DC2626' : '1.5px solid rgba(212, 175, 55, 0.6)',
-                    background: 'white',
-                    fontSize: '14px',
-                    outline: 'none',
-                    letterSpacing: '1px'
-                  }}
-                />
-              </div>
-
-              {authError && (
-                <div style={{ color: '#DC2626', fontSize: '12.5px', fontWeight: '600', textAlign: 'left' }}>
-                  ⚠️ {authError}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={loading}
-                style={{
-                  padding: '13px 20px',
-                  borderRadius: '12px',
-                  background: 'linear-gradient(135deg, #4E0A17 0%, #2A040C 100%)',
-                  color: '#F7DC6F',
-                  fontWeight: '700',
-                  fontSize: '14px',
-                  border: '1px solid #D4AF37',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  boxShadow: '0 4px 14px rgba(78, 10, 23, 0.3)'
-                }}
+              <div
+                className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F3D58D] to-[#C8963E] text-[#2A040C] flex items-center justify-center shadow-lg"
+                style={{ margin: '0 auto 16px' }}
               >
-                {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
-                <span>{loading ? 'Verifying Key...' : 'Unlock Protected Records'}</span>
-              </button>
-            </form>
+                <KeyRound className="w-7 h-7" />
+              </div>
+              <h4
+                className="text-xl sm:text-2xl font-bold text-[#F7E3B5]"
+                style={{ fontFamily: 'var(--font-serif)', marginBottom: '8px' }}
+              >
+                Admin Security Verification
+              </h4>
+              <p className="text-xs sm:text-sm text-white/75 leading-relaxed" style={{ marginBottom: '22px' }}>
+                Devotee bookings, phone numbers, aur inquiries ko dekhne ke liye apna private Admin Security Key darj karein.
+              </p>
+
+              <form onSubmit={handleLogin} className="text-left" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                <div>
+                  <label
+                    className="block text-[11px] font-bold uppercase tracking-wider text-[#E8C37D]"
+                    style={{ marginBottom: '6px' }}
+                  >
+                    Admin Security Key
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showKey ? 'text' : 'password'}
+                      value={keyInput}
+                      onChange={(e) => setKeyInput(e.target.value)}
+                      placeholder="Enter security key..."
+                      className="w-full rounded-xl bg-[#1A0308]/80 border border-[#E8C37D]/35 text-white placeholder-white/40 text-sm focus:outline-none focus:border-[#E8C37D] focus:ring-2 focus:ring-[#E8C37D]/25 transition-all"
+                      style={{ padding: '11px 42px 11px 14px' }}
+                      autoFocus
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowKey((prev) => !prev)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#E8C37D]/80 hover:text-[#F7E3B5]"
+                      aria-label={showKey ? 'Hide key' : 'Show key'}
+                    >
+                      {showKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                {authError && (
+                  <div
+                    className="rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-medium"
+                    style={{ padding: '10px 12px' }}
+                  >
+                    {authError}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full rounded-xl bg-gradient-to-r from-[#EA580C] via-[#E89B3C] to-[#D4AF37] text-[#1A0408] font-bold text-sm shadow-lg hover:brightness-110 active:scale-[0.99] transition-all disabled:opacity-60 cursor-pointer"
+                  style={{ padding: '12px 16px' }}
+                >
+                  {loading ? 'Verifying...' : 'Unlock Admin Dashboard'}
+                </button>
+              </form>
+            </div>
           </div>
         ) : (
-          <>
-            {/* Search Filter */}
-            <div
-              style={{
-                padding: '14px 20px',
-                background: '#FDFBF7',
-                borderBottom: '1px solid rgba(212, 175, 55, 0.2)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px'
-              }}
-            >
-              <div style={{ position: 'relative', flex: 1 }}>
-                <Search
-                  style={{
-                    width: '16px',
-                    height: '16px',
-                    color: '#997312',
-                    position: 'absolute',
-                    left: '12px',
-                    top: '50%',
-                    transform: 'translateY(-50%)'
-                  }}
-                />
-                <input
-                  type="text"
-                  placeholder="Search by devotee name, phone, booking ID, or puja..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '9px 14px 9px 36px',
-                    borderRadius: '10px',
-                    border: '1px solid rgba(212, 175, 55, 0.4)',
-                    background: 'white',
-                    fontSize: '13px',
-                    outline: 'none',
-                    fontFamily: "'Inter', sans-serif"
-                  }}
-                />
+          <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+            {/* Summary KPI Cards */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 px-4 sm:px-6 pt-4 pb-3 shrink-0">
+              <div className="bg-white/[0.06] border border-[#E8C37D]/20 rounded-xl p-3 flex items-center gap-3 admin-card-in">
+                <div className="w-9 h-9 rounded-lg bg-[#E8C37D]/15 text-[#F3D58D] flex items-center justify-center shrink-0">
+                  <Database className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] text-white/65 truncate">Total Bookings</p>
+                  <p className="text-lg sm:text-xl font-bold text-white leading-tight">{stats.totalBookings}</p>
+                </div>
               </div>
-              <span style={{ fontSize: '12px', fontWeight: '600', color: '#7A3D48', whiteSpace: 'nowrap' }}>
-                Showing {filtered.length} of {bookings.length}
-              </span>
+
+              <div className="bg-white/[0.06] border border-amber-400/25 rounded-xl p-3 flex items-center gap-3 admin-card-in" style={{ animationDelay: '50ms' }}>
+                <div className="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+                  <Clock className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] text-white/65 truncate">Pending Action</p>
+                  <p className="text-lg sm:text-xl font-bold text-amber-300 leading-tight">{stats.pending}</p>
+                </div>
+              </div>
+
+              <div className="bg-white/[0.06] border border-emerald-400/25 rounded-xl p-3 flex items-center gap-3 admin-card-in" style={{ animationDelay: '100ms' }}>
+                <div className="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] text-white/65 truncate">Confirmed / Done</p>
+                  <p className="text-lg sm:text-xl font-bold text-emerald-300 leading-tight">{stats.confirmed}</p>
+                </div>
+              </div>
+
+              <div className="bg-white/[0.06] border border-sky-400/25 rounded-xl p-3 flex items-center gap-3 admin-card-in" style={{ animationDelay: '150ms' }}>
+                <div className="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0">
+                  <Inbox className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] text-white/65 truncate">Inquiries</p>
+                  <p className="text-lg sm:text-xl font-bold text-sky-300 leading-tight">{stats.inquiriesCount}</p>
+                </div>
+              </div>
             </div>
 
-            {/* Bookings List */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: '18px 20px', background: '#FAF7F2' }}>
-              {filtered.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '48px 16px', color: '#7A3D48' }}>
-                  <div style={{ fontSize: '36px', marginBottom: '8px' }}>📭</div>
-                  <h4 style={{ fontSize: '16px', fontWeight: '700', margin: '0 0 4px' }}>No Bookings Found</h4>
-                  <p style={{ fontSize: '13px', margin: 0, opacity: 0.8 }}>
-                    {search ? 'Try adjusting your search query.' : 'New inquiries from the website will appear here in real-time.'}
-                  </p>
+            {/* Tabs + Search + Export Bar */}
+            <div className="px-4 sm:px-6 pb-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5 border-b border-[#E8C37D]/15 shrink-0">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
+                {[
+                  { id: 'bookings', label: `Bookings (${bookings.length})`, icon: Calendar },
+                  { id: 'inquiries', label: `Inquiries (${inquiries.length})`, icon: Inbox },
+                  { id: 'reviews', label: `Reviews (${reviews.length})`, icon: Star }
+                ].map((tab) => {
+                  const Icon = tab.icon;
+                  const active = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => {
+                        setActiveTab(tab.id);
+                        setConfirmDeleteId(null);
+                      }}
+                      className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all ${
+                        active
+                          ? 'bg-gradient-to-r from-[#F3D58D] to-[#D4AF37] text-[#2A040C] shadow-md'
+                          : 'bg-white/[0.06] text-white/75 hover:bg-white/10 hover:text-white border border-white/10'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <div className="relative flex-1 md:w-64">
+                  <Search className="w-4 h-4 text-[#E8C37D]/70 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search name, phone, puja, city..."
+                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#190308]/80 border border-[#E8C37D]/25 text-xs sm:text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#E8C37D]"
+                  />
+                </div>
+
+                {activeTab === 'bookings' && (
+                  <button
+                    onClick={exportBookingsCSV}
+                    className="px-3 py-2 rounded-xl bg-white/10 hover:bg-[#E8C37D]/20 border border-[#E8C37D]/30 text-[#F7E3B5] text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all"
+                    title="Export filtered bookings to Excel/CSV"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">CSV</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Status Filter Pills (Bookings Tab) */}
+            {activeTab === 'bookings' && (
+              <div className="px-4 sm:px-6 py-2.5 flex items-center gap-1.5 overflow-x-auto border-b border-white/10 bg-black/15 shrink-0">
+                {['All', ...BOOKING_STATUSES].map((st) => (
+                  <button
+                    key={st}
+                    onClick={() => setStatusFilter(st)}
+                    className={`px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap transition-all ${
+                      statusFilter === st
+                        ? 'bg-[#E8C37D] text-[#2A040C]'
+                        : 'bg-white/[0.06] text-white/70 hover:bg-white/15'
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Main Scrollable Content */}
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3">
+              {loading && bookings.length === 0 ? (
+                <div className="py-16 text-center text-white/70 text-sm">
+                  <RefreshCw className="w-7 h-7 animate-spin mx-auto mb-3 text-[#E8C37D]" />
+                  Loading records...
+                </div>
+              ) : activeTab === 'bookings' ? (
+                filteredBookings.length === 0 ? (
+                  <div className="py-16 text-center text-white/60 text-sm">
+                    Koi booking record nahi mila.
+                  </div>
+                ) : (
+                  filteredBookings.map((b, idx) => {
+                    const id = b.bookingId || b._id;
+                    const status = b.status || 'Pending Confirmation';
+                    const waText = `Namaste ${b.devoteeName || ''} Ji! North Hindi Pandit se aapki ${b.pujaType || 'Puja'} (${b.pujaDate || 'Scheduled'}) ke liye confirmation call/message hai.`;
+                    return (
+                      <div
+                        key={id || idx}
+                        className="bg-white/[0.06] hover:bg-white/[0.09] border border-[#E8C37D]/20 rounded-2xl p-4 transition-all admin-card-in"
+                        style={{ animationDelay: `${Math.min(idx * 35, 250)}ms` }}
+                      >
+                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                          <div className="space-y-1.5 min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-bold text-base text-[#F7E3B5]">
+                                {b.devoteeName || 'Devotee'}
+                              </span>
+                              <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-black/30 text-[#E8C37D] border border-[#E8C37D]/20">
+                                {b.bookingId || 'REF'}
+                              </span>
+                              <span
+                                className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
+                                  STATUS_BADGE_STYLES[status] || STATUS_BADGE_STYLES['Pending Confirmation']
+                                }`}
+                              >
+                                {status}
+                              </span>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/80">
+                              <span className="flex items-center gap-1 font-medium text-white">
+                                <Sparkles className="w-3.5 h-3.5 text-[#E8C37D]" />
+                                {b.pujaType || 'Vedic Puja'}
+                              </span>
+                              <span className="flex items-center gap-1">
+                                <Calendar className="w-3.5 h-3.5 text-[#E8C37D]/80" />
+                                {b.pujaDate || 'Flexible'} {b.preferredTime ? `(${b.preferredTime})` : ''}
+                              </span>
+                              {b.cityArea && (
+                                <span className="flex items-center gap-1">
+                                  <MapPin className="w-3.5 h-3.5 text-[#E8C37D]/80" />
+                                  {b.cityArea}
+                                </span>
+                              )}
+                              {b.createdAt && (
+                                <span className="text-white/50">
+                                  {new Date(b.createdAt).toLocaleDateString('en-IN', {
+                                    day: '2-digit',
+                                    month: 'short',
+                                    hour: '2-digit',
+                                    minute: '2-digit'
+                                  })}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Controls: Status + Assign Pandit + Call/WA/Delete */}
+                          <div className="flex flex-wrap items-center gap-2 shrink-0">
+                            <select
+                              value={status}
+                              onChange={(e) => handleBookingUpdate(id, { status: e.target.value })}
+                              className="px-2.5 py-1.5 rounded-lg bg-[#1A0308] border border-[#E8C37D]/35 text-xs text-white focus:outline-none focus:border-[#E8C37D]"
+                              aria-label="Booking Status"
+                            >
+                              {BOOKING_STATUSES.map((s) => (
+                                <option key={s} value={s}>
+                                  {s}
+                                </option>
+                              ))}
+                            </select>
+
+                            <div className="flex items-center bg-[#1A0308] border border-[#E8C37D]/25 rounded-lg overflow-hidden">
+                              <UserCheck className="w-3.5 h-3.5 text-[#E8C37D]/70 ml-2 shrink-0" />
+                              <input
+                                type="text"
+                                value={panditDrafts[id] ?? ''}
+                                onChange={(e) =>
+                                  setPanditDrafts((prev) => ({ ...prev, [id]: e.target.value }))
+                                }
+                                onBlur={() => {
+                                  if ((panditDrafts[id] || '') !== (b.assignedPandit || '')) {
+                                    handleBookingUpdate(id, { assignedPandit: panditDrafts[id] || '' });
+                                  }
+                                }}
+                                placeholder="Assign Pandit..."
+                                className="w-28 sm:w-32 px-2 py-1.5 bg-transparent text-xs text-white placeholder-white/35 focus:outline-none"
+                              />
+                            </div>
+
+                            {b.phoneNumber && (
+                              <>
+                                <a
+                                  href={`tel:${b.phoneNumber}`}
+                                  className="px-2.5 py-1.5 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1 transition-all"
+                                >
+                                  <Phone className="w-3.5 h-3.5" />
+                                  <span>Call</span>
+                                </a>
+                                <a
+                                  href={`https://wa.me/91${b.phoneNumber.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(waText)}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="px-2.5 py-1.5 rounded-lg bg-[#25D366]/85 hover:bg-[#25D366] text-[#082414] text-xs font-bold flex items-center gap-1 transition-all"
+                                >
+                                  <MessageSquare className="w-3.5 h-3.5" />
+                                  <span>WA</span>
+                                </a>
+                              </>
+                            )}
+
+                            {confirmDeleteId === id ? (
+                              <button
+                                onClick={() => handleDeleteBooking(id)}
+                                className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-all"
+                              >
+                                Confirm?
+                              </button>
+                            ) : (
+                              <button
+                                onClick={() => setConfirmDeleteId(id)}
+                                className="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/35 text-rose-300 border border-rose-400/25 transition-all"
+                                title="Delete Booking"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })
+                )
+              ) : activeTab === 'inquiries' ? (
+                filteredInquiries.length === 0 ? (
+                  <div className="py-16 text-center text-white/60 text-sm">
+                    Abhi koi inquiry nahi hai.
+                  </div>
+                ) : (
+                  filteredInquiries.map((inq, idx) => {
+                    const id = inq.inquiryId || inq._id;
+                    const status = inq.status || 'New';
+                    return (
+                      <div
+                        key={id || idx}
+                        className="bg-white/[0.06] border border-[#E8C37D]/20 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 admin-card-in"
+                      >
+                        <div className="space-y-1 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-bold text-sm sm:text-base text-[#F7E3B5]">
+                              {inq.name || 'Devotee'}
+                            </span>
+                            <span
+                              className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
+                                STATUS_BADGE_STYLES[status] || STATUS_BADGE_STYLES.New
+                              }`}
+                            >
+                              {status}
+                            </span>
+                            {inq.preferredPuja && (
+                              <span className="text-xs text-[#E8C37D]/90">{inq.preferredPuja}</span>
+                            )}
+                          </div>
+                          {inq.message && (
+                            <p className="text-xs text-white/75 line-clamp-2">{inq.message}</p>
+                          )}
+                          <p className="text-[11px] text-white/45">
+                            {inq.phone} {inq.createdAt ? `• ${new Date(inq.createdAt).toLocaleString('en-IN')}` : ''}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <select
+                            value={status}
+                            onChange={(e) => handleInquiryStatus(id, e.target.value)}
+                            className="px-2.5 py-1.5 rounded-lg bg-[#1A0308] border border-[#E8C37D]/35 text-xs text-white focus:outline-none"
+                          >
+                            {INQUIRY_STATUSES.map((s) => (
+                              <option key={s} value={s}>{s}</option>
+                            ))}
+                          </select>
+                          {inq.phone && (
+                            <a
+                              href={`tel:${inq.phone}`}
+                              className="px-2.5 py-1.5 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1"
+                            >
+                              <Phone className="w-3.5 h-3.5" />
+                              <span>Call</span>
+                            </a>
+                          )}
+                          {confirmDeleteId === id ? (
+                            <button
+                              onClick={() => handleDeleteInquiry(id)}
+                              className="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold"
+                            >
+                              Confirm?
+                            </button>
+                          ) : (
+                            <button
+                              onClick={() => setConfirmDeleteId(id)}
+                              className="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/35 text-rose-300 border border-rose-400/25"
+                              title="Delete Inquiry"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })
+                )
+              ) : filteredReviews.length === 0 ? (
+                <div className="py-16 text-center text-white/60 text-sm">
+                  Koi review nahi mila.
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                  {filtered.map((b, idx) => (
+                filteredReviews.map((r, idx) => {
+                  const id = r.id || r._id;
+                  return (
                     <div
-                      key={b.bookingId || idx}
-                      style={{
-                        background: 'white',
-                        borderRadius: '14px',
-                        border: '1px solid rgba(212, 175, 55, 0.28)',
-                        padding: '16px 20px',
-                        boxShadow: '0 2px 10px rgba(0, 0, 0, 0.04)',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '10px'
-                      }}
+                      key={id || idx}
+                      className="bg-white/[0.06] border border-[#E8C37D]/20 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3 admin-card-in"
                     >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <span
-                            style={{
-                              background: 'rgba(212, 175, 55, 0.15)',
-                              color: '#4E0A17',
-                              border: '1px solid #D4AF37',
-                              fontSize: '11px',
-                              fontWeight: '800',
-                              padding: '3px 8px',
-                              borderRadius: '6px'
-                            }}
-                          >
-                            {b.bookingId}
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-bold text-sm text-[#F7E3B5]">{r.name}</span>
+                          <span className="text-xs text-amber-300 font-semibold">
+                            {'★'.repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)))}
                           </span>
-                          <strong style={{ fontSize: '16px', color: '#2A040C' }}>
-                            {b.devoteeName}
-                          </strong>
+                          <span className="text-[11px] text-white/55">
+                            {r.loc || 'Hyderabad'} • {r.puja || 'Vedic Puja'}
+                          </span>
                         </div>
-
-                        <span
-                          style={{
-                            background: '#E8F5E9',
-                            color: '#107C41',
-                            border: '1px solid rgba(16, 124, 65, 0.3)',
-                            fontSize: '11px',
-                            fontWeight: '700',
-                            padding: '3px 10px',
-                            borderRadius: '100px'
-                          }}
-                        >
-                          ✓ {b.status || 'Active Inquiry'}
-                        </span>
+                        <p className="text-xs text-white/80 leading-relaxed">{r.text}</p>
                       </div>
 
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '12.5px', color: '#4A1A22' }}>
-                        <div>
-                          <strong>Puja:</strong> <span style={{ color: '#4E0A17', fontWeight: '600' }}>{b.pujaType}</span>
-                        </div>
-                        {b.cityArea && (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                            <MapPin className="w-3.5 h-3.5 text-amber-700" />
-                            <span>{b.cityArea}</span>
-                          </div>
-                        )}
-                        {b.pujaDate && (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                            <Calendar className="w-3.5 h-3.5 text-amber-700" />
-                            <span>{b.pujaDate}</span>
-                          </div>
-                        )}
-                      </div>
-
-                      <div
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          paddingTop: '8px',
-                          borderTop: '1px solid rgba(0, 0, 0, 0.06)',
-                          flexWrap: 'wrap',
-                          gap: '8px'
-                        }}
-                      >
-                        <span style={{ fontSize: '11.5px', color: '#7A3D48' }}>
-                          Received: {b.createdAt ? new Date(b.createdAt).toLocaleString() : 'Recent'}
-                        </span>
-
-                        <div style={{ display: 'flex', gap: '8px' }}>
-                          <a
-                            href={`tel:${b.phoneNumber}`}
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '6px',
-                              background: 'rgba(78, 10, 23, 0.08)',
-                              color: '#4E0A17',
-                              border: '1px solid rgba(78, 10, 23, 0.25)',
-                              padding: '5px 12px',
-                              borderRadius: '6px',
-                              fontSize: '12px',
-                              fontWeight: '600',
-                              textDecoration: 'none'
-                            }}
+                      <div className="shrink-0">
+                        {confirmDeleteId === id ? (
+                          <button
+                            onClick={() => handleDeleteReview(id)}
+                            className="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold"
                           >
-                            <Phone className="w-3.5 h-3.5" />
-                            <span>{b.phoneNumber}</span>
-                          </a>
-                          <a
-                            href={`https://wa.me/91${b.phoneNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
-                              `Namaste ${b.devoteeName} Ji! We received your booking request for ${b.pujaType}. Our senior Pandit Ji is ready to discuss the shubh muhurat.`
-                            )}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '6px',
-                              background: '#25D366',
-                              color: 'white',
-                              padding: '5px 12px',
-                              borderRadius: '6px',
-                              fontSize: '12px',
-                              fontWeight: '600',
-                              textDecoration: 'none'
-                            }}
+                            Confirm?
+                          </button>
+                        ) : (
+                          <button
+                            onClick={() => setConfirmDeleteId(id)}
+                            className="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/35 text-rose-300 border border-rose-400/25"
+                            title="Delete Review"
                           >
-                            <MessageSquare className="w-3.5 h-3.5" />
-                            <span>WhatsApp</span>
-                          </a>
-                        </div>
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
                       </div>
                     </div>
-                  ))}
-                </div>
+                  );
+                })
               )}
             </div>
-          </>
+          </div>
         )}
       </div>
     </div>

@@ -178,6 +178,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en' }) {
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
+                  decoding="async"
                   style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
                 />
               ) : (

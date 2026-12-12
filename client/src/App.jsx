@@ -1,20 +1,21 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import ContactPage from './components/ContactPage';
-import AboutPage from './components/AboutPage';
 import PujaServices from './components/PujaServices';
-import TeamSection from './components/TeamSection';
-import Testimonials from './components/Testimonials';
-import CoverageSection from './components/CoverageSection';
-import StatsCounter from './components/StatsCounter';
-import FAQAccordion from './components/FAQAccordion';
-import FinalCTA from './components/FinalCTA';
-import Footer from './components/Footer';
-import FloatingWidgets from './components/FloatingWidgets';
-import AdminModal from './components/AdminModal';
-import SmartReviewFunnel from './components/SmartReviewFunnel';
 import { trackConversionAction, trackPageView } from './utils/analytics';
+
+const ContactPage = lazy(() => import('./components/ContactPage'));
+const AboutPage = lazy(() => import('./components/AboutPage'));
+const TeamSection = lazy(() => import('./components/TeamSection'));
+const Testimonials = lazy(() => import('./components/Testimonials'));
+const CoverageSection = lazy(() => import('./components/CoverageSection'));
+const StatsCounter = lazy(() => import('./components/StatsCounter'));
+const FAQAccordion = lazy(() => import('./components/FAQAccordion'));
+const FinalCTA = lazy(() => import('./components/FinalCTA'));
+const Footer = lazy(() => import('./components/Footer'));
+const FloatingWidgets = lazy(() => import('./components/FloatingWidgets'));
+const AdminModal = lazy(() => import('./components/AdminModal'));
+const SmartReviewFunnel = lazy(() => import('./components/SmartReviewFunnel'));
 
 export default function App() {
   const [lang, setLang] = useState(() => {
@@ -49,22 +50,7 @@ export default function App() {
   };
   const [showAboutPage, setShowAboutPage] = useState(false);
 
-  // Fetch initial bookings count from Node.js Express backend
-  const fetchBookingsCount = async () => {
-    try {
-      const res = await fetch('/api/bookings');
-      if (res.ok) {
-        const data = await res.json();
-        setBookingCount(data.length);
-      }
-    } catch (err) {
-      console.log('API offline or initial load');
-    }
-  };
-
   useEffect(() => {
-    fetchBookingsCount();
-
     // Prevent auto-scroll on refresh so top shloka & navbar always start at (0, 0)
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
@@ -248,13 +234,15 @@ export default function App() {
 
   if (showReviewPage) {
     return (
-      <SmartReviewFunnel
-        onGoHome={() => {
-          window.history.pushState(null, '', '/');
-          setShowReviewPage(false);
-          window.scrollTo(0, 0);
-        }}
-      />
+      <Suspense fallback={null}>
+        <SmartReviewFunnel
+          onGoHome={() => {
+            window.history.pushState(null, '', '/');
+            setShowReviewPage(false);
+            window.scrollTo(0, 0);
+          }}
+        />
+      </Suspense>
     );
   }
 
@@ -288,62 +276,72 @@ export default function App() {
       />
 
       <main className="flex-1 w-full" style={{ width: '100%' }}>
-        {showContactPage ? (
-          <ContactPage
-            onGoHome={handleGoHomeFromContact}
-            onBookNow={handleBookNowFromContact}
-            currentLang={lang}
-          />
-        ) : showAboutPage ? (
-          <AboutPage
-            onGoHome={handleGoHomeFromAbout}
-            onBookNow={handleBookNowFromAbout}
-            currentLang={lang}
-          />
-        ) : (
-          <>
-            {/* 2. Hero Section with Rotating Mandala, Floating Particles, Trust Bar & Glass Lead Form */}
-            <Hero
-              onBookingSuccess={handleBookingSuccess}
+        <Suspense fallback={null}>
+          {showContactPage ? (
+            <ContactPage
+              onGoHome={handleGoHomeFromContact}
+              onBookNow={handleBookNowFromContact}
               currentLang={lang}
-              selectedPuja={selectedPuja}
             />
+          ) : showAboutPage ? (
+            <AboutPage
+              onGoHome={handleGoHomeFromAbout}
+              onBookNow={handleBookNowFromAbout}
+              currentLang={lang}
+            />
+          ) : (
+            <>
+              {/* 2. Hero Section with Rotating Mandala, Floating Particles, Trust Bar & Glass Lead Form */}
+              <Hero
+                onBookingSuccess={handleBookingSuccess}
+                currentLang={lang}
+                selectedPuja={selectedPuja}
+              />
 
-            {/* 3. Popular Puja Services Showcase */}
-            <PujaServices onSelectPuja={handleSelectPuja} currentLang={lang} />
+              {/* 3. Popular Puja Services Showcase */}
+              <PujaServices onSelectPuja={handleSelectPuja} currentLang={lang} />
 
-            {/* 4. Our Senior Verified Acharyas & Pandits (Team Section) */}
-            <TeamSection onSelectPandit={handleSelectPandit} currentLang={lang} />
+              {/* 4. Our Senior Verified Acharyas & Pandits (Team Section) */}
+              <TeamSection onSelectPandit={handleSelectPandit} currentLang={lang} />
 
-            {/* 5. 15,000+ Families Blessed (Marquee Track) */}
-            <Testimonials currentLang={lang} />
+              {/* 5. 15,000+ Families Blessed (Marquee Track) */}
+              <Testimonials currentLang={lang} />
 
-            {/* 6. Coverage Localities & Interactive Map */}
-            <CoverageSection currentLang={lang} />
+              {/* 6. Coverage Localities & Interactive Map */}
+              <CoverageSection currentLang={lang} />
 
-            {/* 7. Key Performance Stats Counter */}
-            <StatsCounter currentLang={lang} />
+              {/* 7. Key Performance Stats Counter */}
+              <StatsCounter currentLang={lang} />
 
-            {/* 8. Frequently Asked Questions Accordion */}
-            <FAQAccordion currentLang={lang} />
+              {/* 8. Frequently Asked Questions Accordion */}
+              <FAQAccordion currentLang={lang} />
 
-            {/* 9. Final Call-to-Action Banner */}
-            <FinalCTA currentLang={lang} />
-          </>
-        )}
+              {/* 9. Final Call-to-Action Banner */}
+              <FinalCTA currentLang={lang} />
+            </>
+          )}
+        </Suspense>
       </main>
 
       {/* 10. Master Footer */}
-      <Footer onOpenBooking={scrollToHero} currentLang={lang} />
+      <Suspense fallback={null}>
+        <Footer onOpenBooking={scrollToHero} currentLang={lang} />
+      </Suspense>
 
       {/* 11. Floating Call/WhatsApp Mobile Sticky Bar & Desktop Widget */}
-      <FloatingWidgets currentLang={lang} />
+      <Suspense fallback={null}>
+        <FloatingWidgets currentLang={lang} />
+      </Suspense>
 
       {/* 12. Admin Database Modal (Connects to Node.js Backend API) */}
-      <AdminModal
-        isOpen={adminModalOpen}
-        onClose={() => setAdminModalOpen(false)}
-      />
+      {adminModalOpen && (
+        <Suspense fallback={null}>
+          <AdminModal
+            isOpen={adminModalOpen}
+            onClose={() => setAdminModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

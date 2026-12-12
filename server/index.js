@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import fs from 'fs';
 import path from 'path';
+import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 import { sendWhatsAppNotification } from './whatsappService.js';
 import { sendEmailNotification } from './emailService.js';
@@ -10,6 +11,7 @@ import { validateDevoteeName, validateDevoteePhone, isHoneypotTriggered, isRateL
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -32,8 +34,8 @@ app.use((req, res, next) => {
 
 // Admin Security Gate: Protect devotee personal data & booking records
 const requireAdminAuth = (req, res, next) => {
-  const adminKey = req.headers['x-admin-key'] || req.query.admin_key;
-  const configuredSecret = process.env.ADMIN_SECRET_KEY || 'panditji-secure-admin-2026';
+  const adminKey = String(req.headers['x-admin-key'] || req.query.admin_key || '').trim();
+  const configuredSecret = String(process.env.ADMIN_SECRET_KEY || 'panditji-secure-admin-2026').trim();
 
   if (!adminKey || adminKey !== configuredSecret) {
     return res.status(403).json({
@@ -600,6 +602,54 @@ app.get(['/api/bookings', '/bookings'], requireAdminAuth, async (req, res) => {
   res.json(bookings);
 });
 
+app.patch(['/api/bookings/:id', '/bookings/:id'], requireAdminAuth, async (req, res) => {
+  const { id } = req.params;
+  const { status, assignedPandit, notes } = req.body || {};
+  const updates = {};
+  if (typeof status === 'string' && status.trim()) updates.status = status.trim().slice(0, 60);
+  if (typeof assignedPandit === 'string') updates.assignedPandit = assignedPandit.trim().slice(0, 80);
+  if (typeof notes === 'string') updates.notes = notes.trim().slice(0, 500);
+
+  if (getDBStatus()) {
+    try {
+      const updated = await Booking.findOneAndUpdate(
+        { $or: [{ bookingId: id }, ...(id.match(/^[0-9a-fA-F]{24}$/) ? [{ _id: id }] : [])] },
+        { $set: updates },
+        { new: true }
+      ).lean();
+      if (updated) return res.json({ success: true, booking: updated });
+    } catch (err) {
+      console.error('[MongoDB Booking Update Error]', err.message);
+    }
+  }
+
+  const bookings = readJSON(bookingsFile);
+  const idx = bookings.findIndex((b) => b.bookingId === id || b._id === id);
+  if (idx === -1) return res.status(404).json({ success: false, message: 'Booking not found' });
+  bookings[idx] = { ...bookings[idx], ...updates };
+  writeJSON(bookingsFile, bookings);
+  res.json({ success: true, booking: bookings[idx] });
+});
+
+app.delete(['/api/bookings/:id', '/bookings/:id'], requireAdminAuth, async (req, res) => {
+  const { id } = req.params;
+  if (getDBStatus()) {
+    try {
+      const deleted = await Booking.findOneAndDelete({
+        $or: [{ bookingId: id }, ...(id.match(/^[0-9a-fA-F]{24}$/) ? [{ _id: id }] : [])]
+      });
+      if (deleted) return res.json({ success: true });
+    } catch (err) {
+      console.error('[MongoDB Booking Delete Error]', err.message);
+    }
+  }
+
+  const bookings = readJSON(bookingsFile);
+  const next = bookings.filter((b) => b.bookingId !== id && b._id !== id);
+  writeJSON(bookingsFile, next);
+  res.json({ success: true });
+});
+
 app.post(['/api/inquiries', '/inquiries'], async (req, res) => {
   try {
     // 1. Invisible Anti-Bot Honeypot Trap
@@ -740,6 +790,70 @@ app.get(['/api/inquiries', '/inquiries'], requireAdminAuth, async (req, res) => 
   }
   const inquiries = readJSON(inquiriesFile);
   res.json(inquiries);
+});
+
+app.patch(['/api/inquiries/:id', '/inquiries/:id'], requireAdminAuth, async (req, res) => {
+  const { id } = req.params;
+  const { status } = req.body || {};
+  const nextStatus = typeof status === 'string' && status.trim() ? status.trim().slice(0, 40) : 'Contacted';
+
+  if (getDBStatus()) {
+    try {
+      const updated = await Inquiry.findOneAndUpdate(
+        { $or: [{ inquiryId: id }, ...(id.match(/^[0-9a-fA-F]{24}$/) ? [{ _id: id }] : [])] },
+        { $set: { status: nextStatus } },
+        { new: true }
+      ).lean();
+      if (updated) return res.json({ success: true, inquiry: updated });
+    } catch (err) {
+      console.error('[MongoDB Inquiry Update Error]', err.message);
+    }
+  }
+
+  const inquiries = readJSON(inquiriesFile);
+  const idx = inquiries.findIndex((inq) => inq.inquiryId === id || inq._id === id);
+  if (idx === -1) return res.status(404).json({ success: false, message: 'Inquiry not found' });
+  inquiries[idx] = { ...inquiries[idx], status: nextStatus };
+  writeJSON(inquiriesFile, inquiries);
+  res.json({ success: true, inquiry: inquiries[idx] });
+});
+
+app.delete(['/api/inquiries/:id', '/inquiries/:id'], requireAdminAuth, async (req, res) => {
+  const { id } = req.params;
+  if (getDBStatus()) {
+    try {
+      const deleted = await Inquiry.findOneAndDelete({
+        $or: [{ inquiryId: id }, ...(id.match(/^[0-9a-fA-F]{24}$/) ? [{ _id: id }] : [])]
+      });
+      if (deleted) return res.json({ success: true });
+    } catch (err) {
+      console.error('[MongoDB Inquiry Delete Error]', err.message);
+    }
+  }
+
+  const inquiries = readJSON(inquiriesFile);
+  const next = inquiries.filter((inq) => inq.inquiryId !== id && inq._id !== id);
+  writeJSON(inquiriesFile, next);
+  res.json({ success: true });
+});
+
+app.delete(['/api/reviews/:id', '/reviews/:id'], requireAdminAuth, async (req, res) => {
+  const { id } = req.params;
+  if (getDBStatus()) {
+    try {
+      const deleted = await Review.findOneAndDelete({
+        $or: [{ id }, ...(id.match(/^[0-9a-fA-F]{24}$/) ? [{ _id: id }] : [])]
+      });
+      if (deleted) return res.json({ success: true });
+    } catch (err) {
+      console.error('[MongoDB Review Delete Error]', err.message);
+    }
+  }
+
+  const reviews = readJSON(reviewsFile);
+  const next = reviews.filter((r) => r.id !== id && r._id !== id);
+  writeJSON(reviewsFile, next);
+  res.json({ success: true });
 });
 
 // Reviews API - Get and Post real devotee reviews with Live Auto-Sync
