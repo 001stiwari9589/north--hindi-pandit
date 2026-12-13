@@ -42,9 +42,11 @@ export default function AdminLayout() {
     setTimeout(() => setToast(null), 3200);
   };
 
-  // Inject noindex, nofollow meta tag on /admin pages
+  // Inject noindex, nofollow meta tag & remove public body bottom-padding on /admin
   useEffect(() => {
     document.title = 'Admin Panel | North Hindi Pandit';
+    const prevPaddingBottom = document.body.style.paddingBottom;
+    document.body.style.paddingBottom = '0px';
     let robotsMeta = document.querySelector('meta[name="robots"]');
     const prevContent = robotsMeta?.getAttribute('content') || '';
     if (!robotsMeta) {
@@ -54,6 +56,7 @@ export default function AdminLayout() {
     }
     robotsMeta.setAttribute('content', 'noindex, nofollow');
     return () => {
+      document.body.style.paddingBottom = prevPaddingBottom;
       if (prevContent) robotsMeta?.setAttribute('content', prevContent);
     };
   }, []);
@@ -191,11 +194,11 @@ export default function AdminLayout() {
   const currentNav = NAV_ITEMS.find((n) => n.id === activeTab) || NAV_ITEMS[0];
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row text-slate-900">
+    <div className="h-dvh overflow-hidden bg-slate-50 flex flex-col lg:flex-row text-slate-900">
       <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
 
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col bg-white border-r border-slate-200 shrink-0 sticky top-0 h-screen">
+      {/* Desktop Sidebar (Fixed height, never scrolls with main dashboard) */}
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col bg-white border-r border-slate-200 shrink-0 h-full overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-[#800020] text-white flex items-center justify-center font-bold">
             ॐ
@@ -301,8 +304,8 @@ export default function AdminLayout() {
         </div>
       )}
 
-      {/* Main Content Area */}
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-20 lg:pb-8">
+      {/* Main Content Area (Independent vertical scroll) */}
+      <main className="flex-1 min-w-0 h-full overflow-y-auto p-4 sm:p-6 lg:p-8 pb-20 lg:pb-8">
         <div className="max-w-6xl mx-auto space-y-5">
           <div className="hidden lg:flex items-center justify-between">
             <div>

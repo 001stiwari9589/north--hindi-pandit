@@ -5431,3 +5431,83 @@ footer p,
     display: none;
   }
 }
+
+
+/* ==========================================================================
+   HERO 3 MAIN BUTTON ANIMATIONS (Book Shine, Call Ring, WhatsApp Pulse)
+   ========================================================================== */
+#heroBookMobileBtn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+#heroBookMobileBtn::after {
+  content: "";
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: -60px;
+  width: 40px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg) translate3d(0, 0, 0);
+  animation: heroBookShineSweep 2.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+#heroBookMobileBtn > * {
+  position: relative;
+  z-index: 2;
+}
+@keyframes heroBookShineSweep {
+  0% {
+    left: -60px;
+  }
+  40%, 100% {
+    left: calc(100% + 60px);
+  }
+}
+
+#heroCallBtn svg {
+  transform-origin: center center;
+  animation: heroPhoneRing 2.5s ease-in-out infinite;
+}
+@keyframes heroPhoneRing {
+  0%, 30%, 100% {
+    transform: rotate(0deg);
+  }
+  5% {
+    transform: rotate(-22deg);
+  }
+  10% {
+    transform: rotate(22deg);
+  }
+  15% {
+    transform: rotate(-22deg);
+  }
+  20% {
+    transform: rotate(22deg);
+  }
+  25% {
+    transform: rotate(-12deg);
+  }
+}
+
+#heroWaBtn {
+  animation: heroWaPulse 1.6s ease-out infinite;
+}
+@keyframes heroWaPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  70%, 100% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #heroBookMobileBtn::after,
+  #heroCallBtn svg,
+  #heroWaBtn {
+    animation: none !important;
+  }
+}
