@@ -1,10 +1,14 @@
-import React, { useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { translations } from '../translations';
 
 export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamicServices = [] }) {
   const t = translations[currentLang] || translations.en;
-  const row1Ref = useRef(null);
-  const row2Ref = useRef(null);
+  const [row1Idx, setRow1Idx] = useState(0);
+  const [row2Idx, setRow2Idx] = useState(0);
+  const touchStart1 = useRef(0);
+  const touchEnd1 = useRef(0);
+  const touchStart2 = useRef(0);
+  const touchEnd2 = useRef(0);
 
   const defaultServices = [
     {
@@ -145,10 +149,99 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
   const row1Services = services.slice(0, midIndex);
   const row2Services = services.slice(midIndex);
 
-  const scrollRow = (ref, dir) => {
-    if (!ref.current) return;
-    const step = Math.min(280, ref.current.clientWidth * 0.8);
-    ref.current.scrollBy({ left: dir === 'left' ? -step : step, behavior: 'smooth' });
+  const renderMobileCarouselRow = (list, activeIdx, setActiveIdx, tStartRef, tEndRef, rowKey) => {
+    if (!list.length) return null;
+    const len = list.length;
+    const safeIdx = ((activeIdx % len) + len) % len;
+    const prev = () => setActiveIdx((p) => (p - 1 + len) % len);
+    const next = () => setActiveIdx((p) => (p + 1) % len);
+
+    return (
+      <div key={rowKey} className="service-mobile-carousel-wrap">
+        <button type="button" className="mobile-testi-btn prev" onClick={prev} aria-label="Previous Puja">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        <div
+          className="service-mobile-stage"
+          onTouchStart={(e) => {
+            tStartRef.current = e.touches[0].clientX;
+            tEndRef.current = e.touches[0].clientX;
+          }}
+          onTouchMove={(e) => {
+            tEndRef.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={() => {
+            const diffX = tStartRef.current - tEndRef.current;
+            if (Math.abs(diffX) > 40) {
+              if (diffX > 0) next();
+              else prev();
+            }
+          }}
+        >
+          {list.map((item, idx) => {
+            let diff = (idx - safeIdx + len) % len;
+            if (diff > len / 2) diff -= len;
+
+            let cardStyle = {
+              transform: 'translate3d(0, 0, 0) scale(0.8)',
+              opacity: 0,
+              zIndex: 0,
+              pointerEvents: 'none'
+            };
+            let onCardTap = undefined;
+
+            if (diff === 0) {
+              cardStyle = {
+                transform: 'translate3d(0, 0, 0) scale(1)',
+                opacity: 1,
+                zIndex: 10,
+                pointerEvents: 'auto',
+                boxShadow: '0 12px 30px rgba(128, 0, 32, 0.14)',
+                borderColor: '#D4AF37'
+              };
+            } else if (diff === -1) {
+              cardStyle = {
+                transform: 'translate3d(-90%, 0, 0) scale(0.88)',
+                opacity: 0.52,
+                zIndex: 4,
+                pointerEvents: 'auto',
+                cursor: 'pointer'
+              };
+              onCardTap = prev;
+            } else if (diff === 1) {
+              cardStyle = {
+                transform: 'translate3d(90%, 0, 0) scale(0.88)',
+                opacity: 0.52,
+                zIndex: 4,
+                pointerEvents: 'auto',
+                cursor: 'pointer'
+              };
+              onCardTap = next;
+            }
+
+            return (
+              <div
+                key={`${rowKey}-${idx}`}
+                className={`service-mobile-slide ${diff === 0 ? 'is-active' : ''}`}
+                style={cardStyle}
+                onClick={onCardTap}
+              >
+                {renderServiceCard(item, `${rowKey}-c-${idx}`)}
+              </div>
+            );
+          })}
+        </div>
+
+        <button type="button" className="mobile-testi-btn next" onClick={next} aria-label="Next Puja">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+    );
   };
 
   const renderServiceCard = (item, idx) => (
@@ -272,42 +365,10 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
         {services.map((item, idx) => renderServiceCard(item, idx))}
       </div>
 
-      {/* Mobile: 2 Separate Independent Horizontal Rows with Left/Right Arrows */}
+      {/* Mobile: 2 Independent Center-Focused Peeking Carousels */}
       <div className="services-mobile-rows">
-        {[
-          { list: row1Services, ref: row1Ref, key: 'r1' },
-          { list: row2Services, ref: row2Ref, key: 'r2' }
-        ].map((row) =>
-          row.list.length > 0 ? (
-            <div key={row.key} className="services-mobile-row-wrap">
-              <button
-                type="button"
-                className="service-row-btn prev"
-                onClick={() => scrollRow(row.ref, 'left')}
-                aria-label="Scroll Services Left"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-              </button>
-
-              <div className="services-mobile-track" ref={row.ref}>
-                {row.list.map((item, i) => renderServiceCard(item, `${row.key}-${i}`))}
-              </div>
-
-              <button
-                type="button"
-                className="service-row-btn next"
-                onClick={() => scrollRow(row.ref, 'right')}
-                aria-label="Scroll Services Right"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </div>
-          ) : null
-        )}
+        {renderMobileCarouselRow(row1Services, row1Idx, setRow1Idx, touchStart1, touchEnd1, 'r1')}
+        {renderMobileCarouselRow(row2Services, row2Idx, setRow2Idx, touchStart2, touchEnd2, 'r2')}
       </div>
     </section>
   );

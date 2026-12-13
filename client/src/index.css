@@ -1644,55 +1644,42 @@ section {
   .services-mobile-rows {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
+    margin-top: 8px;
   }
-  .services-mobile-row-wrap {
+  .service-mobile-carousel-wrap {
     position: relative;
     width: 100%;
+    max-width: 390px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 6px 0;
   }
-  .services-mobile-track {
+  .service-mobile-stage {
+    position: relative;
+    width: 100%;
+    min-height: 410px;
     display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: 4px 6px 10px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .services-mobile-track::-webkit-scrollbar {
-    display: none;
-  }
-  .services-mobile-track .service-card {
-    flex: 0 0 74vw;
-    max-width: 280px;
-    scroll-snap-align: start;
-    padding: 14px 14px 16px;
-  }
-  .service-row-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 15;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.94);
-    border: 1.5px solid rgba(128, 0, 32, 0.28);
-    color: #800020;
-    display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
-    cursor: pointer;
+    touch-action: pan-y;
   }
-  .service-row-btn.prev {
-    left: 2px;
+  .service-mobile-slide {
+    position: absolute;
+    width: 78%;
+    max-width: 295px;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    will-change: transform, opacity;
   }
-  .service-row-btn.next {
-    right: 2px;
+  .service-mobile-slide .service-card {
+    width: 100%;
+    max-width: none;
+    padding: 14px 14px 16px;
+    margin: 0;
   }
-  .service-row-btn:active {
-    transform: translateY(-50%) scale(0.92);
+  .service-mobile-slide.is-active .service-card {
+    border-color: #D4AF37;
+    box-shadow: 0 12px 30px rgba(128, 0, 32, 0.14);
   }
 }
 .service-card {
