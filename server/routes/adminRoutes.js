@@ -261,6 +261,7 @@ router.get('/dashboard', async (_req, res) => {
 
   res.json({
     success: true,
+    storageMode: getDBStatus() ? 'mongodb' : 'temporary',
     stats: {
       totalEnquiries: allLeads.length,
       newToday,

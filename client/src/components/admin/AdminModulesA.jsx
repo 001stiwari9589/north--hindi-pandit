@@ -37,38 +37,49 @@ export function DashboardView({ onNavigate, notify }) {
 
   const stats = data?.stats || {};
   const latest = data?.latestEnquiries || [];
+  const isTemporaryStorage =
+    data?.storageMode === 'temporary' &&
+    typeof window !== 'undefined' &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1';
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="space-y-5">
+      {isTemporaryStorage && (
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-900 leading-relaxed">
+          <strong>Important Database Notice:</strong> Live site abhi temporary serverless memory par chal rahi hai, isliye page refresh karne par nayi enquiries hat sakti hain. Bookings ko hamesha save rakhne ke liye Vercel → Environment Variables mein <strong>MONGODB_URI</strong> (MongoDB Atlas) add karein.
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {[
-          { label: 'Total Enquiries', value: stats.totalEnquiries || 0, icon: Inbox, color: 'text-[#800020] bg-[#800020]/10' },
+          { label: 'Total Leads', value: stats.totalEnquiries || 0, icon: Inbox, color: 'text-[#800020] bg-[#800020]/10' },
           { label: 'New Today', value: stats.newToday || 0, icon: Sparkles, color: 'text-orange-600 bg-orange-50' },
           { label: 'Pending', value: stats.pending || 0, icon: Clock, color: 'text-amber-600 bg-amber-50' },
-          { label: 'Confirmed / Done', value: stats.completed || 0, icon: CheckCircle2, color: 'text-emerald-600 bg-emerald-50' }
+          { label: 'Confirmed', value: stats.completed || 0, icon: CheckCircle2, color: 'text-emerald-600 bg-emerald-50' }
         ].map((card) => {
           const Icon = card.icon;
           return (
-            <div key={card.label} className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex items-center gap-4">
-              <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${card.color}`}>
+            <div key={card.label} className="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs flex items-center gap-3 sm:gap-4">
+              <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 ${card.color}`}>
                 <Icon className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-medium text-slate-500 truncate">{card.label}</p>
-                <p className="text-2xl font-bold text-slate-900">{card.value}</p>
+                <p className="text-[11px] sm:text-xs font-medium text-slate-500 leading-tight">{card.label}</p>
+                <p className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">{card.value}</p>
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Quick Links */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {/* Quick Action Buttons */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
         {[
-          { label: 'Manage Bookings', tab: 'bookings', icon: Calendar },
+          { label: 'All Bookings', tab: 'bookings', icon: Calendar },
           { label: `Services (${stats.totalServices || 0})`, tab: 'services', icon: Sparkles },
           { label: `Pandits (${stats.totalPandits || 0})`, tab: 'pandits', icon: Users },
-          { label: 'Site Settings & Banner', tab: 'settings', icon: ExternalLink }
+          { label: 'Site Settings', tab: 'settings', icon: ExternalLink }
         ].map((q) => {
           const Icon = q.icon;
           return (
@@ -76,23 +87,23 @@ export function DashboardView({ onNavigate, notify }) {
               key={q.tab}
               type="button"
               onClick={() => onNavigate(q.tab)}
-              className="bg-white hover:bg-[#800020]/5 border border-slate-200 hover:border-[#800020]/30 rounded-xl p-3.5 text-left flex items-center gap-2.5 text-sm font-semibold text-slate-800 transition-all"
+              className="bg-white hover:bg-[#800020] hover:text-white group border border-slate-200 hover:border-[#800020] rounded-xl px-3.5 py-3 text-left flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-800 shadow-xs transition-all"
             >
-              <Icon className="w-4 h-4 text-[#800020]" />
-              <span className="truncate">{q.label}</span>
+              <Icon className="w-4 h-4 text-[#800020] group-hover:text-white shrink-0 transition-colors" />
+              <span className="leading-tight">{q.label}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Latest 10 Enquiries */}
+      {/* Recent Puja Bookings & Enquiries */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h3 className="font-bold text-slate-900 text-base">Latest 10 Enquiries & Bookings</h3>
+        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 flex items-center justify-between">
+          <h3 className="font-bold text-slate-900 text-sm sm:text-base">Recent Puja Bookings &amp; Enquiries</h3>
           <button
             type="button"
             onClick={() => onNavigate('bookings')}
-            className="text-xs font-semibold text-[#800020] hover:underline"
+            className="text-xs font-semibold text-[#800020] hover:underline shrink-0"
           >
             View All →
           </button>
@@ -101,35 +112,45 @@ export function DashboardView({ onNavigate, notify }) {
         {latest.length === 0 ? (
           <div className="p-8 text-center text-sm text-slate-500">No enquiries yet.</div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
-                <tr>
-                  <th className="px-4 py-3">Devotee</th>
-                  <th className="px-4 py-3">Phone</th>
-                  <th className="px-4 py-3">Puja / Service</th>
-                  <th className="px-4 py-3">Date & Area</th>
-                  <th className="px-4 py-3">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {latest.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50/80">
-                    <td className="px-4 py-3 font-semibold text-slate-900">{item.name}</td>
-                    <td className="px-4 py-3 text-slate-600">{item.phone}</td>
-                    <td className="px-4 py-3 text-slate-700">{item.pujaType}</td>
-                    <td className="px-4 py-3 text-slate-500 text-xs">
-                      {item.pujaDate} • {item.area || 'Hyderabad'}
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${STATUS_STYLES[item.status] || STATUS_STYLES.New}`}>
+          <div className="divide-y divide-slate-100">
+            {latest.map((item) => {
+              const cleanPhone = String(item.phone || '').replace(/\D/g, '').slice(-10);
+              const waMsg = `Namaste ${item.name || ''} Ji! North Hindi Pandit se aapki ${item.pujaType || 'Puja'} enquiry ke liye sampark kar rahe hain.`;
+              return (
+                <div key={item.id} className="p-4 sm:px-5 hover:bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-bold text-slate-900 text-sm sm:text-base">{item.name}</span>
+                      <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${STATUS_STYLES[item.status] || STATUS_STYLES.New}`}>
                         {item.status}
                       </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-600">
+                      <span className="font-semibold text-[#800020]">{item.pujaType}</span> • {item.pujaDate} • {item.area || 'Hyderabad'}
+                    </p>
+                  </div>
+
+                  {item.phone && (
+                    <div className="flex items-center gap-2 shrink-0">
+                      <a
+                        href={`tel:${item.phone}`}
+                        className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1"
+                      >
+                        <Phone className="w-3.5 h-3.5" /> Call
+                      </a>
+                      <a
+                        href={`https://wa.me/91${cleanPhone}?text=${encodeURIComponent(waMsg)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 text-xs font-bold inline-flex items-center gap-1"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" /> WhatsApp
+                      </a>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
