@@ -19,7 +19,8 @@ import {
   Pandit,
   GalleryItem,
   SeoMeta,
-  BlogPost
+  BlogPost,
+  Media
 } from './db.js';
 import { validateDevoteeName, validateDevoteePhone, isHoneypotTriggered, isRateLimited, isPhoneRateLimited } from './security.js';
 import adminRoutes from './routes/adminRoutes.js';
@@ -1030,6 +1031,23 @@ app.post(['/api/reviews', '/reviews'], async (req, res) => {
 // ==========================================
 // PUBLIC READ APIs (No Auth Required)
 // ==========================================
+app.get('/api/media/:id', async (req, res) => {
+  try {
+    if (!getDBStatus()) {
+      return res.status(404).send('Not found');
+    }
+    const item = await Media.findOne({ id: req.params.id });
+    if (!item) {
+      return res.status(404).send('Not found');
+    }
+    res.setHeader('Content-Type', item.contentType || 'image/jpeg');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    return res.send(item.data);
+  } catch {
+    return res.status(404).send('Not found');
+  }
+});
+
 app.get('/api/public/services', async (_req, res) => {
   const list = await getCollection('services', Service, DEFAULT_SERVICES, { sortOrder: 1 });
   res.json({ success: true, items: list.filter((s) => s.active !== false) });

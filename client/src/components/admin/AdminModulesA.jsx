@@ -777,22 +777,22 @@ export function ServicesView({ notify }) {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {items.map((s) => (
-            <div key={s.id || s._id} className="bg-white rounded-2xl border border-slate-200 p-4 flex gap-4 shadow-xs">
+            <div key={s.id || s._id} className="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 flex gap-3 sm:gap-4 shadow-xs overflow-hidden min-w-0">
               {s.image && (
-                <img src={s.image} alt={s.title} className="w-20 h-20 rounded-xl object-cover shrink-0 border border-slate-200" />
+                <img src={s.image} alt={s.title} className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 border border-slate-200" />
               )}
               <div className="flex-1 min-w-0">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
+                <div className="flex items-start justify-between gap-2 min-w-0">
+                  <div className="min-w-0 flex-1">
                     <h4 className="font-bold text-slate-900 text-sm sm:text-base truncate">{s.title}</h4>
                     <p className="text-xs text-slate-400 truncate">/services/{s.slug}</p>
                   </div>
-                  <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${s.active !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
+                  <span className={`shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full ${s.active !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
                     {s.active !== false ? 'Active' : 'Hidden'}
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 mt-1 line-clamp-2">{s.shortDescription}</p>
-                <div className="flex items-center gap-2 mt-3">
+                <div className="flex flex-wrap items-center gap-2 mt-3">
                   <button
                     type="button"
                     onClick={() => openEdit(s)}
@@ -941,9 +941,9 @@ export function PanditsView({ notify }) {
       {loading ? <LoadingSkeleton rows={3} /> : items.length === 0 ? <EmptyState title="No pandits added" /> : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {items.map((p) => (
-            <div key={p.id || p._id} className="bg-white rounded-2xl border border-slate-200 p-4 space-y-2 shadow-xs">
-              <div className="flex items-center gap-3">
-                {p.photo && <img src={p.photo} alt={p.name} className="w-12 h-12 rounded-full object-cover border border-slate-200" />}
+            <div key={p.id || p._id} className="bg-white rounded-2xl border border-slate-200 p-4 space-y-2 shadow-xs overflow-hidden min-w-0">
+              <div className="flex items-center gap-3 min-w-0">
+                {p.photo && <img src={p.photo} alt={p.name} className="w-12 h-12 rounded-full object-cover border border-slate-200 shrink-0" />}
                 <div className="min-w-0 flex-1">
                   <h4 className="font-bold text-slate-900 text-sm truncate">{p.name}</h4>
                   <p className="text-xs text-[#800020] font-medium">{p.experience}</p>

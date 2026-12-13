@@ -305,8 +305,8 @@ export default function AdminLayout() {
       )}
 
       {/* Main Content Area (Independent vertical scroll) */}
-      <main className="flex-1 min-w-0 h-full overflow-y-auto p-4 sm:p-6 lg:p-8 pb-20 lg:pb-8">
-        <div className="max-w-6xl mx-auto space-y-5">
+      <main className="flex-1 min-w-0 h-full overflow-y-auto overflow-x-hidden p-3.5 sm:p-6 lg:p-8 pb-20 lg:pb-8">
+        <div className="max-w-6xl mx-auto space-y-5 min-w-0">
           <div className="hidden lg:flex items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold text-slate-900">{currentNav.label}</h1>

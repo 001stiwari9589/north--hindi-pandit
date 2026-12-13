@@ -201,6 +201,14 @@ const blogPostSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now }
 });
 
+const mediaSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true },
+  filename: { type: String, default: '' },
+  contentType: { type: String, required: true },
+  data: { type: Buffer, required: true },
+  createdAt: { type: Date, default: Date.now }
+});
+
 export const AdminUser = mongoose.models.AdminUser || mongoose.model('AdminUser', adminUserSchema);
 export const Booking = mongoose.models.Booking || mongoose.model('Booking', bookingSchema);
 export const Inquiry = mongoose.models.Inquiry || mongoose.model('Inquiry', inquirySchema);
@@ -211,3 +219,4 @@ export const GalleryItem = mongoose.models.GalleryItem || mongoose.model('Galler
 export const SiteSetting = mongoose.models.SiteSetting || mongoose.model('SiteSetting', siteSettingSchema);
 export const SeoMeta = mongoose.models.SeoMeta || mongoose.model('SeoMeta', seoMetaSchema);
 export const BlogPost = mongoose.models.BlogPost || mongoose.model('BlogPost', blogPostSchema);
+export const Media = mongoose.models.Media || mongoose.model('Media', mediaSchema);

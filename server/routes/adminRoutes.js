@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import crypto from 'crypto';
+import fs from 'fs';
 import path from 'path';
 import { z } from 'zod';
 import {
@@ -14,7 +15,8 @@ import {
   Review,
   GalleryItem,
   SeoMeta,
-  BlogPost
+  BlogPost,
+  Media
 } from '../db.js';
 import {
   FILES,
@@ -53,19 +55,10 @@ const loginLimiter = rateLimit({
   }
 });
 
-// Multer configuration for image uploads (jpg/png/webp only, max 3 MB, randomized filenames)
+// Multer configuration for image uploads (jpg/png/webp only, max 3 MB, memory storage for MongoDB persistence)
 const allowedMimeTypes = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, uploadsDir),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname || '').toLowerCase();
-    const safeExt = ['.jpg', '.jpeg', '.png', '.webp'].includes(ext) ? ext : '.jpg';
-    cb(null, `${crypto.randomUUID()}${safeExt}`);
-  }
-});
-
 const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
   limits: { fileSize: 3 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     if (!allowedMimeTypes.has(file.mimetype)) {
@@ -201,7 +194,7 @@ router.use(requireAdminAuth);
 // 2. IMAGE UPLOAD ROUTE
 // ==========================================
 router.post('/upload', (req, res) => {
-  upload.single('image')(req, res, (err) => {
+  upload.single('image')(req, res, async (err) => {
     if (err) {
       return res.status(400).json({
         success: false,
@@ -211,11 +204,38 @@ router.post('/upload', (req, res) => {
     if (!req.file) {
       return res.status(400).json({ success: false, message: 'No image file provided.' });
     }
-    res.json({
-      success: true,
-      url: `/uploads/${req.file.filename}`,
-      filename: req.file.filename
-    });
+    try {
+      const ext = path.extname(req.file.originalname || '').toLowerCase();
+      const safeExt = ['.jpg', '.jpeg', '.png', '.webp'].includes(ext) ? ext : '.jpg';
+      const id = crypto.randomUUID();
+      const filename = `${id}${safeExt}`;
+
+      if (getDBStatus()) {
+        await Media.create({
+          id,
+          filename,
+          contentType: req.file.mimetype,
+          data: req.file.buffer
+        });
+        return res.json({
+          success: true,
+          url: `/api/media/${id}`,
+          filename
+        });
+      }
+
+      await fs.promises.writeFile(path.join(uploadsDir, filename), req.file.buffer);
+      return res.json({
+        success: true,
+        url: `/uploads/${filename}`,
+        filename
+      });
+    } catch (uploadErr) {
+      return res.status(500).json({
+        success: false,
+        message: uploadErr.message || 'Failed to store uploaded image.'
+      });
+    }
   });
 });
 
