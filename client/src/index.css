@@ -5474,57 +5474,39 @@ footer p,
     }
   }
 
-  /* B) Call button: icon vibrate + 1px shake (1.5s) */
-  .btn-call-ring {
-    animation: callShake 4.5s ease-in-out 1.5s infinite;
-  }
+  /* B) Call button: ONLY phone icon vibrates/rings (whole button stays still) */
   .btn-call-ring .call-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     transform-origin: 50% 50%;
-    animation: callRing 4.5s ease-in-out 1.5s infinite;
+    animation: callRing 2.2s ease-in-out infinite;
   }
   @keyframes callRing {
     0% { transform: rotate(0deg); }
-    2% { transform: rotate(-14deg); }
-    4% { transform: rotate(14deg); }
-    6% { transform: rotate(-14deg); }
-    8% { transform: rotate(14deg); }
-    10% { transform: rotate(-9deg); }
-    12% { transform: rotate(9deg); }
-    14% { transform: rotate(-4deg); }
-    16%, 100% { transform: rotate(0deg); }
-  }
-  @keyframes callShake {
-    0% { transform: translateX(0); }
-    2% { transform: translateX(-1px); }
-    4% { transform: translateX(1px); }
-    6% { transform: translateX(-1px); }
-    8% { transform: translateX(1px); }
-    10% { transform: translateX(-0.5px); }
-    12%, 100% { transform: translateX(0); }
+    4% { transform: rotate(-16deg); }
+    8% { transform: rotate(16deg); }
+    12% { transform: rotate(-16deg); }
+    16% { transform: rotate(16deg); }
+    20% { transform: rotate(-10deg); }
+    24% { transform: rotate(10deg); }
+    28% { transform: rotate(-5deg); }
+    32%, 100% { transform: rotate(0deg); }
   }
 
-  /* C) WhatsApp button: 2 green glow pulse rings (3s), NO overflow:hidden */
+  /* C) WhatsApp button: continuous smooth green glow pulse every 1.8s */
   .btn-wa-pulse {
-    animation: waPulse 4.5s ease-out 3s infinite;
+    animation: waPulse 1.8s ease-out infinite;
   }
   @keyframes waPulse {
     0% {
-      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55), 0 0 0 0 rgba(37, 211, 102, 0);
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.58), 0 0 0 0 rgba(37, 211, 102, 0.25);
     }
-    14% {
+    70% {
       box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 0 14px 2px rgba(37, 211, 102, 0.35);
     }
-    15% {
-      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55), 0 0 0 0 rgba(37, 211, 102, 0);
-    }
-    29% {
-      box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 0 14px 2px rgba(37, 211, 102, 0.35);
-    }
-    30%, 100% {
-      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    100% {
+      box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 0 0 0 rgba(37, 211, 102, 0);
     }
   }
 }
