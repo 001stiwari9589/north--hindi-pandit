@@ -5418,7 +5418,7 @@ footer p,
     transform: scale(0.97);
   }
 
-  /* A) Book Your Puja: double-streak white shine (0s) */
+  /* A) Book Your Puja ONLY: softer subtle white shine (0s) */
   .btn-shine {
     position: relative;
     overflow: hidden;
@@ -5438,19 +5438,26 @@ footer p,
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     will-change: transform;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
     animation: bookShine 4.5s cubic-bezier(0.25, 0.1, 0.25, 1) 0s infinite;
     pointer-events: none;
     z-index: 1;
   }
   .btn-shine::after {
     left: -16%;
-    opacity: 0.55;
-    background: linear-gradient(90deg, transparent 28%, rgba(255, 255, 255, 0.45) 52%, transparent 76%);
+    opacity: 0.42;
+    background: linear-gradient(90deg, transparent 28%, rgba(255, 255, 255, 0.24) 52%, transparent 76%);
   }
   .btn-shine > * {
     position: relative;
     z-index: 2;
+  }
+  #heroCallBtn::before,
+  #heroCallBtn::after,
+  #heroWaBtn::before,
+  #heroWaBtn::after {
+    display: none !important;
+    content: none !important;
   }
   @keyframes bookShine {
     0% {
@@ -5481,19 +5488,22 @@ footer p,
     32%, 100% { transform: rotate(0deg); }
   }
 
-  /* C) WhatsApp button: continuous smooth green glow pulse every 1.8s */
+  /* C) WhatsApp button: wider expanding green glow pulse + smooth shrink/expand */
   .btn-wa-pulse {
-    animation: waPulse 1.8s ease-out infinite;
+    animation: waPulse 1.8s ease-in-out infinite;
   }
   @keyframes waPulse {
     0% {
-      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.58), 0 0 0 0 rgba(37, 211, 102, 0.25);
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.72), 0 0 10px 0 rgba(37, 211, 102, 0.35);
     }
-    70% {
-      box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 0 14px 2px rgba(37, 211, 102, 0.35);
+    55% {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 20px rgba(37, 211, 102, 0), 0 0 24px 4px rgba(37, 211, 102, 0.52);
     }
     100% {
-      box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 0 0 0 rgba(37, 211, 102, 0);
+      transform: scale(1);
+      box-shadow: 0 0 0 22px rgba(37, 211, 102, 0), 0 0 0 0 rgba(37, 211, 102, 0);
     }
   }
 }
