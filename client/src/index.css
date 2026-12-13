@@ -5411,112 +5411,134 @@ footer p,
 
 
 /* ==========================================================================
-   BUTTON ANIMATIONS: SOFT SHINE PATTI, PHONE RING, WHATSAPP PULSE, DIYA GLOW
+   MOBILE HERO 3-BUTTON CHAINED ANIMATIONS (Book Shine -> Call Ring -> WA Pulse)
    ========================================================================== */
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
+.btn-shine::before,
 .btn-shine::after {
-  content: "";
-  position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: -80%;
-  width: 35%;
-  background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.12) 35%,
-    rgba(255, 255, 255, 0.32) 50%,
-    rgba(255, 255, 255, 0.12) 65%,
-    transparent 100%
-  );
-  transform: skewX(-18deg);
-  will-change: transform, left;
-  animation: btnShineSweep 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-.btn-shine > * {
-  position: relative;
-  z-index: 2;
-}
-.btn-shine-delay-1::after {
-  animation-delay: 0.6s;
-}
-.btn-shine-delay-2::after {
-  animation-delay: 1.2s;
-}
-@keyframes btnShineSweep {
-  0% {
-    left: -80%;
-  }
-  70%, 100% {
-    left: 130%;
-  }
+  display: none;
 }
 
-.icon-ring {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transform-origin: center;
-  will-change: transform;
-  animation: iconRingVibrate 2.5s ease-in-out infinite;
-}
-@keyframes iconRingVibrate {
-  0%, 50%, 100% {
-    transform: rotate(0deg);
+@media (max-width: 767px) and (hover: none) and (pointer: coarse) {
+  .btn-shine,
+  .btn-call-ring,
+  .btn-wa-pulse {
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.18s cubic-bezier(0.25, 0.1, 0.25, 1);
   }
-  10% {
-    transform: rotate(14deg);
+  .btn-shine:active,
+  .btn-call-ring:active,
+  .btn-wa-pulse:active {
+    transform: scale(0.97);
   }
-  20% {
-    transform: rotate(-12deg);
-  }
-  30% {
-    transform: rotate(10deg);
-  }
-  40% {
-    transform: rotate(-8deg);
-  }
-}
 
-.btn-whatsapp-pulse {
-  will-change: transform;
-  animation: whatsappSmoothPulse 2.2s ease-in-out infinite;
-}
-@keyframes whatsappSmoothPulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 rgba(34, 197, 94, 0);
+  /* A) Book Your Puja: double-streak white shine (0s) */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
   }
-  50% {
-    transform: scale(1.025);
-    box-shadow: 0 0 22px rgba(34, 197, 94, 0.45);
+  .btn-shine::before,
+  .btn-shine::after {
+    display: block;
+    content: "";
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: 0;
+    width: 30%;
+    transform: translate3d(-170%, 0, 0) skewX(-22deg);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    will-change: transform;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    animation: bookShine 4.5s cubic-bezier(0.25, 0.1, 0.25, 1) 0s infinite;
+    pointer-events: none;
+    z-index: 1;
   }
-}
+  .btn-shine::after {
+    left: -16%;
+    opacity: 0.55;
+    background: linear-gradient(90deg, transparent 28%, rgba(255, 255, 255, 0.45) 52%, transparent 76%);
+  }
+  .btn-shine > * {
+    position: relative;
+    z-index: 2;
+  }
+  @keyframes bookShine {
+    0% {
+      transform: translate3d(-170%, 0, 0) skewX(-22deg);
+    }
+    29%, 100% {
+      transform: translate3d(540%, 0, 0) skewX(-22deg);
+    }
+  }
 
-.btn-diya-glow {
-  animation: diyaGlowBreath 2.2s ease-in-out infinite alternate;
-}
-@keyframes diyaGlowBreath {
-  0% {
-    box-shadow: 0 4px 18px rgba(249, 115, 22, 0.35);
+  /* B) Call button: icon vibrate + 1px shake (1.5s) */
+  .btn-call-ring {
+    animation: callShake 4.5s ease-in-out 1.5s infinite;
   }
-  100% {
-    box-shadow: 0 4px 28px rgba(249, 115, 22, 0.6);
+  .btn-call-ring .call-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: 50% 50%;
+    animation: callRing 4.5s ease-in-out 1.5s infinite;
+  }
+  @keyframes callRing {
+    0% { transform: rotate(0deg); }
+    2% { transform: rotate(-14deg); }
+    4% { transform: rotate(14deg); }
+    6% { transform: rotate(-14deg); }
+    8% { transform: rotate(14deg); }
+    10% { transform: rotate(-9deg); }
+    12% { transform: rotate(9deg); }
+    14% { transform: rotate(-4deg); }
+    16%, 100% { transform: rotate(0deg); }
+  }
+  @keyframes callShake {
+    0% { transform: translateX(0); }
+    2% { transform: translateX(-1px); }
+    4% { transform: translateX(1px); }
+    6% { transform: translateX(-1px); }
+    8% { transform: translateX(1px); }
+    10% { transform: translateX(-0.5px); }
+    12%, 100% { transform: translateX(0); }
+  }
+
+  /* C) WhatsApp button: 2 green glow pulse rings (3s), NO overflow:hidden */
+  .btn-wa-pulse {
+    animation: waPulse 4.5s ease-out 3s infinite;
+  }
+  @keyframes waPulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55), 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+    14% {
+      box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 0 14px 2px rgba(37, 211, 102, 0.35);
+    }
+    15% {
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55), 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+    29% {
+      box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 0 14px 2px rgba(37, 211, 102, 0.35);
+    }
+    30%, 100% {
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-shine::after,
-  .icon-ring,
-  .btn-whatsapp-pulse,
-  .btn-diya-glow {
-    animation: none !important;
+  .btn-shine::before,
+  .btn-shine::after {
+    display: none;
+    animation: none;
+  }
+  .btn-call-ring,
+  .btn-call-ring .call-icon,
+  .btn-wa-pulse {
+    animation: none;
   }
 }
 
