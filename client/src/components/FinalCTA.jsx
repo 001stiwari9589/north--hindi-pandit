@@ -51,18 +51,18 @@ export default function FinalCTA({ currentLang = 'en' }) {
       </div>
 
       <div className="cta-btns" style={{ position: 'relative', zIndex: 1 }}>
-        <a href="tel:+919183089880" className="btn-cta-call">
+        <a href="tel:+919183089880" className="btn-cta-call btn-shine btn-shine-2">
           {t.btnCtaCall || '📞 Call Pandit Ji'}
         </a>
         <a
           href="https://wa.me/919183089880?text=Namaste!%20I%20want%20to%20book%20a%20North%20Indian%20Hindi%20Pandit%20for%20Puja.%20Please%20share%20details."
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-cta-wa"
+          className="btn-cta-wa btn-shine btn-shine-3"
         >
           {t.btnCtaWa || '💬 WhatsApp Consultation'}
         </a>
-        <a href="#hero" onClick={scrollToHero} className="btn-cta-book">
+        <a href="#hero" onClick={scrollToHero} className="btn-cta-book btn-shine btn-shine-1">
           {t.btnCtaBook || '🙏 Check Muhurat & Book'}
         </a>
       </div>

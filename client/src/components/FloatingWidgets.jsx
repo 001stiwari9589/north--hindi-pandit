@@ -10,7 +10,7 @@ export default function FloatingWidgets({ currentLang = 'en' }) {
         {/* Left Button: CALL NOW */}
         <a
           href="tel:+919183089880"
-          className="sticky-bar-call"
+          className="sticky-bar-call btn-shine btn-shine-2"
           id="stickyCallBtn"
           aria-label="Call North Hindi Pandit"
         >
@@ -34,7 +34,7 @@ export default function FloatingWidgets({ currentLang = 'en' }) {
           href="https://wa.me/919183089880?text=Namaste!%20I%20want%20to%20consult%20and%20book%20a%20North%20Indian%20Hindi%20Pandit%20Ji%20for%20Puja."
           target="_blank"
           rel="noopener noreferrer"
-          className="sticky-bar-wa"
+          className="sticky-bar-wa btn-shine btn-shine-3"
           id="stickyWaBtn"
           aria-label="Chat on WhatsApp"
         >
