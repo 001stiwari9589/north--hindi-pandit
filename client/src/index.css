@@ -5454,20 +5454,20 @@ footer p,
     background: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.08) 28%,
-      rgba(255, 255, 255, 0.20) 50%,
-      rgba(255, 255, 255, 0.08) 72%,
+      rgba(255, 255, 255, 0.05) 28%,
+      rgba(255, 255, 255, 0.13) 50%,
+      rgba(255, 255, 255, 0.05) 72%,
       transparent 100%
     );
-    animation: bookShine 4.2s cubic-bezier(0.25, 0.1, 0.25, 1) 0s infinite;
+    animation: bookShine 4.8s cubic-bezier(0.35, 0, 0.25, 1) 0s infinite;
     pointer-events: none;
     z-index: 1;
   }
   .btn-shine::after {
     left: -18%;
     width: 14%;
-    opacity: 0.35;
-    background: linear-gradient(90deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
+    opacity: 0.25;
+    background: linear-gradient(90deg, transparent 20%, rgba(255, 255, 255, 0.10) 50%, transparent 80%);
   }
   .btn-shine > * {
     position: relative;
@@ -5484,7 +5484,7 @@ footer p,
     0% {
       transform: translate3d(-170%, 0, 0) skewX(-22deg);
     }
-    29%, 100% {
+    45%, 100% {
       transform: translate3d(540%, 0, 0) skewX(-22deg);
     }
   }
