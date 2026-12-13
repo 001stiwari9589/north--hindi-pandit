@@ -1624,9 +1624,35 @@ section {
   background: white;
 }
 .services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 24px;
+}
+.services-grid .service-card {
+  flex: 1 1 265px;
+  max-width: 310px;
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-columns: minmax(245px, 74vw) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory;
+    gap: 14px !important;
+    padding: 4px 4px 14px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .services-grid .service-card {
+    scroll-snap-align: start;
+    max-width: none;
+    height: 100%;
+  }
 }
 .service-card {
   background: var(--cream-card);
@@ -4211,10 +4237,6 @@ body.review-modal-active {
     text-align: left !important;
   }
   .cards-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    gap: 16px;
-  }
-  .services-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 16px;
   }

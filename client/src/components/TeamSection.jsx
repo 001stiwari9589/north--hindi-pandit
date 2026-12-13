@@ -316,21 +316,24 @@ export default function TeamSection({ onSelectPandit, currentLang = 'en', dynami
           1. LAPTOP & DESKTOP VIEW (> 768px): Continuous Marquee Scroll
           =================================================== */}
       <div className="team-desktop-marquee-wrapper">
-        {/* Left Arrow Button */}
-        <button
-          type="button"
-          className="desktop-team-btn prev"
-          onClick={() => handleDesktopScroll('left')}
-          aria-label="Scroll Left"
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-        </button>
+        {/* Left Arrow Button (Only when > 3 pandits) */}
+        {displayPandits.length > 3 && (
+          <button
+            type="button"
+            className="desktop-team-btn prev"
+            onClick={() => handleDesktopScroll('left')}
+            aria-label="Scroll Left"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+        )}
 
         <div
           className="team-desktop-track"
           ref={desktopTrackRef}
+          style={displayPandits.length <= 3 ? { width: '100%', justifyContent: 'center', cursor: 'default' } : undefined}
           onMouseEnter={() => {
             isDesktopHovered.current = true;
           }}
@@ -345,17 +348,19 @@ export default function TeamSection({ onSelectPandit, currentLang = 'en', dynami
           ))}
         </div>
 
-        {/* Right Arrow Button */}
-        <button
-          type="button"
-          className="desktop-team-btn next"
-          onClick={() => handleDesktopScroll('right')}
-          aria-label="Scroll Right"
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-        </button>
+        {/* Right Arrow Button (Only when > 3 pandits) */}
+        {displayPandits.length > 3 && (
+          <button
+            type="button"
+            className="desktop-team-btn next"
+            onClick={() => handleDesktopScroll('right')}
+            aria-label="Scroll Right"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        )}
       </div>
 
       {/* ===================================================

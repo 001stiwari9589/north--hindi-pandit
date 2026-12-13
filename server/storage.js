@@ -51,22 +51,19 @@ export const FILES = {
 export const DEFAULT_SERVICES = [
   {
     id: 'griha-pravesh-puja',
-    title: 'Griha Pravesh & Vastu Shanti',
+    title: 'Grihapravesh & Vastu Shanti Puja',
     slug: 'griha-pravesh-pandit-hyderabad',
-    shortDescription: 'Complete housewarming rituals with Kalash Sthapana, Vastu Shanti, Navagraha Hawan & pure Samagri.',
+    shortDescription: 'Sacred house warming ceremony with Vastu Shanti, Navagraha Homa, and Hawan to sanctify your new home with divine energy, health, and prosperity.',
     fullDescription: '<p>Griha Pravesh is the sacred Vedic ceremony performed before entering a new home or apartment. Our Varanasi and Ayodhya scholars perform Dwar Puja, Kalash Sthapana, Ganapati Puja, Vastu Purusha invocation, and Navagraha Hawan with 100% pure Samagri.</p>',
     image: '/images/grihapravesh_puja.jpg',
     price: '₹3,100 onwards',
-    duration: '2.5 - 3 Hours',
+    duration: '3.5 - 4.5 Hrs',
     samagriList: ['Kalash & Coconut', 'Mango Leaves & Marigold', 'Pure Desi Cow Ghee', 'Hawan Samidha & Herbs', 'Navadhanya & Gangajal'],
-    faqs: [
-      { q: 'Do you bring complete Grihapravesh Samagri?', a: 'Yes, our Acharyas bring 100% authentic Vedic Samagri. Devotees only arrange fresh milk and sweets.' },
-      { q: 'Can you help find Shubh Muhurat?', a: 'Yes, we calculate the auspicious Grihapravesh Muhurat based on your Nakshatra and Panchang.' }
-    ],
+    faqs: [{ q: 'Do you bring complete Grihapravesh Samagri?', a: 'Yes, our Acharyas bring 100% authentic Vedic Samagri.' }],
     active: true,
     sortOrder: 1,
     metaTitle: 'Griha Pravesh Puja in Hyderabad | North Indian Hindi Pandit',
-    metaDescription: 'Book verified North Indian Hindi Pandit for Griha Pravesh & Vastu Shanti Puja in Hyderabad with pure Samagri. Call +91 91830 89880.',
+    metaDescription: 'Book verified North Indian Hindi Pandit for Griha Pravesh & Vastu Shanti Puja in Hyderabad with pure Samagri.',
     ogImage: 'https://www.northhindipandit.in/images/grihapravesh_puja.jpg',
     canonicalUrl: 'https://www.northhindipandit.in/services/griha-pravesh-pandit-hyderabad'
   },
@@ -74,31 +71,29 @@ export const DEFAULT_SERVICES = [
     id: 'satyanarayan-katha',
     title: 'Satyanarayan Puja & Katha',
     slug: 'satyanarayan-puja-pandit-hyderabad',
-    shortDescription: 'Traditional Purnima & Ekadashi Satyanarayan Katha in Hindi/Sanskrit with Prasad & Aarti.',
+    shortDescription: 'Lord Vishnu katha, panchamrit snan, and prasad vidhi for family wellbeing, mental peace, milestone celebrations, and fulfillment of heartfelt wishes.',
     fullDescription: '<p>Lord Satyanarayan Puja brings peace, prosperity, and harmony to the family. Performed in authentic North Indian Hindi and Sanskrit vidhi with all five Adhyayas of Katha, Panchamrit, and Havan.</p>',
     image: '/images/satyanarayan_puja.jpg',
     price: '₹2,100 onwards',
-    duration: '1.5 - 2 Hours',
-    samagriList: ['Shri Satyanarayan Photo & Chowki Cloth', 'Kalash, Supari & Betel Leaves', 'Panchamrit Ingredients', 'Dhoop, Deep & Kapur'],
-    faqs: [
-      { q: 'How long does Satyanarayan Katha take?', a: 'Complete Puja, five chapters of Katha, and Aarti typically take 1.5 to 2 hours.' }
-    ],
+    duration: '2.0 - 2.5 Hrs',
+    samagriList: ['Shri Satyanarayan Photo', 'Kalash, Supari & Betel Leaves', 'Panchamrit Ingredients', 'Dhoop, Deep & Kapur'],
+    faqs: [{ q: 'How long does Satyanarayan Katha take?', a: 'Complete Puja, five chapters of Katha, and Aarti typically take 2 hours.' }],
     active: true,
     sortOrder: 2,
     metaTitle: 'Satyanarayan Puja & Katha Pandit in Hyderabad | North Hindi Pandit',
-    metaDescription: 'Book experienced Hindi Pandit for Satyanarayan Puja & Katha in Hyderabad & Secunderabad. Pure Samagri & punctual arrival.',
+    metaDescription: 'Book experienced Hindi Pandit for Satyanarayan Puja & Katha in Hyderabad & Secunderabad.',
     ogImage: 'https://www.northhindipandit.in/images/satyanarayan_puja.jpg',
     canonicalUrl: 'https://www.northhindipandit.in/services/satyanarayan-puja-pandit-hyderabad'
   },
   {
     id: 'rudrabhishek-puja',
-    title: 'Maha Rudrabhishek & Shiv Puja',
+    title: 'Maha Rudrabhishek Puja',
     slug: 'rudrabhishek-puja-pandit-hyderabad',
-    shortDescription: 'Shukla Yajurveda Rudrashtadhyayi path with Panchamrit, Bilva Patra & Rudra Hawan.',
+    shortDescription: 'Potent Vedic abhishek of Shivling with milk, honey, sugarcane juice, and sacred bel patra while chanting Namakam & Chamakam stotrams.',
     fullDescription: '<p>Maha Rudrabhishek invokes Lord Shiva for health, obstacle removal, and spiritual peace. Performed strictly according to Shukla Yajurveda Rudrashtadhyayi mantras.</p>',
     image: '/images/rudrabhishek_puja.jpg',
     price: '₹2,500 onwards',
-    duration: '2 Hours',
+    duration: '2.5 - 3.0 Hrs',
     samagriList: ['Bilva Patra & Dhatura', 'Bhasma & Rudraksha', 'Panchamrit & Gangajal', 'Shringi & Hawan Samagri'],
     faqs: [],
     active: true,
@@ -109,94 +104,246 @@ export const DEFAULT_SERVICES = [
     canonicalUrl: 'https://www.northhindipandit.in/services/rudrabhishek-puja-pandit-hyderabad'
   },
   {
-    id: 'navagraha-shanti',
-    title: 'Navagraha & Vastu Shanti Hawan',
-    slug: 'vastu-shanti-navagraha-pandit-hyderabad',
-    shortDescription: 'Nine-planet appeasement, Vastu Dosh Nivaran & Vedic Hawan with Navagraha Samidha.',
-    fullDescription: '<p>Appease all nine celestial planets (Surya, Chandra, Mangal, Budha, Guru, Shukra, Shani, Rahu, Ketu) with authentic Navagraha Jap and nine-wood Hawan.</p>',
-    image: '/images/navagraha_puja.jpg',
-    price: '₹3,100 onwards',
-    duration: '2.5 Hours',
-    samagriList: ['9 Sacred Navagraha Woods', 'Navadhanya', 'Pure Cow Ghee', 'Vastu Yantra & Kalash'],
+    id: 'vivah-sanskar',
+    title: 'Marriage / Vivah Sanskar',
+    slug: 'vivah-sanskar-hindi-pandit-hyderabad',
+    shortDescription: 'Authentic North Indian vivah ceremony with saptapadi, kanyadaan, sindoor daan, and mangalashtak by respected senior wedding pandits.',
+    fullDescription: '<p>Complete North Indian, UP, Bihari, and Banarasi wedding ceremony conducted with clear Hindi explanations of every Vedic Mantra and Saptapadi vow.</p>',
+    image: '/images/marriage_sanskar.jpg',
+    price: 'Custom Package',
+    duration: 'Full Ceremony',
+    samagriList: ['Complete Vivah Hawan Samagri', 'Varmala & Gathbandhan', 'Kalash & Sindoor Daan Samagri'],
     faqs: [],
     active: true,
     sortOrder: 4,
-    metaTitle: 'Vastu Shanti & Navagraha Puja Pandit in Hyderabad',
-    metaDescription: 'Authentic Navagraha Shanti and Vastu Dosh Nivaran Hawan by North Indian Hindi Pandits in Hyderabad.',
-    ogImage: 'https://www.northhindipandit.in/images/navagraha_puja.jpg',
-    canonicalUrl: 'https://www.northhindipandit.in/services/vastu-shanti-navagraha-pandit-hyderabad'
+    metaTitle: 'North Indian Marriage Pandit in Hyderabad | Vivah Sanskar',
+    metaDescription: 'Experienced Hindi & Banarasi Pandits for North Indian Vivah Sanskar in Hyderabad with complete Vedic mantras.',
+    ogImage: 'https://www.northhindipandit.in/images/marriage_sanskar.jpg',
+    canonicalUrl: 'https://www.northhindipandit.in/services/vivah-sanskar-hindi-pandit-hyderabad'
+  },
+  {
+    id: 'ganesh-puja-hawan',
+    title: 'Ganesh Puja & Hawan',
+    slug: 'ganesh-puja-hawan-pandit-hyderabad',
+    shortDescription: 'Invoking Lord Ganesha to dissolve obstacles, bless new vehicles, academic endeavors, and bring auspicious beginnings to every venture.',
+    fullDescription: '<p>Vedic Ganapati Puja & Hawan performed for new beginnings, vehicle puja, home blessings, and obstacle removal.</p>',
+    image: '/images/ganesh_hawan.jpg',
+    price: '₹2,100 onwards',
+    duration: '1.5 - 2.0 Hrs',
+    samagriList: ['Durva Grass & Modak', 'Red Hibiscus & Kalash', 'Pure Cow Ghee & Hawan Samagri'],
+    faqs: [],
+    active: true,
+    sortOrder: 5,
+    metaTitle: 'Ganesh Puja & Hawan Pandit in Hyderabad | North Hindi Pandit',
+    metaDescription: 'Book North Indian Hindi Pandit for Ganesh Puja & Hawan in Hyderabad with authentic Samagri.',
+    ogImage: 'https://www.northhindipandit.in/images/ganesh_hawan.jpg',
+    canonicalUrl: 'https://www.northhindipandit.in/services/ganesh-puja-hawan-pandit-hyderabad'
   },
   {
     id: 'office-opening-puja',
     title: 'Office & Business Opening Puja',
     slug: 'office-opening-puja-pandit-hyderabad',
-    shortDescription: 'Ganesh-Lakshmi Puja, Vastu Sankalp & auspicious Shubh Labh ceremony for new offices & shops.',
+    shortDescription: 'Vastu archana, Ganapati homa, and Lakshmi puja to purify commercial spaces, attract positive footfall, and ensure prosperous business growth.',
     fullDescription: '<p>Bless your new office, IT workspace, clinic, or retail showroom in Hyderabad with Ganapati, Maha Lakshmi, and Kuber Puja for growth and prosperity.</p>',
     image: '/images/office_opening_puja.jpg',
     price: '₹2,500 onwards',
-    duration: '1.5 - 2 Hours',
+    duration: '2.5 - 3.0 Hrs',
     samagriList: ['Ganesh-Lakshmi Kalash', 'Shubh Labh & Swastik Samagri', 'Hawan Kund & Pure Ghee'],
     faqs: [],
     active: true,
-    sortOrder: 5,
+    sortOrder: 6,
     metaTitle: 'Office Opening Puja Pandit in Hyderabad | Business & Shop Puja',
     metaDescription: 'Book North Indian Hindi Pandit for Office Opening, Shop Inauguration & Ganesh Lakshmi Puja across Hyderabad.',
     ogImage: 'https://www.northhindipandit.in/images/office_opening_puja.jpg',
     canonicalUrl: 'https://www.northhindipandit.in/services/office-opening-puja-pandit-hyderabad'
   },
   {
-    id: 'vivah-sanskar',
-    title: 'Vivah Sanskar (North Indian Marriage)',
-    slug: 'vivah-sanskar-hindi-pandit-hyderabad',
-    shortDescription: 'Complete Vedic wedding rituals: Tilak, Haldi, Jaimala, Kanyadaan, Saptapadi & Bidaai.',
-    fullDescription: '<p>Complete North Indian, UP, Bihari, and Banarasi wedding ceremony conducted with clear Hindi explanations of every Vedic Mantra and Saptapadi vow.</p>',
-    image: '/images/marriage_sanskar.jpg',
-    price: 'Custom Package',
-    duration: '4 - 5 Hours',
-    samagriList: ['Complete Vivah Hawan Samagri', 'Varmala & Gathbandhan', 'Kalash & Sindoor Daan Samagri'],
+    id: 'navagraha-shanti',
+    title: 'Navagraha Shanti Puja',
+    slug: 'vastu-shanti-navagraha-pandit-hyderabad',
+    shortDescription: 'Calm malefic planetary afflictions (doshas) and invoke favorable celestial blessings through specialized herb ahutis and navagraha homa.',
+    fullDescription: '<p>Appease all nine celestial planets (Surya, Chandra, Mangal, Budha, Guru, Shukra, Shani, Rahu, Ketu) with authentic Navagraha Jap and nine-wood Hawan.</p>',
+    image: '/images/navagraha_puja.jpg',
+    price: '₹3,100 onwards',
+    duration: '2.5 - 3.0 Hrs',
+    samagriList: ['9 Sacred Navagraha Woods', 'Navadhanya', 'Pure Cow Ghee', 'Vastu Yantra & Kalash'],
     faqs: [],
     active: true,
-    sortOrder: 6,
-    metaTitle: 'North Indian Marriage Pandit in Hyderabad | Vivah Sanskar',
-    metaDescription: 'Experienced Hindi & Banarasi Pandits for North Indian Vivah Sanskar in Hyderabad with complete Vedic mantras.',
-    ogImage: 'https://www.northhindipandit.in/images/marriage_sanskar.jpg',
-    canonicalUrl: 'https://www.northhindipandit.in/services/vivah-sanskar-hindi-pandit-hyderabad'
+    sortOrder: 7,
+    metaTitle: 'Vastu Shanti & Navagraha Puja Pandit in Hyderabad',
+    metaDescription: 'Authentic Navagraha Shanti and Vastu Dosh Nivaran Hawan by North Indian Hindi Pandits in Hyderabad.',
+    ogImage: 'https://www.northhindipandit.in/images/navagraha_puja.jpg',
+    canonicalUrl: 'https://www.northhindipandit.in/services/vastu-shanti-navagraha-pandit-hyderabad'
+  },
+  {
+    id: 'maha-lakshmi-kuber',
+    title: 'Maha Lakshmi & Kuber Puja',
+    slug: 'maha-lakshmi-kuber-puja-pandit-hyderabad',
+    shortDescription: 'Special Vedic archana with Shree Suktam path, lotus offerings, and Kuber mantra chanting for persistent financial abundance and business wealth.',
+    fullDescription: '<p>Vedic Maha Lakshmi & Kuber Puja with Shree Suktam & Kanakadhara Stotram for prosperity and financial stability.</p>',
+    image: '/images/lakshmi_kuber_puja.jpg',
+    price: '₹2,500 onwards',
+    duration: '2.0 - 2.5 Hrs',
+    samagriList: ['Lotus Flowers & Kamal Gatta', 'Kuber Yantra', 'Pure Desi Ghee & Hawan Samagri'],
+    faqs: [],
+    active: true,
+    sortOrder: 8,
+    metaTitle: 'Maha Lakshmi & Kuber Puja Pandit in Hyderabad',
+    metaDescription: 'Book Hindi Pandit for Maha Lakshmi & Kuber Puja in Hyderabad with Shree Suktam chanting.',
+    ogImage: 'https://www.northhindipandit.in/images/lakshmi_kuber_puja.jpg',
+    canonicalUrl: 'https://www.northhindipandit.in/services/maha-lakshmi-kuber-puja-pandit-hyderabad'
+  },
+  {
+    id: 'namkaran-sanskar',
+    title: 'Namkaran Sanskar (Baby Naming)',
+    slug: 'namkaran-sanskar-pandit-hyderabad',
+    shortDescription: 'Auspicious newborn naming ceremony with astrological nakshatra calculation, ayushya hawan, and divine blessings for a vibrant future.',
+    fullDescription: '<p>Sacred Vedic Namkaran & Annaprashan Sanskar for newborns with Nakshatra consultation and Ayushya Hawan.</p>',
+    image: '/images/namkaran_sanskar.jpg',
+    price: '₹2,100 onwards',
+    duration: '1.5 - 2.0 Hrs',
+    samagriList: ['Kalash & Akshata', 'Honey & Ghee', 'Ayushya Hawan Samagri'],
+    faqs: [],
+    active: true,
+    sortOrder: 9,
+    metaTitle: 'Namkaran Sanskar Baby Naming Pandit in Hyderabad',
+    metaDescription: 'Book North Indian Pandit for Namkaran Sanskar & Baby Naming Ceremony in Hyderabad.',
+    ogImage: 'https://www.northhindipandit.in/images/namkaran_sanskar.jpg',
+    canonicalUrl: 'https://www.northhindipandit.in/services/namkaran-sanskar-pandit-hyderabad'
+  },
+  {
+    id: 'maha-mrityunjaya-jaap',
+    title: 'Maha Mrityunjaya Jaap & Hawan',
+    slug: 'maha-mrityunjaya-jaap-pandit-hyderabad',
+    shortDescription: 'Potent Vedic chant and sacred hawan for rapid recovery from prolonged illness, negative energies, and long, healthy life protection.',
+    fullDescription: '<p>Authentic Maha Mrityunjaya Mantra Jaap and Dashansh Hawan performed by senior Kashi Acharyas for health and longevity.</p>',
+    image: '/images/mrityunjaya_hawan.jpg',
+    price: '₹3,500 onwards',
+    duration: '3.0 - 4.0 Hrs',
+    samagriList: ['Bilva Patra & Giloy', 'Black Sesame & Pure Ghee', 'Rudra Hawan Samagri'],
+    faqs: [],
+    active: true,
+    sortOrder: 10,
+    metaTitle: 'Maha Mrityunjaya Jaap & Hawan Pandit in Hyderabad',
+    metaDescription: 'Book Vedic Acharyas for Maha Mrityunjaya Jaap & Hawan in Hyderabad.',
+    ogImage: 'https://www.northhindipandit.in/images/mrityunjaya_hawan.jpg',
+    canonicalUrl: 'https://www.northhindipandit.in/services/maha-mrityunjaya-jaap-pandit-hyderabad'
+  },
+  {
+    id: 'chandi-durga-puja',
+    title: 'Chandi Hawan & Durga Puja',
+    slug: 'chandi-hawan-durga-puja-pandit-hyderabad',
+    shortDescription: 'Grand Shakti yagya for overcoming complex obstacles, legal matters, family harmony, and enveloping your family in divine protection.',
+    fullDescription: '<p>Complete Durga Saptashati Path & Chandi Hawan performed by learned Shakti scholars.</p>',
+    image: '/images/chandi_durga_puja.jpg',
+    price: '₹4,100 onwards',
+    duration: '4.0 - 5.0 Hrs',
+    samagriList: ['Red Chunari & Sindoor', 'Panchmeva & Pure Ghee', 'Navadurga Hawan Samagri'],
+    faqs: [],
+    active: true,
+    sortOrder: 11,
+    metaTitle: 'Chandi Hawan & Durga Puja Pandit in Hyderabad',
+    metaDescription: 'Book North Indian Pandit for Durga Saptashati & Chandi Hawan in Hyderabad.',
+    ogImage: 'https://www.northhindipandit.in/images/chandi_durga_puja.jpg',
+    canonicalUrl: 'https://www.northhindipandit.in/services/chandi-hawan-durga-puja-pandit-hyderabad'
+  },
+  {
+    id: 'other-puja-hawan',
+    title: 'Other Puja & Hawan',
+    slug: 'custom-vedic-puja-hawan-hyderabad',
+    shortDescription: 'Looking for a specific ritual? We conduct Mundan, Janeu, Shradh, Sundarkand Path, and all regional UP/Bihar/Rajasthan family anushthans.',
+    fullDescription: '<p>Customized Vedic Anushthans including Sundarkand Path, Ramayan Path, Mundan, Janeu, Bhoomi Pujan, and Shraddh rituals.</p>',
+    image: '/images/sundarkand_hanuman.jpg',
+    price: 'Flexible',
+    duration: 'Flexible',
+    samagriList: ['Custom Puja Samagri Included'],
+    faqs: [],
+    active: true,
+    sortOrder: 12,
+    metaTitle: 'Sundarkand Path & Custom Puja Pandit in Hyderabad',
+    metaDescription: 'Book Hindi Pandit for Sundarkand, Mundan, Janeu & Custom Vedic Puja in Hyderabad.',
+    ogImage: 'https://www.northhindipandit.in/images/sundarkand_hanuman.jpg',
+    canonicalUrl: 'https://www.northhindipandit.in/services/custom-vedic-puja-hawan-hyderabad'
   }
 ];
 
 export const DEFAULT_PANDITS = [
   {
     id: 'pandit-1',
-    name: 'Acharya Pandit Ramshankar Tiwari',
+    name: 'Pt. Deepak Shukla',
     photo: '/vedic_pandit_hawan.jpg',
-    experience: '22+ Years (Kashi Vidwan)',
-    languages: ['Hindi', 'Sanskrit', 'Bhojpuri', 'English'],
-    specialities: ['Griha Pravesh', 'Vastu Shanti', 'Maha Rudrabhishek', 'Vivah Sanskar'],
-    areasCovered: ['Gachibowli', 'Hitec City', 'Kondapur', 'Madhapur', 'Jubilee Hills'],
+    experience: '22+ Years Exp',
+    languages: ['Hindi', 'English', 'Sanskrit', 'Bhojpuri'],
+    specialities: ['Senior Head Acharya', 'Karmakand Specialist'],
+    areasCovered: ['Gachibowli & Madhapur (Varanasi Vidwath)'],
     active: true,
     sortOrder: 1
   },
   {
     id: 'pandit-2',
-    name: 'Acharya Pandit Devendra Mishra',
+    name: 'Pt. Amit Dwivedi',
     photo: '/images/satyanarayan_puja.jpg',
-    experience: '18+ Years (Ayodhya Parampara)',
-    languages: ['Hindi', 'Sanskrit', 'Awadhi'],
-    specialities: ['Satyanarayan Katha', 'Sundarkand Path', 'Navagraha Shanti', 'Namkaran'],
-    areasCovered: ['Kukatpally', 'Miyapur', 'Chandanagar', 'Nizampet', 'Bachupally'],
+    experience: '19+ Years Exp',
+    languages: ['Hindi', 'Sanskrit', 'Garhwali', 'English'],
+    specialities: ['Vedic Hawan', 'Chandi Path Vidwan'],
+    areasCovered: ['Kondapur & Hitec City (Uttarakhand Vidwan)'],
     active: true,
     sortOrder: 2
   },
   {
     id: 'pandit-3',
-    name: 'Pandit Vishwanath Shastri',
+    name: 'Pt. Sri Ram Jha',
     photo: '/images/rudrabhishek_puja.jpg',
-    experience: '15+ Years (Vedic Karmakand)',
-    languages: ['Hindi', 'Sanskrit', 'Marathi', 'Telugu'],
-    specialities: ['Office Opening Puja', 'Lakshmi Kuber Puja', 'Maha Mrityunjaya Jap'],
-    areasCovered: ['Secunderabad', 'Begumpet', 'Banjara Hills', 'Uppal', 'Manikonda'],
+    experience: '24+ Years Exp',
+    languages: ['Hindi', 'Sanskrit', 'Maithili', 'Bhojpuri'],
+    specialities: ['Maithil Purohit', 'Shastra Vidwan'],
+    areasCovered: ['Kukatpally & Miyapur (Mithila Purohit)'],
     active: true,
     sortOrder: 3
+  },
+  {
+    id: 'pandit-4',
+    name: 'Pt. Prashant Tiwari',
+    photo: '/images/sundarkand_hanuman.jpg',
+    experience: '18+ Years Exp',
+    languages: ['Hindi', 'Sanskrit', 'Bundelkhandi', 'English'],
+    specialities: ['Ramcharitmanas', 'Vedic Anushthan Acharya'],
+    areasCovered: ['Secunderabad & Bowenpally (Chitrakoot Acharya)'],
+    active: true,
+    sortOrder: 4
+  },
+  {
+    id: 'pandit-5',
+    name: 'Pt. Vikas Joshi',
+    photo: '/images/ganesh_hawan.jpg',
+    experience: '17+ Years Exp',
+    languages: ['Marathi', 'Hindi', 'Sanskrit', 'English'],
+    specialities: ['Rigvedic Acharya', 'Ganesh Puja Specialist'],
+    areasCovered: ['Jubilee Hills & Banjara Hills (Maharashtra Parampara)'],
+    active: true,
+    sortOrder: 5
+  },
+  {
+    id: 'pandit-6',
+    name: 'Pt. Durga Prashad Sharma',
+    photo: '/images/grihapravesh_puja.jpg',
+    experience: '21+ Years Exp',
+    languages: ['Telugu', 'Hindi', 'Sanskrit', 'English'],
+    specialities: ['Smartha & Vedic Acharya', 'North & South Vidhi'],
+    areasCovered: ['Financial District & Manikonda (Telugu / Smartha)'],
+    active: true,
+    sortOrder: 6
+  },
+  {
+    id: 'pandit-7',
+    name: 'Pt. Hemant Mishra',
+    photo: '/images/navagraha_puja.jpg',
+    experience: '16+ Years Exp',
+    languages: ['Odia', 'Hindi', 'Sanskrit', 'English'],
+    specialities: ['Jagannath Parampara', 'Vedic Hawan Scholar'],
+    areasCovered: ['Uppal, Begumpet & LB Nagar (Odisha Scholar)'],
+    active: true,
+    sortOrder: 7
   }
 ];
 
@@ -298,8 +445,22 @@ export const DEFAULT_BLOG = [
 export async function getCollection(key, Model, defaultData = [], sortOpts = { sortOrder: 1 }) {
   if (getDBStatus() && Model) {
     try {
-      const docs = await Model.find().sort(sortOpts).lean();
-      if (docs.length > 0) return docs;
+      let docs = await Model.find().sort(sortOpts).lean();
+      if (docs.length > 0) {
+        // Auto-upgrade partial initial seed (6 services or 3 pandits) to full catalog once
+        if (
+          (key === 'services' && docs.length <= 6 && defaultData.length > 6) ||
+          (key === 'pandits' && docs.length <= 3 && defaultData.length > 3)
+        ) {
+          const existingIds = new Set(docs.map((d) => d.id));
+          const missing = defaultData.filter((d) => !existingIds.has(d.id));
+          if (missing.length > 0) {
+            await Model.insertMany(missing, { ordered: false }).catch(() => {});
+            docs = await Model.find().sort(sortOpts).lean();
+          }
+        }
+        return docs;
+      }
       if (defaultData.length > 0) {
         await Model.insertMany(defaultData).catch(() => {});
         return defaultData;
