@@ -1633,25 +1633,66 @@ section {
   flex: 1 1 265px;
   max-width: 310px;
 }
+.services-mobile-rows {
+  display: none;
+}
 
 @media (max-width: 768px) {
   .services-grid {
-    display: grid !important;
-    grid-auto-flow: column !important;
-    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
-    grid-auto-columns: minmax(245px, 74vw) !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    scroll-snap-type: x mandatory;
-    gap: 14px !important;
-    padding: 4px 4px 14px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
+    display: none !important;
   }
-  .services-grid .service-card {
+  .services-mobile-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .services-mobile-row-wrap {
+    position: relative;
+    width: 100%;
+  }
+  .services-mobile-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 6px 10px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .services-mobile-track::-webkit-scrollbar {
+    display: none;
+  }
+  .services-mobile-track .service-card {
+    flex: 0 0 74vw;
+    max-width: 280px;
     scroll-snap-align: start;
-    max-width: none;
-    height: 100%;
+    padding: 14px 14px 16px;
+  }
+  .service-row-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid rgba(128, 0, 32, 0.28);
+    color: #800020;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+  }
+  .service-row-btn.prev {
+    left: 2px;
+  }
+  .service-row-btn.next {
+    right: 2px;
+  }
+  .service-row-btn:active {
+    transform: translateY(-50%) scale(0.92);
   }
 }
 .service-card {
@@ -5531,5 +5572,52 @@ footer p,
   #heroCallBtn svg,
   #heroWaBtn {
     animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   COMPACT MOBILE SECTIONS (FAQ, FOOTER, SERVICES, PANDITS, COVERAGE)
+   ========================================================================== */
+@media (max-width: 768px) {
+  #services,
+  #team,
+  #testimonials,
+  #coverage,
+  #stats,
+  #faq,
+  #final-cta {
+    padding-top: 34px !important;
+    padding-bottom: 34px !important;
+  }
+  .section-header {
+    margin-bottom: 18px !important;
+  }
+  .section-title {
+    font-size: 21px !important;
+    line-height: 1.25 !important;
+  }
+  .section-sub {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+  .faq-item {
+    margin-bottom: 8px !important;
+    border-radius: 12px !important;
+  }
+  .faq-q {
+    padding: 12px 14px !important;
+    font-size: 13.5px !important;
+  }
+  .faq-a-content {
+    padding: 0 14px 12px !important;
+    font-size: 12.5px !important;
+  }
+  footer {
+    padding: 28px 16px 76px !important;
+  }
+  footer > div:first-child {
+    gap: 20px !important;
+    padding-bottom: 20px !important;
   }
 }

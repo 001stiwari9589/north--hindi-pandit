@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { translations } from '../translations';
 
 export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamicServices = [] }) {
   const t = translations[currentLang] || translations.en;
+  const row1Ref = useRef(null);
+  const row2Ref = useRef(null);
 
   const defaultServices = [
     {
@@ -139,22 +141,17 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
     }
   };
 
-  return (
-    <section id="services">
-      <div className="section-header center">
-        <div className="section-eyebrow">
-          {t.servicesEyebrow || 'Sacred Vedic Offerings'}
-        </div>
-        <h2 className="section-title">
-          {t.servicesTitle || 'Popular Puja Services We Offer'}
-        </h2>
-        <p className="section-sub">
-          {t.servicesSub || 'Performed with strict adherence to authentic North Indian Vedic scriptures, pure Desi cow ghee, and complete samagri.'}
-        </p>
-      </div>
+  const midIndex = Math.ceil(services.length / 2);
+  const row1Services = services.slice(0, midIndex);
+  const row2Services = services.slice(midIndex);
 
-      <div className="services-grid">
-        {services.map((item, idx) => (
+  const scrollRow = (ref, dir) => {
+    if (!ref.current) return;
+    const step = Math.min(280, ref.current.clientWidth * 0.8);
+    ref.current.scrollBy({ left: dir === 'left' ? -step : step, behavior: 'smooth' });
+  };
+
+  const renderServiceCard = (item, idx) => (
           <div key={idx} className="service-card" onClick={() => handleBook(item.title)}>
             {/* Top Deity & Duration Badge */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
@@ -254,7 +251,63 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
               {t.btnBookService || '📞 Book Pandit Ji'}
             </button>
           </div>
-        ))}
+  );
+
+  return (
+    <section id="services">
+      <div className="section-header center">
+        <div className="section-eyebrow">
+          {t.servicesEyebrow || 'Sacred Vedic Offerings'}
+        </div>
+        <h2 className="section-title">
+          {t.servicesTitle || 'Popular Puja Services We Offer'}
+        </h2>
+        <p className="section-sub">
+          {t.servicesSub || 'Performed with strict adherence to authentic North Indian Vedic scriptures, pure Desi cow ghee, and complete samagri.'}
+        </p>
+      </div>
+
+      {/* Desktop Auto-Adjusting Grid */}
+      <div className="services-grid">
+        {services.map((item, idx) => renderServiceCard(item, idx))}
+      </div>
+
+      {/* Mobile: 2 Separate Independent Horizontal Rows with Left/Right Arrows */}
+      <div className="services-mobile-rows">
+        {[
+          { list: row1Services, ref: row1Ref, key: 'r1' },
+          { list: row2Services, ref: row2Ref, key: 'r2' }
+        ].map((row) =>
+          row.list.length > 0 ? (
+            <div key={row.key} className="services-mobile-row-wrap">
+              <button
+                type="button"
+                className="service-row-btn prev"
+                onClick={() => scrollRow(row.ref, 'left')}
+                aria-label="Scroll Services Left"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+
+              <div className="services-mobile-track" ref={row.ref}>
+                {row.list.map((item, i) => renderServiceCard(item, `${row.key}-${i}`))}
+              </div>
+
+              <button
+                type="button"
+                className="service-row-btn next"
+                onClick={() => scrollRow(row.ref, 'right')}
+                aria-label="Scroll Services Right"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          ) : null
+        )}
       </div>
     </section>
   );
