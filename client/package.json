@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
     "canvas-confetti": "^1.9.4",
     "lucide-react": "^1.41.0",
     "qrcode": "^1.5.4",

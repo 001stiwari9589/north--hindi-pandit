@@ -1,7 +1,7 @@
 import React from 'react';
 import { translations } from '../translations';
 
-export default function PujaServices({ onSelectPuja, currentLang = 'en' }) {
+export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamicServices = [] }) {
   const t = translations[currentLang] || translations.en;
 
   const defaultServices = [
@@ -115,7 +115,20 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en' }) {
     }
   ];
 
-  const services = t.servicesList || defaultServices;
+  const apiMappedServices = Array.isArray(dynamicServices) && dynamicServices.length > 0
+    ? dynamicServices.map((s) => ({
+        title: s.title,
+        slug: s.slug,
+        deity: s.price || 'Vedic Ritual',
+        duration: s.duration || '1.5 - 3 Hrs',
+        desc: s.shortDescription || '',
+        icon: '🕉️',
+        image: s.image || '',
+        objectPosition: 'center center'
+      }))
+    : null;
+
+  const services = apiMappedServices || t.servicesList || defaultServices;
 
   const handleBook = (pujaName) => {
     if (onSelectPuja) {
@@ -195,20 +208,20 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en' }) {
             {/* Internal link to dedicated SEO landing page */}
             {(() => {
               const slugMap = {
-                'Grihapravesh & Vastu Shanti Puja': 'griha-pravesh-puja-in-hyderabad',
-                'Satyanarayan Puja & Katha': 'satyanarayan-puja-in-hyderabad',
-                'Maha Rudrabhishek Puja': 'rudrabhishek-puja-in-hyderabad',
-                'Marriage / Vivah Sanskar': 'vivah-puja-in-hyderabad'
+                'Grihapravesh & Vastu Shanti Puja': 'griha-pravesh-pandit-hyderabad',
+                'Satyanarayan Puja & Katha': 'satyanarayan-puja-pandit-hyderabad',
+                'Maha Rudrabhishek Puja': 'rudrabhishek-puja-pandit-hyderabad',
+                'Marriage / Vivah Sanskar': 'vivah-sanskar-hindi-pandit-hyderabad'
               };
-              const slug = slugMap[item.title];
-              if (!slug) return null;
+              const slug = item.slug || slugMap[item.title] || item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
               return (
                 <div style={{ marginBottom: '14px', marginTop: '-4px' }}>
                   <a
-                    href={`/${slug}`}
+                    href={`/services/${slug}`}
                     onClick={(e) => {
+                      e.preventDefault();
                       e.stopPropagation();
-                      window.history.pushState(null, '', `/${slug}`);
+                      window.history.pushState(null, '', `/services/${slug}`);
                       window.dispatchEvent(new PopStateEvent('popstate'));
                     }}
                     style={{

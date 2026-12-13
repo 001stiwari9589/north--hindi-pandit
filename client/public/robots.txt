@@ -12,6 +12,8 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/admin/
 
 # Sitemap Location
 Sitemap: https://www.northhindipandit.in/sitemap.xml

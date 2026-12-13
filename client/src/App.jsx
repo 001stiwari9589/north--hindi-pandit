@@ -14,7 +14,9 @@ const FAQAccordion = lazy(() => import('./components/FAQAccordion'));
 const FinalCTA = lazy(() => import('./components/FinalCTA'));
 const Footer = lazy(() => import('./components/Footer'));
 const FloatingWidgets = lazy(() => import('./components/FloatingWidgets'));
-const AdminModal = lazy(() => import('./components/AdminModal'));
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
+const DynamicServicePage = lazy(() => import('./components/DynamicServicePage'));
+const DynamicBlogPage = lazy(() => import('./components/DynamicBlogPage'));
 const SmartReviewFunnel = lazy(() => import('./components/SmartReviewFunnel'));
 
 export default function App() {
@@ -26,8 +28,22 @@ export default function App() {
       return 'en';
     }
   }); // Default to English on new link open; retains chosen language on page refresh
-  const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [bookingCount, setBookingCount] = useState(0);
+  const [siteSettings, setSiteSettings] = useState(null);
+  const [dynamicServices, setDynamicServices] = useState([]);
+  const [seoList, setSeoList] = useState([]);
+  const [showAdminPage, setShowAdminPage] = useState(() => {
+    const p = window.location.pathname.toLowerCase();
+    return p.startsWith('/admin') || window.location.hash === '#admin' || window.location.search.includes('admin=true');
+  });
+  const [serviceSlug, setServiceSlug] = useState(() => {
+    const m = window.location.pathname.match(/^\/services\/([^/]+)/i);
+    return m ? decodeURIComponent(m[1]) : '';
+  });
+  const [blogSlug, setBlogSlug] = useState(() => {
+    const m = window.location.pathname.match(/^\/blog\/([^/]+)/i);
+    return m ? decodeURIComponent(m[1]) : '';
+  });
 
   const isReviewUrl = () => {
     const p = window.location.pathname.toLowerCase();
@@ -55,11 +71,23 @@ export default function App() {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
-    // Clean any subpaths or service slugs so every URL seamlessly becomes '/'
+    // Allow /about, /contact, /review, /admin, /services/*, /blog/*, /api
     const pPath = window.location.pathname.toLowerCase().replace(/^\/+|\/+$/g, '');
-    const isSpecialPath = pPath.startsWith('about') || pPath.startsWith('contact') || pPath.startsWith('review') || pPath.startsWith('api');
+    const isSpecialPath =
+      pPath.startsWith('about') ||
+      pPath.startsWith('contact') ||
+      pPath.startsWith('review') ||
+      pPath.startsWith('admin') ||
+      pPath.startsWith('services') ||
+      pPath.startsWith('blog') ||
+      pPath.startsWith('api');
     if (pPath && !isSpecialPath) {
       window.history.replaceState(null, '', '/');
+    }
+
+    // Redirect #admin or ?admin=true cleanly to /admin
+    if (window.location.hash === '#admin' || window.location.search.includes('admin=true')) {
+      window.history.replaceState(null, '', '/admin');
     }
 
     // Always start on Main Page: clear any stale hashes like #contact, #about, #hero from browser history/autocomplete
@@ -72,38 +100,23 @@ export default function App() {
       const isRev = isReviewUrl();
       const h = window.location.hash.toLowerCase();
       const p = window.location.pathname.toLowerCase();
+      const isAdm = p.startsWith('/admin') || h === '#admin' || window.location.search.includes('admin=true');
+      if (isAdm && !p.startsWith('/admin')) {
+        window.history.replaceState(null, '', '/admin');
+      }
+
+      const srvMatch = window.location.pathname.match(/^\/services\/([^/]+)/i);
+      const blgMatch = window.location.pathname.match(/^\/blog\/([^/]+)/i);
+      setShowAdminPage(isAdm);
+      setServiceSlug(srvMatch ? decodeURIComponent(srvMatch[1]) : '');
+      setBlogSlug(blgMatch ? decodeURIComponent(blgMatch[1]) : '');
+
       const isCon = p.startsWith('/contact') || h === '#contact';
       const isAbt = p.startsWith('/about') || h === '#about';
 
       setShowReviewPage(isRev);
       setShowContactPage(isCon);
       setShowAboutPage(isAbt);
-
-      // Dynamic SEO Title, Description & Canonical Updates
-      const canonicalLink = document.querySelector('link[rel="canonical"]');
-      const metaDesc = document.querySelector('meta[name="description"]');
-
-      if (isAbt) {
-        document.title = "About Us | North Indian Hindi Pandit in Hyderabad";
-        if (canonicalLink) canonicalLink.setAttribute('href', 'https://www.northhindipandit.in/about');
-        if (metaDesc) metaDesc.setAttribute('content', 'Learn about our 20+ yrs experienced Varanasi & Ayodhya Vedic Pandits in Hyderabad & Secunderabad. Authentic Hindi Puja & pure Samagri.');
-      } else if (isCon) {
-        document.title = "Contact Us | North Indian Hindi Pandit in Hyderabad";
-        if (canonicalLink) canonicalLink.setAttribute('href', 'https://www.northhindipandit.in/contact');
-        if (metaDesc) metaDesc.setAttribute('content', 'Contact our senior North Indian Hindi Pandits in Hyderabad for Shubh Muhurat, Grihapravesh, Satyanarayan Puja & Hawan. Call +91 91830 89880.');
-      } else if (isRev) {
-        document.title = "Devotee Reviews | North Indian Hindi Pandit Hyderabad";
-        if (canonicalLink) canonicalLink.setAttribute('href', 'https://www.northhindipandit.in/review');
-        if (metaDesc) metaDesc.setAttribute('content', 'Read verified 5-star devotee reviews for our North Indian Hindi Pandits in Hyderabad across Grihapravesh, Satyanarayan Katha & Rudrabhishek.');
-      } else {
-        document.title = "North Indian Hindi Pandit in Hyderabad | Vedic Puja & Hawan";
-        if (canonicalLink) canonicalLink.setAttribute('href', 'https://www.northhindipandit.in/');
-        if (metaDesc) metaDesc.setAttribute('content', 'Book 20+ yrs experienced North Indian Hindi Pandits in Hyderabad for Grihapravesh, Satyanarayan & Hawan with pure Samagri. Call +91 91830 89880.');
-      }
-
-      if (window.location.hash === '#admin' || window.location.search.includes('admin=true')) {
-        setAdminModalOpen(true);
-      }
     };
     handleRouteCheck();
     window.addEventListener('hashchange', handleRouteCheck);
@@ -142,6 +155,70 @@ export default function App() {
     document.addEventListener('click', handleGlobalConversionClick);
     return () => document.removeEventListener('click', handleGlobalConversionClick);
   }, []);
+
+  // Fetch dynamic public CMS data (with safe fallback to static data if offline)
+  useEffect(() => {
+    if (showAdminPage) return;
+    Promise.allSettled([
+      fetch('/api/public/settings').then((r) => (r.ok ? r.json() : null)),
+      fetch('/api/public/services').then((r) => (r.ok ? r.json() : null)),
+      fetch('/api/public/seo').then((r) => (r.ok ? r.json() : null))
+    ]).then(([setRes, srvRes, seoRes]) => {
+      if (setRes.status === 'fulfilled' && setRes.value?.settings) {
+        setSiteSettings(setRes.value.settings);
+      }
+      if (srvRes.status === 'fulfilled' && Array.isArray(srvRes.value?.items)) {
+        setDynamicServices(srvRes.value.items);
+      }
+      if (seoRes.status === 'fulfilled' && Array.isArray(seoRes.value?.items)) {
+        setSeoList(seoRes.value.items);
+      }
+    });
+  }, [showAdminPage]);
+
+  // Apply dynamic SEO & LocalBusiness JSON-LD from Admin Settings/SEO Manager
+  useEffect(() => {
+    if (showAdminPage || serviceSlug || blogSlug) return;
+    const pageKey = showAboutPage ? 'about' : showContactPage ? 'contact' : showReviewPage ? 'review' : 'home';
+    const seoEntry = seoList.find((s) => s.pageKey === pageKey);
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const ogImage = document.querySelector('meta[property="og:image"]');
+
+    if (seoEntry) {
+      if (seoEntry.metaTitle) document.title = seoEntry.metaTitle;
+      if (metaDesc && seoEntry.metaDescription) metaDesc.setAttribute('content', seoEntry.metaDescription);
+      if (canonicalLink && seoEntry.canonicalUrl) canonicalLink.setAttribute('href', seoEntry.canonicalUrl);
+      if (ogImage && seoEntry.ogImage) ogImage.setAttribute('content', seoEntry.ogImage);
+    }
+
+    if (siteSettings) {
+      let ldScript = document.getElementById('dynamic-localbusiness-jsonld');
+      if (!ldScript) {
+        ldScript = document.createElement('script');
+        ldScript.id = 'dynamic-localbusiness-jsonld';
+        ldScript.type = 'application/ld+json';
+        document.head.appendChild(ldScript);
+      }
+      ldScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'LocalBusiness',
+        name: siteSettings.businessName || 'North Hindi Pandit',
+        telephone: siteSettings.primaryPhone || '+91 91830 89880',
+        email: siteSettings.email || 'contact@northhindipandit.in',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Hyderabad',
+          addressRegion: 'Telangana',
+          addressCountry: 'IN',
+          streetAddress: siteSettings.address || 'Hyderabad & Secunderabad'
+        },
+        areaServed: (siteSettings.serviceAreas || 'Hyderabad, Secunderabad').split(',').map((a) => a.trim()),
+        openingHours: siteSettings.workingHours || 'Mo-Su 05:00-22:30',
+        url: 'https://www.northhindipandit.in/'
+      });
+    }
+  }, [showAdminPage, showAboutPage, showContactPage, showReviewPage, serviceSlug, blogSlug, seoList, siteSettings]);
 
   // Track virtual page views in GTM when SPA sub-views open
   useEffect(() => {
@@ -232,6 +309,14 @@ export default function App() {
 
 
 
+  if (showAdminPage) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-slate-50 flex items-center justify-center text-sm text-slate-600">Loading Admin Panel...</div>}>
+        <AdminLayout />
+      </Suspense>
+    );
+  }
+
   if (showReviewPage) {
     return (
       <Suspense fallback={null}>
@@ -248,14 +333,21 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
+      {siteSettings?.announcementEnabled && siteSettings?.announcementText && (
+        <div className="bg-gradient-to-r from-[#800020] via-[#EA580C] to-[#800020] text-white text-center text-xs sm:text-sm font-semibold py-2 px-4">
+          {siteSettings.announcementText}
+        </div>
+      )}
+
       {/* 1. Header with Sacred Mantra Ticker, Crest Logo, Om, Language Switcher, and Call button */}
       <Navbar
         onOpenBooking={() => {
-          if (showContactPage) {
-            handleGoHomeFromContact();
-            setTimeout(scrollToHero, 150);
-          } else if (showAboutPage) {
-            handleGoHomeFromAbout();
+          if (showContactPage || showAboutPage || serviceSlug || blogSlug) {
+            window.history.pushState(null, '', '/');
+            setShowContactPage(false);
+            setShowAboutPage(false);
+            setServiceSlug('');
+            setBlogSlug('');
             setTimeout(scrollToHero, 150);
           } else {
             scrollToHero();
@@ -266,41 +358,79 @@ export default function App() {
         onGoHome={() => {
           if (showContactPage) handleGoHomeFromContact();
           if (showAboutPage) handleGoHomeFromAbout();
+          setServiceSlug('');
+          setBlogSlug('');
           window.history.pushState(null, '', '/');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
-        onOpenAdmin={() => setAdminModalOpen(true)}
+        onOpenAdmin={() => {
+          window.history.pushState(null, '', '/admin');
+          setShowAdminPage(true);
+        }}
         bookingCount={bookingCount}
         currentLang={lang}
         onSelectLang={handleLanguageChange}
       />
 
-      <main className="flex-1 w-full" style={{ width: '100%' }}>
-        <Suspense fallback={null}>
-          {showContactPage ? (
+      <main className="flex-1 w-full" style={{ width: '100%', minHeight: '100vh' }}>
+        {serviceSlug ? (
+          <Suspense fallback={<div className="min-h-screen bg-[#FAF7F2]" />}>
+            <DynamicServicePage
+              slug={serviceSlug}
+              siteSettings={siteSettings}
+              onGoHome={() => {
+                window.history.pushState(null, '', '/');
+                setServiceSlug('');
+                window.scrollTo(0, 0);
+              }}
+              onBookNow={(pujaTitle) => {
+                window.history.pushState(null, '', '/');
+                setServiceSlug('');
+                handleSelectPuja({ name: pujaTitle });
+              }}
+            />
+          </Suspense>
+        ) : blogSlug ? (
+          <Suspense fallback={<div className="min-h-screen bg-[#FAF7F2]" />}>
+            <DynamicBlogPage
+              slug={blogSlug}
+              onGoHome={() => {
+                window.history.pushState(null, '', '/');
+                setBlogSlug('');
+                window.scrollTo(0, 0);
+              }}
+            />
+          </Suspense>
+        ) : showContactPage ? (
+          <Suspense fallback={<div className="min-h-screen bg-[#FAF7F2]" />}>
             <ContactPage
               onGoHome={handleGoHomeFromContact}
               onBookNow={handleBookNowFromContact}
               currentLang={lang}
             />
-          ) : showAboutPage ? (
+          </Suspense>
+        ) : showAboutPage ? (
+          <Suspense fallback={<div className="min-h-screen bg-[#FAF7F2]" />}>
             <AboutPage
               onGoHome={handleGoHomeFromAbout}
               onBookNow={handleBookNowFromAbout}
               currentLang={lang}
             />
-          ) : (
-            <>
-              {/* 2. Hero Section with Rotating Mandala, Floating Particles, Trust Bar & Glass Lead Form */}
-              <Hero
-                onBookingSuccess={handleBookingSuccess}
-                currentLang={lang}
-                selectedPuja={selectedPuja}
-              />
+          </Suspense>
+        ) : (
+          <>
+            {/* 2. Hero Section - Eagerly rendered on frame 1 so landing page always appears first */}
+            <Hero
+              onBookingSuccess={handleBookingSuccess}
+              currentLang={lang}
+              selectedPuja={selectedPuja}
+            />
 
-              {/* 3. Popular Puja Services Showcase */}
-              <PujaServices onSelectPuja={handleSelectPuja} currentLang={lang} />
+            {/* 3. Popular Puja Services Showcase - Eagerly rendered */}
+            <PujaServices onSelectPuja={handleSelectPuja} currentLang={lang} dynamicServices={dynamicServices} />
 
+            {/* Below-the-fold lazy sections */}
+            <Suspense fallback={<div style={{ minHeight: '400px' }} />}>
               {/* 4. Our Senior Verified Acharyas & Pandits (Team Section) */}
               <TeamSection onSelectPandit={handleSelectPandit} currentLang={lang} />
 
@@ -318,9 +448,9 @@ export default function App() {
 
               {/* 9. Final Call-to-Action Banner */}
               <FinalCTA currentLang={lang} />
-            </>
-          )}
-        </Suspense>
+            </Suspense>
+          </>
+        )}
       </main>
 
       {/* 10. Master Footer */}
@@ -332,16 +462,6 @@ export default function App() {
       <Suspense fallback={null}>
         <FloatingWidgets currentLang={lang} />
       </Suspense>
-
-      {/* 12. Admin Database Modal (Connects to Node.js Backend API) */}
-      {adminModalOpen && (
-        <Suspense fallback={null}>
-          <AdminModal
-            isOpen={adminModalOpen}
-            onClose={() => setAdminModalOpen(false)}
-          />
-        </Suspense>
-      )}
     </div>
   );
 }

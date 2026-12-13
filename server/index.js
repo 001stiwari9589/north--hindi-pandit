@@ -1,13 +1,38 @@
 import express from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 import { sendWhatsAppNotification } from './whatsappService.js';
 import { sendEmailNotification } from './emailService.js';
-import { connectDB, getDBStatus, Booking, Inquiry, Review } from './db.js';
+import {
+  connectDB,
+  getDBStatus,
+  Booking,
+  Inquiry,
+  Review,
+  Service,
+  Pandit,
+  GalleryItem,
+  SeoMeta,
+  BlogPost
+} from './db.js';
 import { validateDevoteeName, validateDevoteePhone, isHoneypotTriggered, isRateLimited, isPhoneRateLimited } from './security.js';
+import adminRoutes from './routes/adminRoutes.js';
+import { requireAdminAuth } from './middleware/auth.js';
+import {
+  uploadsDir,
+  getCollection,
+  getSettingsData,
+  DEFAULT_SERVICES,
+  DEFAULT_PANDITS,
+  DEFAULT_GALLERY,
+  DEFAULT_SEO,
+  DEFAULT_BLOG
+} from './storage.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -19,32 +44,28 @@ const PORT = process.env.PORT || 5000;
 // Initialize MongoDB Connection (with graceful local JSON fallback)
 connectDB();
 
-app.use(cors());
-app.use(express.json());
+const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173,http://localhost:5174,https://www.northhindipandit.in,https://northhindipandit.in')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
 
-// Hardened Security Headers Middleware (OWASP compliant)
-app.use((req, res, next) => {
-  res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-XSS-Protection', '1; mode=block');
-  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-  next();
-});
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+  contentSecurityPolicy: false
+}));
+app.use(cors({
+  origin: (origin, cb) => {
+    if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+    return cb(new Error('Not allowed by CORS'));
+  },
+  credentials: true
+}));
+app.use(cookieParser());
+app.use(express.json({ limit: '2mb' }));
+app.use('/uploads', express.static(uploadsDir));
 
-// Admin Security Gate: Protect devotee personal data & booking records
-const requireAdminAuth = (req, res, next) => {
-  const adminKey = String(req.headers['x-admin-key'] || req.query.admin_key || '').trim();
-  const configuredSecret = String(process.env.ADMIN_SECRET_KEY || 'panditji-secure-admin-2026').trim();
-
-  if (!adminKey || adminKey !== configuredSecret) {
-    return res.status(403).json({
-      success: false,
-      message: 'Access Denied: Protected administrative endpoint. Proper authorization key required.'
-    });
-  }
-  next();
-};
+// Mount JWT-protected Admin Panel APIs
+app.use('/api/admin', adminRoutes);
 
 const dataDir = process.env.VERCEL ? path.join('/tmp', 'data') : path.join(__dirname, 'data');
 if (!fs.existsSync(dataDir)) {
@@ -993,6 +1014,101 @@ app.post(['/api/reviews', '/reviews'], async (req, res) => {
   } catch (err) {
     res.status(500).json({ success: false, message: 'Failed to save review', error: err.message });
   }
+});
+
+// ==========================================
+// PUBLIC READ APIs (No Auth Required)
+// ==========================================
+app.get('/api/public/services', async (_req, res) => {
+  const list = await getCollection('services', Service, DEFAULT_SERVICES, { sortOrder: 1 });
+  res.json({ success: true, items: list.filter((s) => s.active !== false) });
+});
+
+app.get('/api/public/services/:slug', async (req, res) => {
+  const list = await getCollection('services', Service, DEFAULT_SERVICES, { sortOrder: 1 });
+  const found = list.find((s) => s.slug === req.params.slug || s.id === req.params.slug);
+  if (!found || found.active === false) {
+    return res.status(404).json({ success: false, message: 'Service not found' });
+  }
+  res.json({ success: true, item: found });
+});
+
+app.get('/api/public/pandits', async (_req, res) => {
+  const list = await getCollection('pandits', Pandit, DEFAULT_PANDITS, { sortOrder: 1 });
+  res.json({ success: true, items: list.filter((p) => p.active !== false) });
+});
+
+app.get('/api/public/reviews', async (_req, res) => {
+  const list = await getCollection('reviews', Review, [], { createdAt: -1 });
+  res.json({ success: true, items: list.filter((r) => r.approved !== false) });
+});
+
+app.get('/api/public/gallery', async (_req, res) => {
+  const list = await getCollection('gallery', GalleryItem, DEFAULT_GALLERY, { sortOrder: 1 });
+  res.json({ success: true, items: list });
+});
+
+app.get('/api/public/settings', async (_req, res) => {
+  const settings = await getSettingsData();
+  res.json({ success: true, settings });
+});
+
+app.get('/api/public/seo', async (_req, res) => {
+  const items = await getCollection('seo', SeoMeta, DEFAULT_SEO, { pageKey: 1 });
+  res.json({ success: true, items });
+});
+
+app.get('/api/public/blog', async (_req, res) => {
+  const list = await getCollection('blog', BlogPost, DEFAULT_BLOG, { createdAt: -1 });
+  res.json({ success: true, items: list.filter((b) => b.published !== false) });
+});
+
+app.get('/api/public/blog/:slug', async (req, res) => {
+  const list = await getCollection('blog', BlogPost, DEFAULT_BLOG, { createdAt: -1 });
+  const post = list.find((b) => b.slug === req.params.slug && b.published !== false);
+  if (!post) return res.status(404).json({ success: false, message: 'Article not found' });
+  res.json({ success: true, item: post });
+});
+
+// Dynamic Sitemap XML generated from active Services & published Blog posts
+app.get(['/sitemap.xml', '/api/sitemap.xml'], async (_req, res) => {
+  const baseUrl = 'https://www.northhindipandit.in';
+  const today = new Date().toISOString().split('T')[0];
+  const services = (await getCollection('services', Service, DEFAULT_SERVICES, { sortOrder: 1 })).filter((s) => s.active !== false);
+  const posts = (await getCollection('blog', BlogPost, DEFAULT_BLOG, { createdAt: -1 })).filter((b) => b.published !== false);
+
+  const staticUrls = [
+    { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'daily' },
+    { loc: `${baseUrl}/about`, priority: '0.85', changefreq: 'weekly' },
+    { loc: `${baseUrl}/contact`, priority: '0.85', changefreq: 'weekly' },
+    { loc: `${baseUrl}/review`, priority: '0.80', changefreq: 'weekly' }
+  ];
+
+  const serviceUrls = services.map((s) => ({
+    loc: `${baseUrl}/services/${s.slug}`,
+    priority: '0.90',
+    changefreq: 'weekly'
+  }));
+
+  const blogUrls = posts.map((b) => ({
+    loc: `${baseUrl}/blog/${b.slug}`,
+    priority: '0.75',
+    changefreq: 'weekly'
+  }));
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
+    ...staticUrls,
+    ...serviceUrls,
+    ...blogUrls
+  ]
+    .map(
+      (u) =>
+        `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+    )
+    .join('\n')}\n</urlset>`;
+
+  res.setHeader('Content-Type', 'application/xml');
+  res.send(xml);
 });
 
 if (!process.env.VERCEL) {
