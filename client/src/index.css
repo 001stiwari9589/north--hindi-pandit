@@ -3943,7 +3943,7 @@ body.review-modal-active {
     background: linear-gradient(135deg, #16A34A 0%, #15803D 100%) !important;
     color: #FFFFFF !important;
     border: none !important;
-    box-shadow: 0 8px 22px rgba(21, 128, 61, 0.38) !important;
+    box-shadow: 0 8px 22px rgba(21, 128, 61, 0.38);
   }
   .hero-form-wrap {
     order: 5;
