@@ -11,6 +11,7 @@ import { sendEmailNotification } from './emailService.js';
 import {
   connectDB,
   getDBStatus,
+  getLastDBError,
   Booking,
   Inquiry,
   Review,
@@ -63,6 +64,12 @@ app.use(cors({
 app.use(cookieParser());
 app.use(express.json({ limit: '2mb' }));
 app.use('/uploads', express.static(uploadsDir));
+
+// Ensure MongoDB connection is ready on serverless cold starts before any /api route
+app.use('/api', async (req, res, next) => {
+  await connectDB();
+  next();
+});
 
 // Mount JWT-protected Admin Panel APIs
 app.use('/api/admin', adminRoutes);
@@ -425,10 +432,14 @@ const servicesCatalog = [
 ];
 
 // Routes
-app.get('/api/health', (req, res) => {
+app.get('/api/health', async (req, res) => {
+  await connectDB();
+  const dbReady = getDBStatus();
   res.json({
     status: 'ok',
     service: 'North Indian Hindi Pandit Booking API',
+    database: dbReady ? 'mongodb' : 'temporary',
+    dbError: dbReady ? null : getLastDBError(),
     uptime: process.uptime(),
     timestamp: new Date().toISOString()
   });

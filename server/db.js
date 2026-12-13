@@ -8,29 +8,52 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.join(__dirname, '.env') });
 
 let isConnected = false;
+let connectPromise = null;
+let lastDbError = null;
 
 export const connectDB = async () => {
+  if (mongoose.connection.readyState === 1) {
+    isConnected = true;
+    lastDbError = null;
+    return true;
+  }
+
   if (process.env.VERCEL && !process.env.MONGODB_URI) {
     isConnected = false;
+    lastDbError = 'MONGODB_URI is not set in Vercel Environment Variables';
     return false;
   }
-  const mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/north_hindi_pandit';
 
-  try {
-    const conn = await mongoose.connect(mongoURI, {
-      serverSelectionTimeoutMS: 2500
-    });
-    isConnected = true;
-    console.log(`[MongoDB Connected] Host: ${conn.connection.host}, Database: ${conn.connection.name}`);
-    return true;
-  } catch (err) {
-    isConnected = false;
-    console.log(`[MongoDB Notice] Using local JSON storage fallback (${err.message}).`);
-    return false;
+  if (connectPromise) {
+    return connectPromise;
   }
+
+  const mongoURI = (process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/north_hindi_pandit').trim();
+
+  connectPromise = mongoose
+    .connect(mongoURI, {
+      serverSelectionTimeoutMS: 5000,
+      bufferCommands: false
+    })
+    .then((conn) => {
+      isConnected = true;
+      lastDbError = null;
+      console.log(`[MongoDB Connected] Host: ${conn.connection.host}, Database: ${conn.connection.name}`);
+      return true;
+    })
+    .catch((err) => {
+      isConnected = false;
+      lastDbError = err.message;
+      connectPromise = null;
+      console.log(`[MongoDB Notice] Using local JSON storage fallback (${err.message}).`);
+      return false;
+    });
+
+  return connectPromise;
 };
 
-export const getDBStatus = () => isConnected;
+export const getDBStatus = () => isConnected && mongoose.connection.readyState === 1;
+export const getLastDBError = () => lastDbError;
 
 const adminUserSchema = new mongoose.Schema({
   username: { type: String, required: true, unique: true, trim: true },
