@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import confetti from 'canvas-confetti';
 import { Phone, AlertCircle, Check, ChevronDown, X, Calendar } from 'lucide-react';
 import { trackFormLead, trackConversionAction } from '../utils/analytics';
@@ -36,10 +36,12 @@ const DEFAULT_PUJA_OPTIONS = [
 export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuja = null, dynamicServices = [], siteSettings = null }) {
   const t = translations[currentLang] || translations.en;
   const isHindi = currentLang === 'hi';
-  const apiServiceTitles = currentLang === 'en' && Array.isArray(dynamicServices) && dynamicServices.length > 0
-    ? [...dynamicServices.map((s) => s.title), 'Any Other Puja & Hawan']
-    : null;
-  const pujaOptionsList = apiServiceTitles || t.pujaOptions || DEFAULT_PUJA_OPTIONS;
+  const pujaOptionsList = useMemo(() => {
+    if (currentLang === 'en' && Array.isArray(dynamicServices) && dynamicServices.length > 0) {
+      return [...dynamicServices.map((s) => s.title), 'Any Other Puja & Hawan'];
+    }
+    return t.pujaOptions || DEFAULT_PUJA_OPTIONS;
+  }, [currentLang, dynamicServices, t.pujaOptions]);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -81,6 +83,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
   const [deviceType, setDeviceType] = useState('desktop'); // 'android' | 'ios' | 'desktop'
   const dropdownRef = useRef(null);
   const calendarRef = useRef(null);
+  const lastFocusedPujaRef = useRef(null);
 
   // Detect Device Type: iPhone vs Android vs Desktop
   useEffect(() => {
@@ -255,13 +258,17 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
       setErrors((prev) => ({ ...prev, puja_type: '' }));
       setSubmitted(false);
 
-      // Focus on the name input for seamless booking
-      setTimeout(() => {
-        const nameInput = document.querySelector('#hero input[name="name"], #hero input[placeholder*="name" i]');
-        if (nameInput) {
-          nameInput.focus();
-        }
-      }, 350);
+      // Focus on the name input ONLY once when a new puja selection arrives (never on re-renders)
+      if (lastFocusedPujaRef.current !== selectedPuja) {
+        lastFocusedPujaRef.current = selectedPuja;
+        const focusTimer = setTimeout(() => {
+          const nameInput = document.querySelector('#hero input[name="name"], #hero input[placeholder*="name" i]');
+          if (nameInput) {
+            nameInput.focus();
+          }
+        }, 350);
+        return () => clearTimeout(focusTimer);
+      }
     }
   }, [selectedPuja, pujaOptionsList]);
 
