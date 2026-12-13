@@ -293,52 +293,6 @@ export default function Navbar({ onOpenBooking, onOpenAdmin, onOpenContact, onOp
             <span>📍 {t.navCoverage}</span>
             <span>→</span>
           </a>
-          <div style={{ display: 'flex', gap: '10px', marginTop: '8px' }}>
-            <a
-              href="tel:+919183089880"
-              style={{
-                flex: 1,
-                background: 'var(--crimson-royal)',
-                color: 'white',
-                textAlign: 'center',
-                padding: '11px',
-                borderRadius: '100px',
-                textDecoration: 'none',
-                fontSize: '13px',
-                fontWeight: '700',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px'
-              }}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {t.btnCtaCall || '📞 Call Pandit Ji'}
-            </a>
-            <a
-              href="https://wa.me/919183089880"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                flex: 1,
-                background: '#25D366',
-                color: 'white',
-                textAlign: 'center',
-                padding: '11px',
-                borderRadius: '100px',
-                textDecoration: 'none',
-                fontSize: '13px',
-                fontWeight: '700',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px'
-              }}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              💬 WhatsApp
-            </a>
-          </div>
         </nav>
       )}
     </div>
