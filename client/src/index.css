@@ -1644,8 +1644,8 @@ section {
   .services-mobile-rows {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    margin: 14px 0;
+    gap: 28px;
+    margin: 18px 0;
   }
   .service-mobile-carousel-wrap {
     position: relative;
@@ -1653,12 +1653,12 @@ section {
     max-width: 390px;
     margin: 0 auto;
     overflow: hidden;
-    padding: 12px 0;
+    padding: 16px 0;
   }
   .service-mobile-stage {
     position: relative;
     width: 100%;
-    min-height: 500px;
+    min-height: 490px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1674,8 +1674,21 @@ section {
   .service-mobile-slide .service-card {
     width: 100%;
     max-width: none;
-    padding: 14px 14px 18px;
+    padding: 12px 14px 16px;
     margin: 0;
+  }
+  .service-mobile-slide .service-img-placeholder {
+    height: 160px;
+    margin-bottom: 12px;
+  }
+  .service-mobile-slide .service-card h3 {
+    font-size: 16.5px;
+    margin-bottom: 6px;
+  }
+  .service-mobile-slide .service-card p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin-bottom: 10px;
   }
   .service-mobile-slide.is-active .service-card {
     border-color: #D4AF37;
