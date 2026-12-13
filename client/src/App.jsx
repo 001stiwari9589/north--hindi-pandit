@@ -31,6 +31,7 @@ export default function App() {
   const [bookingCount, setBookingCount] = useState(0);
   const [siteSettings, setSiteSettings] = useState(null);
   const [dynamicServices, setDynamicServices] = useState([]);
+  const [dynamicPandits, setDynamicPandits] = useState([]);
   const [seoList, setSeoList] = useState([]);
   const [showAdminPage, setShowAdminPage] = useState(() => {
     const p = window.location.pathname.toLowerCase();
@@ -162,8 +163,9 @@ export default function App() {
     Promise.allSettled([
       fetch('/api/public/settings').then((r) => (r.ok ? r.json() : null)),
       fetch('/api/public/services').then((r) => (r.ok ? r.json() : null)),
-      fetch('/api/public/seo').then((r) => (r.ok ? r.json() : null))
-    ]).then(([setRes, srvRes, seoRes]) => {
+      fetch('/api/public/seo').then((r) => (r.ok ? r.json() : null)),
+      fetch('/api/public/pandits').then((r) => (r.ok ? r.json() : null))
+    ]).then(([setRes, srvRes, seoRes, panRes]) => {
       if (setRes.status === 'fulfilled' && setRes.value?.settings) {
         setSiteSettings(setRes.value.settings);
       }
@@ -172,6 +174,9 @@ export default function App() {
       }
       if (seoRes.status === 'fulfilled' && Array.isArray(seoRes.value?.items)) {
         setSeoList(seoRes.value.items);
+      }
+      if (panRes.status === 'fulfilled' && Array.isArray(panRes.value?.items)) {
+        setDynamicPandits(panRes.value.items);
       }
     });
   }, [showAdminPage]);
@@ -424,6 +429,8 @@ export default function App() {
               onBookingSuccess={handleBookingSuccess}
               currentLang={lang}
               selectedPuja={selectedPuja}
+              dynamicServices={dynamicServices}
+              siteSettings={siteSettings}
             />
 
             {/* 3. Popular Puja Services Showcase - Eagerly rendered */}
@@ -432,7 +439,7 @@ export default function App() {
             {/* Below-the-fold lazy sections */}
             <Suspense fallback={<div style={{ minHeight: '400px' }} />}>
               {/* 4. Our Senior Verified Acharyas & Pandits (Team Section) */}
-              <TeamSection onSelectPandit={handleSelectPandit} currentLang={lang} />
+              <TeamSection onSelectPandit={handleSelectPandit} currentLang={lang} dynamicPandits={dynamicPandits} />
 
               {/* 5. 15,000+ Families Blessed (Marquee Track) */}
               <Testimonials currentLang={lang} />
@@ -455,7 +462,7 @@ export default function App() {
 
       {/* 10. Master Footer */}
       <Suspense fallback={null}>
-        <Footer onOpenBooking={scrollToHero} currentLang={lang} />
+        <Footer onOpenBooking={scrollToHero} currentLang={lang} siteSettings={siteSettings} />
       </Suspense>
 
       {/* 11. Floating Call/WhatsApp Mobile Sticky Bar & Desktop Widget */}

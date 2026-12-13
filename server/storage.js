@@ -264,10 +264,19 @@ export const DEFAULT_SEO = [
 ];
 
 export const DEFAULT_GALLERY = [
-  { id: 'gal-1', imageUrl: '/images/grihapravesh_puja.jpg', caption: 'Vedic Griha Pravesh & Kalash Sthapana', category: 'Griha Pravesh', sortOrder: 1 },
-  { id: 'gal-2', imageUrl: '/images/satyanarayan_puja.jpg', caption: 'Satyanarayan Katha & Hawan', category: 'Satyanarayan Puja', sortOrder: 2 },
-  { id: 'gal-3', imageUrl: '/images/rudrabhishek_puja.jpg', caption: 'Maha Rudrabhishek Ceremony', category: 'Rudrabhishek', sortOrder: 3 },
-  { id: 'gal-4', imageUrl: '/vedic_pandit_hawan.jpg', caption: 'Sacred Vedic Hawan Ritual', category: 'Hawan', sortOrder: 4 }
+  { id: 'gal-1', imageUrl: '/vedic_pandit_hawan.jpg', caption: 'Sacred Vedic Hawan Ceremony', category: 'Hero & Hawan', sortOrder: 1 },
+  { id: 'gal-2', imageUrl: '/images/grihapravesh_puja.jpg', caption: 'Griha Pravesh & Vastu Shanti', category: 'Griha Pravesh', sortOrder: 2 },
+  { id: 'gal-3', imageUrl: '/images/satyanarayan_puja.jpg', caption: 'Satyanarayan Puja & Katha', category: 'Satyanarayan Puja', sortOrder: 3 },
+  { id: 'gal-4', imageUrl: '/images/rudrabhishek_puja.jpg', caption: 'Maha Rudrabhishek Ceremony', category: 'Rudrabhishek', sortOrder: 4 },
+  { id: 'gal-5', imageUrl: '/images/navagraha_puja.jpg', caption: 'Navagraha Shanti Hawan', category: 'Navagraha', sortOrder: 5 },
+  { id: 'gal-6', imageUrl: '/images/office_opening_puja.jpg', caption: 'Office & Business Opening Puja', category: 'Office Puja', sortOrder: 6 },
+  { id: 'gal-7', imageUrl: '/images/marriage_sanskar.jpg', caption: 'North Indian Vivah Sanskar', category: 'Vivah Sanskar', sortOrder: 7 },
+  { id: 'gal-8', imageUrl: '/images/ganesh_hawan.jpg', caption: 'Ganesh Puja & Hawan', category: 'Ganesh Puja', sortOrder: 8 },
+  { id: 'gal-9', imageUrl: '/images/lakshmi_kuber_puja.jpg', caption: 'Lakshmi Kuber Puja', category: 'Lakshmi Puja', sortOrder: 9 },
+  { id: 'gal-10', imageUrl: '/images/mrityunjaya_hawan.jpg', caption: 'Maha Mrityunjaya Jap & Hawan', category: 'Mrityunjaya', sortOrder: 10 },
+  { id: 'gal-11', imageUrl: '/images/namkaran_sanskar.jpg', caption: 'Namkaran & Annaprashan Sanskar', category: 'Sanskar', sortOrder: 11 },
+  { id: 'gal-12', imageUrl: '/images/sundarkand_hanuman.jpg', caption: 'Sundarkand Path & Hanuman Puja', category: 'Sundarkand', sortOrder: 12 },
+  { id: 'gal-13', imageUrl: '/images/chandi_durga_puja.jpg', caption: 'Chandi Path & Durga Puja', category: 'Durga Puja', sortOrder: 13 }
 ];
 
 export const DEFAULT_BLOG = [

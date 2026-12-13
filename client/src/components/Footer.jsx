@@ -2,7 +2,7 @@ import React from 'react';
 import { Phone } from 'lucide-react';
 import { translations } from '../translations';
 
-export default function Footer({ onOpenBooking, currentLang = 'en' }) {
+export default function Footer({ onOpenBooking, currentLang = 'en', siteSettings = null }) {
   const t = translations[currentLang] || translations.en;
   const scrollToHero = (e) => {
     e.preventDefault();
@@ -22,7 +22,9 @@ export default function Footer({ onOpenBooking, currentLang = 'en' }) {
             </span>
           </div>
           <p style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.7)', lineHeight: '1.7', marginBottom: '18px' }}>
-            {t.footerDesc || 'Authentic North Indian, Banarasi Hindi & Vedic rituals performed with devotion, precise Sanskrit uccharan, and complete shastra-sammat Vidhi & Samagri.'}
+            {currentLang === 'en' && siteSettings?.footerText
+              ? siteSettings.footerText
+              : (t.footerDesc || 'Authentic North Indian, Banarasi Hindi & Vedic rituals performed with devotion, precise Sanskrit uccharan, and complete shastra-sammat Vidhi & Samagri.')}
           </p>
 
           {/* Quick Contact & Social Channels - Clean Minimal Outline Icons */}

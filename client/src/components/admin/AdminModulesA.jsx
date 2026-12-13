@@ -138,7 +138,7 @@ export function DashboardView({ onNavigate, notify }) {
 }
 
 // ==========================================
-// 2. BOOKINGS / ENQUIRIES VIEW
+// 2. ALL BOOKINGS & ENQUIRIES VIEW (Unified + Bulk Clear)
 // ==========================================
 export function BookingsView({ notify }) {
   const [items, setItems] = useState([]);
@@ -149,19 +149,22 @@ export function BookingsView({ notify }) {
   const [page, setPage] = useState(1);
   const [meta, setMeta] = useState({ total: 0, totalPages: 1 });
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [bulkConfirm, setBulkConfirm] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState([]);
   const [notesDraft, setNotesDraft] = useState({});
 
   const loadBookings = async (p = page) => {
     setLoading(true);
     try {
       const qs = new URLSearchParams({ search, status, date: dateFilter, page: String(p), limit: '15' });
-      const res = await adminFetch(`/bookings?${qs}`);
+      const res = await adminFetch(`/all-leads?${qs}`);
       setItems(res.items || []);
       setMeta({ total: res.total || 0, totalPages: res.totalPages || 1 });
+      setSelectedIds([]);
       const drafts = {};
       (res.items || []).forEach((b) => {
-        drafts[b.bookingId || b._id] = b.notes || '';
+        drafts[b.id] = b.notes || '';
       });
       setNotesDraft(drafts);
     } catch (err) {
@@ -176,11 +179,12 @@ export function BookingsView({ notify }) {
     setPage(1);
   }, [search, status, dateFilter]);
 
-  const updateBooking = async (id, payload) => {
+  const updateLead = async (item, payload) => {
     try {
-      await adminFetch(`/bookings/${encodeURIComponent(id)}`, { method: 'PATCH', body: payload });
-      setItems((prev) => prev.map((b) => ((b.bookingId || b._id) === id ? { ...b, ...payload } : b)));
-      notify('Booking updated');
+      const endpoint = item.leadType === 'inquiry' ? `/inquiries/${encodeURIComponent(item.id)}` : `/bookings/${encodeURIComponent(item.id)}`;
+      await adminFetch(endpoint, { method: 'PATCH', body: payload });
+      setItems((prev) => prev.map((b) => (b.id === item.id ? { ...b, ...payload } : b)));
+      notify('Updated successfully');
     } catch (err) {
       notify(err.message, 'error');
     }
@@ -190,9 +194,12 @@ export function BookingsView({ notify }) {
     if (!deleteTarget) return;
     setDeleting(true);
     try {
-      await adminFetch(`/bookings/${encodeURIComponent(deleteTarget)}`, { method: 'DELETE' });
-      setItems((prev) => prev.filter((b) => (b.bookingId || b._id) !== deleteTarget));
-      notify('Booking deleted');
+      const endpoint = deleteTarget.leadType === 'inquiry'
+        ? `/inquiries/${encodeURIComponent(deleteTarget.id)}`
+        : `/bookings/${encodeURIComponent(deleteTarget.id)}`;
+      await adminFetch(endpoint, { method: 'DELETE' });
+      setItems((prev) => prev.filter((b) => b.id !== deleteTarget.id));
+      notify('Lead deleted');
       setDeleteTarget(null);
     } catch (err) {
       notify(err.message, 'error');
@@ -201,10 +208,35 @@ export function BookingsView({ notify }) {
     }
   };
 
+  const handleBulkAction = async () => {
+    if (!bulkConfirm) return;
+    setDeleting(true);
+    try {
+      const res = await adminFetch('/leads/bulk-delete', {
+        method: 'POST',
+        body: bulkConfirm.type === 'selected'
+          ? { ids: selectedIds }
+          : { clearStatuses: ['Completed', 'Cancelled'] }
+      });
+      notify(`Cleared ${res.deletedCount || 0} record(s) from database`);
+      setBulkConfirm(null);
+      loadBookings(1);
+    } catch (err) {
+      notify(err.message, 'error');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const toggleSelect = (id) => {
+    setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
   const exportCsv = () => {
-    const headers = ['Booking ID', 'Name', 'Phone', 'Puja', 'Date', 'Area', 'Status', 'Notes', 'Created'];
+    const headers = ['ID', 'Type', 'Name', 'Phone', 'Puja', 'Date', 'Area', 'Status', 'Notes', 'Created'];
     const rows = items.map((b) => [
-      b.bookingId || '',
+      b.id || '',
+      b.leadType || 'booking',
       `"${(b.devoteeName || '').replace(/"/g, '""')}"`,
       `"${(b.phoneNumber || '').replace(/"/g, '""')}"`,
       `"${(b.pujaType || '').replace(/"/g, '""')}"`,
@@ -261,40 +293,67 @@ export function BookingsView({ notify }) {
         >
           <Download className="w-4 h-4" /> Export CSV
         </button>
+        {selectedIds.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setBulkConfirm({ type: 'selected', msg: `Delete ${selectedIds.length} selected lead(s)?` })}
+            className="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold"
+          >
+            Delete Selected ({selectedIds.length})
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => setBulkConfirm({ type: 'completed', msg: 'Clear all Completed and Cancelled enquiries from database?' })}
+          className="px-3.5 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold"
+        >
+          Clear Completed/Cancelled
+        </button>
       </div>
 
       {loading ? (
         <LoadingSkeleton rows={5} />
       ) : items.length === 0 ? (
-        <EmptyState title="No bookings found" subtitle="Public consultation and booking submissions appear here." />
+        <EmptyState title="No bookings or enquiries found" subtitle="Public consultation, booking, and contact submissions appear here." />
       ) : (
         <div className="space-y-3">
           {items.map((b) => {
-            const id = b.bookingId || b._id;
             const st = b.status || 'New';
             const cleanPhone = String(b.phoneNumber || '').replace(/\D/g, '').slice(-10);
             const waMsg = `Namaste ${b.devoteeName || ''} Ji! North Hindi Pandit se aapki ${b.pujaType || 'Puja'} booking ke liye sampark kar rahe hain.`;
             return (
-              <div key={id} className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+              <div key={b.id} className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="font-bold text-slate-900 text-base">{b.devoteeName}</h4>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">{b.bookingId}</span>
-                      <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${STATUS_STYLES[st] || STATUS_STYLES.New}`}>
-                        {st}
-                      </span>
+                  <div className="flex items-start gap-3">
+                    <input
+                      type="checkbox"
+                      checked={selectedIds.includes(b.id)}
+                      onChange={() => toggleSelect(b.id)}
+                      className="mt-1.5 w-4 h-4 accent-[#800020] shrink-0"
+                    />
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h4 className="font-bold text-slate-900 text-base">{b.devoteeName}</h4>
+                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">{b.id}</span>
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-orange-50 text-orange-700 uppercase">
+                          {b.leadType === 'inquiry' ? 'Contact Enquiry' : 'Puja Booking'}
+                        </span>
+                        <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${STATUS_STYLES[st] || STATUS_STYLES.New}`}>
+                          {st}
+                        </span>
+                      </div>
+                      <p className="text-sm text-slate-600 mt-1">
+                        <strong>{b.pujaType}</strong> • Date: {b.pujaDate || 'Flexible'} • Area: {b.cityArea || 'Hyderabad'}
+                        {b.createdAt ? ` • ${new Date(b.createdAt).toLocaleString('en-IN')}` : ''}
+                      </p>
+                      {b.message && <p className="text-xs text-slate-500 mt-1">Message: {b.message}</p>}
                     </div>
-                    <p className="text-sm text-slate-600 mt-1">
-                      <strong>{b.pujaType}</strong> • Date: {b.pujaDate || 'Flexible'} • Area: {b.cityArea || 'Hyderabad'}
-                    </p>
-                    {b.message && <p className="text-xs text-slate-500 mt-1">Message: {b.message}</p>}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
                     <select
                       value={STATUS_OPTIONS.includes(st) ? st : 'New'}
-                      onChange={(e) => updateBooking(id, { status: e.target.value })}
+                      onChange={(e) => updateLead(b, { status: e.target.value })}
                       className="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-medium bg-white"
                     >
                       {STATUS_OPTIONS.map((opt) => (
@@ -321,7 +380,7 @@ export function BookingsView({ notify }) {
                     )}
                     <button
                       type="button"
-                      onClick={() => setDeleteTarget(id)}
+                      onClick={() => setDeleteTarget(b)}
                       className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200"
                       title="Delete"
                     >
@@ -330,22 +389,24 @@ export function BookingsView({ notify }) {
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-100">
-                  <input
-                    type="text"
-                    value={notesDraft[id] ?? ''}
-                    onChange={(e) => setNotesDraft((prev) => ({ ...prev, [id]: e.target.value }))}
-                    placeholder="Add internal pandit notes..."
-                    className="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-[#800020]"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => updateBooking(id, { notes: notesDraft[id] || '' })}
-                    className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
-                  >
-                    Save Note
-                  </button>
-                </div>
+                {b.leadType !== 'inquiry' && (
+                  <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-100">
+                    <input
+                      type="text"
+                      value={notesDraft[b.id] ?? ''}
+                      onChange={(e) => setNotesDraft((prev) => ({ ...prev, [b.id]: e.target.value }))}
+                      placeholder="Add internal pandit notes..."
+                      className="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-[#800020]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => updateLead(b, { notes: notesDraft[b.id] || '' })}
+                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
+                    >
+                      Save Note
+                    </button>
+                  </div>
+                )}
               </div>
             );
           })}
@@ -363,10 +424,19 @@ export function BookingsView({ notify }) {
 
       <ConfirmDeleteModal
         open={Boolean(deleteTarget)}
-        title="Delete Booking"
+        title="Delete Enquiry"
         message="Are you sure you want to permanently remove this enquiry?"
         onCancel={() => setDeleteTarget(null)}
         onConfirm={confirmDelete}
+        loading={deleting}
+      />
+
+      <ConfirmDeleteModal
+        open={Boolean(bulkConfirm)}
+        title="Clear Database Records"
+        message={bulkConfirm?.msg}
+        onCancel={() => setBulkConfirm(null)}
+        onConfirm={handleBulkAction}
         loading={deleting}
       />
     </div>

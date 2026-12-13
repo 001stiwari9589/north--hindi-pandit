@@ -275,8 +275,103 @@ router.get('/dashboard', async (_req, res) => {
 });
 
 // ==========================================
-// 4. BOOKINGS / ENQUIRIES CRUD
+// 4. UNIFIED LEADS (BOOKINGS + INQUIRIES) & BULK CLEANUP
 // ==========================================
+router.get('/all-leads', async (req, res) => {
+  const { search = '', status = 'All', date = '', page = 1, limit = 20 } = req.query;
+  const [bookings, inquiries] = await Promise.all([
+    getCollection('bookings', Booking, [], { createdAt: -1 }),
+    getCollection('inquiries', Inquiry, [], { createdAt: -1 })
+  ]);
+
+  const unified = [
+    ...bookings.map((b) => ({
+      id: b.bookingId || b._id,
+      leadType: 'booking',
+      devoteeName: b.devoteeName || 'Devotee',
+      phoneNumber: b.phoneNumber || '',
+      pujaType: b.pujaType || 'Vedic Puja',
+      pujaDate: b.pujaDate || 'Flexible',
+      cityArea: b.cityArea || 'Hyderabad',
+      message: b.message || b.notes || '',
+      notes: b.notes || '',
+      status: b.status || 'New',
+      createdAt: b.createdAt
+    })),
+    ...inquiries.map((i) => ({
+      id: i.inquiryId || i._id,
+      leadType: 'inquiry',
+      devoteeName: i.name || 'Devotee',
+      phoneNumber: i.phone || '',
+      pujaType: i.preferredPuja || 'General Consultation',
+      pujaDate: '-',
+      cityArea: 'Hyderabad',
+      message: i.message || '',
+      notes: '',
+      status: i.status || 'New',
+      createdAt: i.createdAt
+    }))
+  ].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+  const filtered = unified.filter((item) => {
+    if (status !== 'All' && item.status !== status) return false;
+    if (date && item.pujaDate !== date && !String(item.createdAt || '').startsWith(date)) return false;
+    return true;
+  });
+
+  res.json({
+    success: true,
+    ...paginateAndFilter(filtered, {
+      search,
+      page,
+      limit,
+      searchFields: ['devoteeName', 'phoneNumber', 'pujaType', 'cityArea', 'id', 'message']
+    })
+  });
+});
+
+router.post('/leads/bulk-delete', async (req, res) => {
+  const { ids = [], clearStatuses = [] } = req.body || {};
+  let deletedCount = 0;
+
+  if (Array.isArray(clearStatuses) && clearStatuses.length > 0) {
+    if (getDBStatus()) {
+      const bRes = await Booking.deleteMany({ status: { $in: clearStatuses } });
+      const iRes = await Inquiry.deleteMany({ status: { $in: clearStatuses } });
+      deletedCount += (bRes.deletedCount || 0) + (iRes.deletedCount || 0);
+    }
+    const bookings = readJSON(FILES.bookings, []);
+    const nextB = bookings.filter((b) => !clearStatuses.includes(b.status || 'New'));
+    deletedCount += bookings.length - nextB.length;
+    writeJSON(FILES.bookings, nextB);
+
+    const inquiries = readJSON(FILES.inquiries, []);
+    const nextI = inquiries.filter((i) => !clearStatuses.includes(i.status || 'New'));
+    deletedCount += inquiries.length - nextI.length;
+    writeJSON(FILES.inquiries, nextI);
+    return res.json({ success: true, deletedCount });
+  }
+
+  if (Array.isArray(ids) && ids.length > 0) {
+    const idSet = new Set(ids.map(String));
+    if (getDBStatus()) {
+      const bRes = await Booking.deleteMany({ bookingId: { $in: [...idSet] } });
+      const iRes = await Inquiry.deleteMany({ inquiryId: { $in: [...idSet] } });
+      deletedCount += (bRes.deletedCount || 0) + (iRes.deletedCount || 0);
+    }
+    const bookings = readJSON(FILES.bookings, []);
+    const nextB = bookings.filter((b) => !idSet.has(String(b.bookingId || b._id)));
+    writeJSON(FILES.bookings, nextB);
+
+    const inquiries = readJSON(FILES.inquiries, []);
+    const nextI = inquiries.filter((i) => !idSet.has(String(i.inquiryId || i._id)));
+    writeJSON(FILES.inquiries, nextI);
+    deletedCount = ids.length;
+  }
+
+  res.json({ success: true, deletedCount });
+});
+
 router.get('/bookings', async (req, res) => {
   const { search = '', status = 'All', puja = 'All', date = '', page = 1, limit = 20 } = req.query;
   const bookings = await getCollection('bookings', Booking, [], { createdAt: -1 });

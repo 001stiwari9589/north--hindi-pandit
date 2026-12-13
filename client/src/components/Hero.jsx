@@ -33,10 +33,13 @@ const DEFAULT_PUJA_OPTIONS = [
   'Any Other Puja & Hawan'
 ];
 
-export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuja = null }) {
+export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuja = null, dynamicServices = [], siteSettings = null }) {
   const t = translations[currentLang] || translations.en;
   const isHindi = currentLang === 'hi';
-  const pujaOptionsList = t.pujaOptions || DEFAULT_PUJA_OPTIONS;
+  const apiServiceTitles = currentLang === 'en' && Array.isArray(dynamicServices) && dynamicServices.length > 0
+    ? [...dynamicServices.map((s) => s.title), 'Any Other Puja & Hawan']
+    : null;
+  const pujaOptionsList = apiServiceTitles || t.pujaOptions || DEFAULT_PUJA_OPTIONS;
 
   const [formData, setFormData] = useState({
     name: '',

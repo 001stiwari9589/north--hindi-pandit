@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { translations } from '../translations';
 
-export default function TeamSection({ onSelectPandit, currentLang = 'en' }) {
+export default function TeamSection({ onSelectPandit, currentLang = 'en', dynamicPandits = [] }) {
   const t = translations[currentLang] || translations.en;
 
   const defaultPandits = [
@@ -84,7 +84,21 @@ export default function TeamSection({ onSelectPandit, currentLang = 'en' }) {
     }
   ];
 
-  const pandits = t.panditsList || defaultPandits;
+  const apiPandits = currentLang === 'en' && Array.isArray(dynamicPandits) && dynamicPandits.length > 0
+    ? dynamicPandits.map((p, i) => ({
+        name: p.name,
+        title: (p.specialities || []).slice(0, 2).join(' & ') || 'Vedic Acharya & Purohit',
+        origin: 'Varanasi',
+        stationed: (p.areasCovered || []).slice(0, 3).join(', ') || 'Hyderabad & Secunderabad',
+        exp: p.experience || '15+ Years Exp',
+        avatarColor: ['#4E0A17', '#997312', '#B45309', '#731224'][i % 4],
+        languages: Array.isArray(p.languages) && p.languages.length > 0 ? p.languages : ['Hindi', 'Sanskrit'],
+        pujasConducted: '500+ Pujas',
+        rating: '4.98'
+      }))
+    : null;
+
+  const pandits = apiPandits || t.panditsList || defaultPandits;
 
   // Render only unique verified Pandits (no duplication)
   const displayPandits = pandits;
