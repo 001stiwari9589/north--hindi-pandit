@@ -5517,29 +5517,35 @@ footer p,
     32%, 100% { transform: rotate(0deg); }
   }
 
-  /* C) WhatsApp button: button stays 100% still; wide white + mint-green aura radiates far out */
+  /* C) WhatsApp button: button stays 100% still; soft white + mint-green aura fades in & out slowly */
   .btn-wa-pulse {
     position: relative;
     overflow: visible !important;
-    animation: waPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    animation: waPulse 2.6s ease-in-out infinite;
   }
   @keyframes waPulse {
     0% {
       box-shadow:
-        0 0 0 2px rgba(255, 255, 255, 0.92),
-        0 0 12px 3px rgba(74, 222, 128, 0.92),
+        0 0 0 0 rgba(255, 255, 255, 0),
+        0 0 0 0 rgba(74, 222, 128, 0),
+        0 8px 22px rgba(21, 128, 61, 0.42);
+    }
+    35% {
+      box-shadow:
+        0 0 0 7px rgba(255, 255, 255, 0.72),
+        0 0 18px 6px rgba(74, 222, 128, 0.78),
         0 8px 22px rgba(21, 128, 61, 0.42);
     }
     75% {
       box-shadow:
-        0 0 0 20px rgba(255, 255, 255, 0),
-        0 0 32px 14px rgba(74, 222, 128, 0),
+        0 0 0 18px rgba(255, 255, 255, 0.12),
+        0 0 30px 14px rgba(74, 222, 128, 0.15),
         0 8px 22px rgba(21, 128, 61, 0.42);
     }
     100% {
       box-shadow:
         0 0 0 22px rgba(255, 255, 255, 0),
-        0 0 0 0 rgba(74, 222, 128, 0),
+        0 0 32px 16px rgba(74, 222, 128, 0),
         0 8px 22px rgba(21, 128, 61, 0.42);
     }
   }
