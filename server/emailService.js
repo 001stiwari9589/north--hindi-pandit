@@ -58,11 +58,18 @@ export async function sendEmailNotification({ bookingId, devoteeName, phoneNumbe
   console.log(`========================================\n`);
 
   const cleanPhone = (phoneNumber || '').replace(/\D/g, '');
-  const formattedDate = new Date().toLocaleString('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    dateStyle: 'medium',
-    timeStyle: 'short'
-  });
+  const trimmedCity = (cityArea || '').trim();
+  const hasRealLocation =
+    trimmedCity.length > 0 &&
+    trimmedCity !== 'Local Area' &&
+    trimmedCity !== 'Hyderabad / Secunderabad';
+
+  const locationRowHtml = hasRealLocation
+    ? `<tr style="border-bottom: 1px solid #F0E6D2;">
+            <td style="padding: 10px 0; color: #666;">📍 Location:</td>
+            <td style="padding: 10px 0; color: #333;">${trimmedCity}</td>
+          </tr>`
+    : '';
 
   const emailHtml = `
     <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; background: #FFFDF9; border: 1.5px solid #D4AF37; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
@@ -88,33 +95,14 @@ export async function sendEmailNotification({ bookingId, devoteeName, phoneNumbe
             <td style="padding: 10px 0; color: #666;">🪔 Puja Name:</td>
             <td style="padding: 10px 0; font-weight: bold; color: #2A040C;">${pujaName}</td>
           </tr>
-          <tr style="border-bottom: 1px solid #F0E6D2;">
-            <td style="padding: 10px 0; color: #666;">📅 Preferred Date:</td>
-            <td style="padding: 10px 0; color: #333;">${pujaDate || 'As per Shubh Muhurat'}</td>
-          </tr>
-          <tr style="border-bottom: 1px solid #F0E6D2;">
-            <td style="padding: 10px 0; color: #666;">📍 Location:</td>
-            <td style="padding: 10px 0; color: #333;">${cityArea || 'Local Area'}</td>
-          </tr>
-          <tr style="border-bottom: 1px solid #F0E6D2;">
-            <td style="padding: 10px 0; color: #666;">🆔 Booking Reference:</td>
-            <td style="padding: 10px 0; font-weight: bold; color: #9A3412;">${bookingId}</td>
-          </tr>
-          <tr style="border-bottom: 1px solid #F0E6D2;">
-            <td style="padding: 10px 0; color: #666;">📝 Notes:</td>
-            <td style="padding: 10px 0; color: #333;">${notes || 'None'}</td>
-          </tr>
-          <tr>
-            <td style="padding: 10px 0; color: #666;">⏰ Received At:</td>
-            <td style="padding: 10px 0; color: #666;">${formattedDate}</td>
-          </tr>
+          ${locationRowHtml}
         </table>
 
         <div style="margin-top: 24px; display: flex; gap: 12px;">
           <a href="tel:+91${cleanPhone}" style="flex: 1; display: block; text-align: center; background: #2A040C; color: white; padding: 12px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px;">
             📞 Call Devotee Now
           </a>
-          <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent(`Namaste ${devoteeName} ji! Aapka booking ID ${bookingId} prapt hua. Hum Shubh Muhurat confirm karne ke liye aapse sampark kar rahe hain.`)}" style="flex: 1; display: block; text-align: center; background: #25D366; color: white; padding: 12px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px;">
+          <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent(`Namaste ${devoteeName} ji! Aapki ${pujaName} booking prapt hui. Hum aapse sampark kar rahe hain.`)}" style="flex: 1; display: block; text-align: center; background: #25D366; color: white; padding: 12px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px;">
             💬 WhatsApp Devotee
           </a>
         </div>
@@ -126,7 +114,7 @@ export async function sendEmailNotification({ bookingId, devoteeName, phoneNumbe
     </div>
   `;
 
-  const emailText = `Namaste!\n\nNayi Puja Booking Request Prapt Hui Hai:\n- Yajman (Name): ${devoteeName}\n- Mobile Number: +91 ${cleanPhone}\n- Puja Name: ${pujaName}\n- Preferred Date: ${pujaDate || 'As per Shubh Muhurat'}\n- Location: ${cityArea || 'Local Area'}\n- Booking ID: ${bookingId}\n- Notes: ${notes || 'None'}\n\nDirect Call: tel:+91${cleanPhone}\nWhatsApp: https://wa.me/91${cleanPhone}\n\nNorth Hindi Pandit - Automated Vedic Booking Dispatch System`;
+  const emailText = `Namaste!\n\nNayi Puja Booking Request Prapt Hui Hai:\n- Yajman (Name): ${devoteeName}\n- Mobile Number: +91 ${cleanPhone}\n- Puja Name: ${pujaName}${hasRealLocation ? `\n- Location: ${trimmedCity}` : ''}\n\nDirect Call: tel:+91${cleanPhone}\nWhatsApp: https://wa.me/91${cleanPhone}\n\nNorth Hindi Pandit`;
 
   // Try direct SMTP with Gmail First (Port 465 SSL, then Port 587 TLS fallback)
   for (const port of [465, 587]) {
@@ -140,7 +128,7 @@ export async function sendEmailNotification({ bookingId, devoteeName, phoneNumbe
           from: `"North Hindi Pandit" <${user}>`,
           to: targetEmail,
           replyTo: user,
-          subject: `🔔 Nayi Puja Booking: ${devoteeName} - ${pujaName} (${bookingId})`,
+          subject: `🔔 Nayi Puja Booking: ${devoteeName} - ${pujaName}`,
           text: emailText,
           html: emailHtml,
           headers: {
