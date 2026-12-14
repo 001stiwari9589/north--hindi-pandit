@@ -82,14 +82,36 @@ export default function BookingPopupModal({
 
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
+    const scrollY = window.scrollY;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevBodyPosition = document.body.style.position;
+    const prevBodyTop = document.body.style.top;
+    const prevBodyLeft = document.body.style.left;
+    const prevBodyRight = document.body.style.right;
+    const prevBodyWidth = document.body.style.width;
+
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+
     const onKey = (e) => {
       if (e.key === 'Escape') onClose?.();
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prev;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.body.style.position = prevBodyPosition;
+      document.body.style.top = prevBodyTop;
+      document.body.style.left = prevBodyLeft;
+      document.body.style.right = prevBodyRight;
+      document.body.style.width = prevBodyWidth;
+      window.scrollTo({ top: scrollY, behavior: 'instant' });
       window.removeEventListener('keydown', onKey);
     };
   }, [open, onClose]);
@@ -188,12 +210,17 @@ export default function BookingPopupModal({
   return (
     <div
       className="fixed inset-0 z-[9990] flex items-center justify-center p-4"
-      style={{ backgroundColor: 'rgba(20, 4, 8, 0.72)', backdropFilter: 'blur(4px)' }}
+      style={{
+        backgroundColor: 'rgba(20, 4, 8, 0.72)',
+        backdropFilter: 'blur(4px)',
+        overscrollBehavior: 'contain',
+        touchAction: 'none'
+      }}
       onClick={onClose}
     >
       <div
         className="form-card w-full max-w-[430px] relative animate-in fade-in zoom-in-95 duration-200"
-        style={{ maxHeight: '92vh', overflowY: 'auto' }}
+        style={{ maxHeight: '92vh', overflowY: 'auto', overscrollBehavior: 'contain', touchAction: 'pan-y' }}
         onClick={(e) => e.stopPropagation()}
       >
         <button
