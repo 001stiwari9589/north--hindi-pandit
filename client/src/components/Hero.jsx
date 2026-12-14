@@ -448,14 +448,15 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
       trackFormLead({
         formSource: 'hero_form',
         pujaType: chosenPuja,
-        pujaDate: chosenDate,
+        pujaDate: new Date().toISOString().split('T')[0],
         cityArea: chosenLocation
       });
       try {
         confetti({
           particleCount: 100,
           spread: 80,
-          origin: { y: 0.55 }
+          origin: { y: 0.55 },
+          zIndex: 9999999
         });
       } catch (err) {
         // silent
