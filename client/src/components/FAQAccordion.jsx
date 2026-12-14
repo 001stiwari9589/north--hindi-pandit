@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const SECTION_INFO = {
   en: {
@@ -166,12 +166,20 @@ export default function FAQAccordion({ currentLang = 'en' }) {
   // Start with -1 so initially ONLY questions are visible, clicking pops down the answer
   const [openIndex, setOpenIndex] = useState(-1);
   const [showAll, setShowAll] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth <= 768 : false));
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
   const info = SECTION_INFO[currentLang] || SECTION_INFO.en;
   const faqs = FAQ_DATA[currentLang] || FAQ_DATA.en;
 
-  // Show top 4 essential questions by default to keep the section minimal and uncluttered
+  // Show top 4 essential questions by default ONLY on mobile; show all on laptop/desktop
   const INITIAL_COUNT = 4;
-  const visibleFaqs = showAll ? faqs : faqs.slice(0, INITIAL_COUNT);
+  const visibleFaqs = !isMobile || showAll ? faqs : faqs.slice(0, INITIAL_COUNT);
   const remainingCount = Math.max(0, faqs.length - INITIAL_COUNT);
 
   const toggle = (idx) => {
@@ -269,8 +277,8 @@ export default function FAQAccordion({ currentLang = 'en' }) {
           })}
         </div>
 
-        {/* View More / Minimize Button */}
-        {faqs.length > INITIAL_COUNT && (
+        {/* View More / Minimize Button (Mobile only) */}
+        {isMobile && faqs.length > INITIAL_COUNT && (
           <div className="faq-toggle-wrap">
             <button
               type="button"
