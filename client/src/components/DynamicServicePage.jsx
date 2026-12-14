@@ -7,6 +7,7 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     setLoading(true);
     setNotFound(false);
     fetch(`/api/public/services/${encodeURIComponent(slug)}`)
@@ -16,6 +17,7 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
       })
       .then((data) => {
         setService(data.item);
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       })
       .catch(() => {
         setNotFound(true);
@@ -56,7 +58,7 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-16 space-y-4">
+      <div className="max-w-4xl mx-auto px-4 py-16 space-y-4 min-h-[80vh]">
         <div className="h-8 w-48 bg-slate-200 rounded animate-pulse" />
         <div className="h-64 bg-slate-200 rounded-2xl animate-pulse" />
         <div className="h-24 bg-slate-200 rounded-xl animate-pulse" />

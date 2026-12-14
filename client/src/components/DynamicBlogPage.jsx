@@ -6,10 +6,14 @@ export default function DynamicBlogPage({ slug, onGoHome }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     setLoading(true);
     fetch(`/api/public/blog/${encodeURIComponent(slug)}`)
       .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then((data) => setPost(data.item))
+      .then((data) => {
+        setPost(data.item);
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      })
       .catch(() => setPost(null))
       .finally(() => setLoading(false));
   }, [slug]);
