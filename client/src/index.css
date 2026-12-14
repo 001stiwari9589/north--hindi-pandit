@@ -5517,7 +5517,7 @@ footer p,
     32%, 100% { transform: rotate(0deg); }
   }
 
-  /* C) WhatsApp button: button stays 100% still; crisp white + mint-green aura radiates clearly */
+  /* C) WhatsApp button: button stays 100% still; wide white + mint-green aura radiates far out */
   .btn-wa-pulse {
     position: relative;
     overflow: visible !important;
@@ -5526,19 +5526,19 @@ footer p,
   @keyframes waPulse {
     0% {
       box-shadow:
-        0 0 0 0 rgba(255, 255, 255, 0.85),
-        0 0 0 0 rgba(74, 222, 128, 0.85),
+        0 0 0 2px rgba(255, 255, 255, 0.92),
+        0 0 12px 3px rgba(74, 222, 128, 0.92),
         0 8px 22px rgba(21, 128, 61, 0.42);
     }
-    70% {
+    75% {
       box-shadow:
-        0 0 0 11px rgba(255, 255, 255, 0),
-        0 0 22px 8px rgba(74, 222, 128, 0),
+        0 0 0 20px rgba(255, 255, 255, 0),
+        0 0 32px 14px rgba(74, 222, 128, 0),
         0 8px 22px rgba(21, 128, 61, 0.42);
     }
     100% {
       box-shadow:
-        0 0 0 12px rgba(255, 255, 255, 0),
+        0 0 0 22px rgba(255, 255, 255, 0),
         0 0 0 0 rgba(74, 222, 128, 0),
         0 8px 22px rgba(21, 128, 61, 0.42);
     }
