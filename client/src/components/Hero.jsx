@@ -743,7 +743,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                   margin: '0 auto 16px'
                 }}
               >
-                {t.successSub || 'Our senior Acharya team will contact you within 15 minutes.'}
+                {t.successSub || 'Our senior Acharya team will contact you within 5 minutes.'}
               </p>
 
               {/* Clean WhatsApp Chat Action with Pre-filled Devotee Details (No Booking ID clutter) */}

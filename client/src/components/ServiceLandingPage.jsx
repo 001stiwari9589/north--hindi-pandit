@@ -192,7 +192,7 @@ export const SERVICE_PAGES_CONFIG = {
     faqs: [
       {
         q: 'How do I book a North Indian Hindi Pandit in Hyderabad?',
-        a: 'Simply call us at +91 91830 89880 or send a WhatsApp message. Our coordinator will match your family traditions with a scholar Pandit Ji within 15 minutes.'
+        a: 'Simply call us at +91 91830 89880 or send a WhatsApp message. Our coordinator will match your family traditions with a scholar Pandit Ji within 5 minutes.'
       },
       {
         q: 'Do you serve same-day or emergency bookings in Hyderabad?',

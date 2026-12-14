@@ -43,7 +43,7 @@ const FAQ_DATA = {
   en: [
     {
       q: 'How can I book a North Indian Hindi Pandit Ji, and how soon is it confirmed?',
-      a: 'Booking is quick and seamless. Simply submit our online inquiry form or call/WhatsApp us directly at +91 91830 89880. Our senior coordinator contacts you within 15 minutes to understand your specific puja vidhi, check the auspicious shubh muhurat, and assign an experienced Vedic Acharya for your date.'
+      a: 'Booking is quick and seamless. Simply submit our online inquiry form or call/WhatsApp us directly at +91 91830 89880. Our senior coordinator contacts you within 5 minutes to understand your specific puja vidhi, check the auspicious shubh muhurat, and assign an experienced Vedic Acharya for your date.'
     },
     {
       q: 'Do your puja packages include 100% pure Vedic Samagri?',

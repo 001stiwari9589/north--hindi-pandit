@@ -15,7 +15,7 @@ export default function HowItWorks({ currentLang = 'en' }) {
       num: '2',
       emoji: '📞',
       title: 'Free Muhurat Consultation',
-      desc: 'Our senior Acharya calls you within 15 minutes to check shubh tithi, nakshatra, and custom ritual requirements.'
+      desc: 'Our senior Acharya calls you within 5 minutes to check shubh tithi, nakshatra, and custom ritual requirements.'
     },
     {
       num: '3',

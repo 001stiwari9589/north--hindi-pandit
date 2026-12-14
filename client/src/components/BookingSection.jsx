@@ -223,7 +223,7 @@ export default function BookingSection({ preselectedPuja, onBookingSuccess }) {
                 </div>
 
                 <p className="text-xs text-slate-600 font-medium">
-                  Our senior Acharya Ji will contact you within 15 minutes to confirm the auspicious Shubh Muhurat.
+                  Our senior Acharya Ji will contact you within 5 minutes to confirm the auspicious Shubh Muhurat.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3 pt-2">

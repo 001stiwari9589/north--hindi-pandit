@@ -32,7 +32,7 @@ export const translations = {
 
     // Hero Lead Form
     formTitle: 'Get Free Puja Consultation',
-    formSubtitle: "We'll call you back within 15 minutes",
+    formSubtitle: "We'll call you back within 5 minutes",
     labelName: 'YOUR NAME',
     placeholderName: 'Enter your full name',
     labelPhone: 'PHONE NUMBER',
@@ -46,7 +46,7 @@ export const translations = {
     emergencyDirectCall: 'Instant Urgent Booking: Call +91 91830 89880',
     successHarHar: 'Har Har Mahadev! Puja Consultation Requested',
     successRefLabel: 'Booking Reference',
-    successSub: 'Our senior Vedic Acharya will call you within 15 minutes to confirm the shubh muhurat, vidhi, and samagri list.',
+    successSub: 'Our senior Vedic Acharya will call you within 5 minutes to confirm the shubh muhurat, vidhi, and samagri list.',
     successWaBtn: 'Connect on WhatsApp Now',
     successCallBtn: 'Direct Call to Head Pandit',
     successNewBooking: 'Book Another Ceremony',
@@ -312,7 +312,7 @@ export const translations = {
         num: '2',
         emoji: '📞',
         title: 'Free Muhurat Consultation',
-        desc: 'Our senior Acharya calls you within 15 minutes to check shubh tithi, nakshatra, and custom ritual requirements.'
+        desc: 'Our senior Acharya calls you within 5 minutes to check shubh tithi, nakshatra, and custom ritual requirements.'
       },
       {
         num: '3',
@@ -398,7 +398,7 @@ export const translations = {
     contactCardOfficeSub: 'Near Cyber Towers, Hyderabad, Telangana - 500081',
     contactFormBadge: 'Free Shubh Muhurat & Consultation',
     contactFormHeading: 'Send Us a Message',
-    contactFormSub: 'Fill in your ceremony details and our senior Acharya will call you back within 15 minutes.',
+    contactFormSub: 'Fill in your ceremony details and our senior Acharya will call you back within 5 minutes.',
     contactFormSuccessTitle: 'Inquiry Received Successfully 🙏',
     contactFormSuccessSub: 'Pandit Ji has been alerted at Northhindipandit.hyd80@gmail.com. We will call you shortly to discuss the Shubh Muhurat and Vidhi details.',
     contactFormBtnAnother: 'Send Another Inquiry',
