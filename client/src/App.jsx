@@ -18,6 +18,7 @@ const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
 const DynamicServicePage = lazy(() => import('./components/DynamicServicePage'));
 const DynamicBlogPage = lazy(() => import('./components/DynamicBlogPage'));
 const SmartReviewFunnel = lazy(() => import('./components/SmartReviewFunnel'));
+const BookingPopupModal = lazy(() => import('./components/BookingPopupModal'));
 
 export default function App() {
   const [lang, setLang] = useState(() => {
@@ -248,6 +249,7 @@ export default function App() {
   };
 
   const [selectedPuja, setSelectedPuja] = useState(null);
+  const [bookingModal, setBookingModal] = useState({ open: false, puja: '', pandit: '' });
 
   const handleBookingSuccess = (newBooking) => {
     setBookingCount((prev) => prev + 1);
@@ -255,16 +257,12 @@ export default function App() {
 
   const handleSelectPuja = (puja) => {
     const rawName = typeof puja === 'string' ? puja : (puja?.name || puja?.title || '');
-    setSelectedPuja({ name: rawName, timestamp: Date.now() });
-    scrollToHero();
+    setBookingModal({ open: true, puja: rawName, pandit: '' });
   };
 
   const handleSelectPandit = (panditName) => {
-    scrollToHero();
-    const nameInput = document.querySelector('input[type="text"]');
-    if (nameInput) {
-      nameInput.focus();
-    }
+    const rawPandit = typeof panditName === 'string' ? panditName : (panditName?.name || '');
+    setBookingModal({ open: true, puja: '', pandit: rawPandit });
   };
 
   const handleOpenContact = () => {
@@ -468,6 +466,19 @@ export default function App() {
       {/* 11. Floating Call/WhatsApp Mobile Sticky Bar & Desktop Widget */}
       <Suspense fallback={null}>
         <FloatingWidgets currentLang={lang} />
+      </Suspense>
+
+      {/* 12. Quick Booking Popup Modal (Opens directly when clicking any Puja or Pandit card) */}
+      <Suspense fallback={null}>
+        <BookingPopupModal
+          open={bookingModal.open}
+          onClose={() => setBookingModal({ open: false, puja: '', pandit: '' })}
+          initialPuja={bookingModal.puja}
+          initialPandit={bookingModal.pandit}
+          currentLang={lang}
+          dynamicServices={dynamicServices}
+          onBookingSuccess={handleBookingSuccess}
+        />
       </Suspense>
     </div>
   );
