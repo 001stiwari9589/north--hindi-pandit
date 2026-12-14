@@ -257,12 +257,25 @@ export default function App() {
 
   const handleSelectPuja = (puja) => {
     const rawName = typeof puja === 'string' ? puja : (puja?.name || puja?.title || '');
-    setBookingModal({ open: true, puja: rawName, pandit: '' });
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      setBookingModal({ open: true, puja: rawName, pandit: '' });
+    } else {
+      setSelectedPuja({ name: rawName, timestamp: Date.now() });
+      scrollToHero();
+    }
   };
 
   const handleSelectPandit = (panditName) => {
     const rawPandit = typeof panditName === 'string' ? panditName : (panditName?.name || '');
-    setBookingModal({ open: true, puja: '', pandit: rawPandit });
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      setBookingModal({ open: true, puja: '', pandit: rawPandit });
+    } else {
+      scrollToHero();
+      const nameInput = document.querySelector('#hero input[type="text"]');
+      if (nameInput) {
+        nameInput.focus();
+      }
+    }
   };
 
   const handleOpenContact = () => {
