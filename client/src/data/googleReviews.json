@@ -1,5 +1,39 @@
 [
   {
+    "id": "google-real-sumitsahu",
+    "name": "Sumit Sahu",
+    "loc": "Hyderabad",
+    "puja": "Vedic Puja & Hawan Services",
+    "tradition": "North Indian Parampara",
+    "rating": 5,
+    "text": "We booked our newborn's Ganda Moola Dosha Pooja through North Hindi Pandit, and it was a truly wonderful experience. The pandits were punctual, deeply knowledgeable, and very professional throughout the ceremony. They guided us patiently through every step and made sure the entire ritual went smoothly for our baby and family. Highly recommend their services to anyone looking for authentic Vedic poojas in Hyderabad",
+    "color": "#B33939",
+    "source": "Google Review",
+    "verified": true,
+    "date": "a week ago",
+    "badge": "Verified Devotee",
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgUX7gGqU2st9DbKjFiAuPI84Sn2tyPGQlF3hFVNJD4U8GkN2VoIPG4HKI3llpSwg8ISvZ0FIhcgoKYP_UL367obPjbAyzc3Sdh_x4V95rOkoWNxoqgf-Pp5cF8V0BNbTL1ya64DRTNKT8r=w600-h450-p-k-no"
+    ]
+  },
+  {
+    "id": "google-real-rajukhilar",
+    "name": "Raju Khilar",
+    "loc": "Hyderabad",
+    "puja": "Grihapravesh & Vastu Shanti Puja",
+    "tradition": "Vedic Grihapravesh Vidhi",
+    "rating": 5,
+    "text": "Pandit ji performed our Griha Pravesh puja very beautifully and with great devotion. He explained every ritual clearly and conducted the puja in a very peaceful and traditional manner. His knowledge, punctuality, and humble nature made the entire experience truly special and memorable for our family. We are very satisfied with his services and would highly recommend him to anyone looking for a knowledgeable and experienced pandit ji. Thank you, Pandit ji, for making our special day so auspicious! 🙏🌸",
+    "color": "#1E3A8A",
+    "source": "Google Review",
+    "verified": true,
+    "date": "a week ago",
+    "badge": "Verified Devotee",
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiiXvloBgE-Lrlx1RcJtuiEONuK5T4t0xI9miNVfHHUDoo3KkhPDbUARF-bDz-WFJwSkjDxsT9QGiueswtdeWUQpP1s24VwOLBfnpLY9ZgOiMqHSHoclgupeiL_8wqnsEr8Xnj69DkFOlVQ=w600-h450-p-k-no"
+    ]
+  },
+  {
     "id": "google-real-naveendevriyal",
     "name": "Naveen Devriyal",
     "loc": "Hyderabad",
