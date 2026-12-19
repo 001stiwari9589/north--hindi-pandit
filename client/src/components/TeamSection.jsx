@@ -242,27 +242,6 @@ export default function TeamSection({ onSelectPandit, currentLang = 'en', dynami
         </p>
       </div>
 
-      {/* Stationed Location & Coverage Area (Replaced Core Expertise) */}
-      <div className="pandit-location-box" style={{
-        minHeight: '62px',
-        background: 'rgba(212, 166, 64, 0.08)',
-        border: '1px solid rgba(212, 166, 64, 0.3)',
-        borderRadius: '10px',
-        padding: '10px 12px',
-        marginBottom: '14px',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11px', fontWeight: '800', color: 'var(--gold-dark, #B38032)', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: '3px' }}>
-          <span>📍</span>
-          <span>{currentLang === 'hi' ? 'सेवा क्षेत्र / लोकेशन' : 'Stationed Location & Coverage'}</span>
-        </div>
-        <div style={{ fontSize: '12.5px', color: 'var(--text-dark, #221C1B)', fontWeight: '700', lineHeight: '1.4' }}>
-          {p.stationed || `${p.origin} • Hyderabad & Pan-India`}
-        </div>
-      </div>
-
       {/* Languages Spoken */}
       {p.languages && (
         <div style={{ marginBottom: '18px' }}>
@@ -401,9 +380,7 @@ export default function TeamSection({ onSelectPandit, currentLang = 'en', dynami
                 transform: 'translate3d(0, 0, 0) scale(1)',
                 opacity: 1,
                 zIndex: 10,
-                pointerEvents: 'auto',
-                boxShadow: '0 12px 32px rgba(128, 0, 32, 0.16)',
-                borderColor: '#D4AF37'
+                pointerEvents: 'auto'
               };
             } else if (diff === -1) {
               cardClass += ' is-peek-left';

@@ -1756,6 +1756,7 @@ section {
     position: absolute;
     width: 78%;
     max-width: 295px;
+    border-radius: 20px;
     transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     will-change: transform, opacity;
   }
@@ -5163,7 +5164,7 @@ footer p,
 .team-mobile-stage {
   position: relative;
   width: 100%;
-  min-height: 465px;
+  min-height: 375px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5178,18 +5179,25 @@ footer p,
   margin: 0 auto;
   width: 84%;
   max-width: 315px;
+  border-radius: 20px;
   transition: transform 0.38s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.38s ease;
   will-change: transform, opacity;
 }
 
 .team-mobile-card .pandit-card {
-  height: 455px;
+  height: 365px;
   padding: 16px 16px 18px;
+  border-radius: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
   box-sizing: border-box;
+}
+
+.team-mobile-card.is-active .pandit-card {
+  border-color: #D4AF37;
+  box-shadow: 0 12px 30px rgba(128, 0, 32, 0.14);
 }
 
 .team-mobile-card .pandit-card h3 {

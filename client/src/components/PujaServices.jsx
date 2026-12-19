@@ -236,9 +236,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
                 transform: 'translate3d(0, 0, 0) scale(1)',
                 opacity: 1,
                 zIndex: 10,
-                pointerEvents: 'auto',
-                boxShadow: '0 12px 30px rgba(128, 0, 32, 0.14)',
-                borderColor: '#D4AF37'
+                pointerEvents: 'auto'
               };
             } else if (diff === -1) {
               cardStyle = {
