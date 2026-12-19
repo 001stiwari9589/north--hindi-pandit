@@ -1636,18 +1636,22 @@ section {
 }
 .services-desktop-track {
   display: flex;
-  gap: 22px;
+  justify-content: safe center;
+  gap: 20px;
   overflow-x: auto;
   overflow-y: visible;
-  padding: 8px 4px 14px;
+  padding: 8px 12px 14px;
   scroll-behavior: smooth;
   scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(197, 154, 78, 0.55) transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.services-desktop-track::-webkit-scrollbar {
+  display: none;
 }
 .services-desktop-track .service-card {
-  flex: 0 0 282px;
-  scroll-snap-align: start;
+  flex: 0 0 278px;
+  scroll-snap-align: center;
   padding: 14px 16px 16px;
 }
 .services-desktop-track .service-img-placeholder {
@@ -3349,7 +3353,7 @@ body.review-modal-active {
 /* ---- STICKY FOOTER BOTTOM BAR (FULL-WIDTH PROMINENT CALL & WHATSAPP) ---- */
 .sticky-bar {
   position: fixed;
-  bottom: 4px;
+  bottom: 8px;
   left: 0;
   right: 0;
   z-index: 500;
@@ -3374,7 +3378,7 @@ body.review-modal-active {
 
 .sticky-bar-call {
   flex: 1;
-  height: 44px;
+  height: 50px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3407,7 +3411,7 @@ body.review-modal-active {
 
 .sticky-bar-wa {
   flex: 1;
-  height: 44px;
+  height: 50px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3436,6 +3440,31 @@ body.review-modal-active {
   color: #FFFFFF !important;
   box-shadow: 0 10px 28px rgba(18, 140, 126, 0.55);
   border-color: #FFFFFF;
+}
+
+@media (min-width: 769px) {
+  .sticky-bar-call svg {
+    transform-origin: 50% 50%;
+    animation: desktopStickyCallRing 2.4s ease-in-out infinite;
+  }
+  .sticky-bar-wa svg {
+    transform-origin: 50% 50%;
+    animation: desktopStickyWaPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes desktopStickyCallRing {
+    0% { transform: rotate(0deg); }
+    4% { transform: rotate(-16deg); }
+    8% { transform: rotate(16deg); }
+    12% { transform: rotate(-14deg); }
+    16% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    24% { transform: rotate(8deg); }
+    28%, 100% { transform: rotate(0deg); }
+  }
+  @keyframes desktopStickyWaPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.16); }
+  }
 }
 
 @media (max-width: 768px) {
