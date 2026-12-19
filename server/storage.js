@@ -383,7 +383,7 @@ export const DEFAULT_SETTINGS = {
   secondaryPhone: '+91 91830 89880',
   whatsappNumber: '919183089880',
   email: 'northhindipandit.hyd80@gmail.com',
-  address: 'Sri Bangaru Maisamma Thalli Devalayam, Bogulkunta, Tilak Rd, Ramkoti, Sultan Bazar, Koti, Hyderabad, Telangana 500001',
+  address: '360, Cross Street 4, near Hanuman Mandhir, Rolling Hills, Siddiq Nagar, Gachibowli, Hyderabad, Telangana 500081',
   serviceAreas: 'HITEC City, Gachibowli, Kondapur, Madhapur, Kukatpally, Miyapur, Jubilee Hills, Banjara Hills, Secunderabad, Financial District, Manikonda, Tellapur, Narsingi, Kokapet',
   workingHours: '6:00 AM - 10:00 PM (All Days)',
   socialLinks: {

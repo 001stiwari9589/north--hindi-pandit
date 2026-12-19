@@ -10,14 +10,14 @@ export const SITE_CONFIG = {
   phoneRaw: '+919183089880',
   whatsappNumber: '919183089880',
   email: 'northhindipandit.hyd80@gmail.com',
-  // Consistent with index.html LocalBusiness JSON-LD (owner to confirm Koti 500001 vs Madhapur 500081)
+  // Exact Google Business Profile NAP Address
   address: {
-    street: 'Sri Bangaru Maisamma Thalli Devalayam, Bogulkunta, Tilak Rd, Ramkoti, Sultan Bazar, Koti',
+    street: '360, Cross Street 4, near Hanuman Mandhir, Rolling Hills, Siddiq Nagar, Gachibowli',
     locality: 'Hyderabad',
     region: 'Telangana',
-    postalCode: '500001',
+    postalCode: '500081',
     country: 'IN',
-    full: 'Sri Bangaru Maisamma Thalli Devalayam, Bogulkunta, Tilak Rd, Ramkoti, Sultan Bazar, Koti, Hyderabad, Telangana 500001'
+    full: '360, Cross Street 4, near Hanuman Mandhir, Rolling Hills, Siddiq Nagar, Gachibowli, Hyderabad, Telangana 500081'
   },
   hours: '6:00 AM – 10:00 PM (All 7 Days)',
   rating: '4.9',

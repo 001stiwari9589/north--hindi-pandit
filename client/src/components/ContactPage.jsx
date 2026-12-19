@@ -432,7 +432,7 @@ export default function ContactPage({ onGoHome, onBookNow, currentLang = 'en' })
                   {t.contactCardOfficeTitle || 'Operational Office'}
                 </div>
                 <strong style={{ fontSize: '15px', color: '#221C1B', display: 'block', margin: '2px 0', fontWeight: '700' }}>
-                  Koti, Hyderabad — 500001
+                  Gachibowli, Hyderabad — 500081
                 </strong>
                 <div style={{ fontSize: '12px', color: '#64748B', lineHeight: '1.4' }}>
                   {SITE_CONFIG.address.full}

@@ -687,7 +687,7 @@ export default function AboutPage({ onGoHome, onBookNow, currentLang = 'en' }) {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'rgba(250, 247, 240, 0.75)' }}>
               <MapPin style={{ width: '13px', height: '13px', color: '#C59A4E' }} />
-              <span>Sri Bangaru Maisamma Thalli Devalayam, Bogulkunta, Tilak Rd, Ramkoti, Sultan Bazar, Koti, Hyderabad, Telangana 500001</span>
+              <span>360, Cross Street 4, near Hanuman Mandhir, Rolling Hills, Siddiq Nagar, Gachibowli, Hyderabad, Telangana 500081</span>
             </div>
           </div>
 

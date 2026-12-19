@@ -127,7 +127,7 @@ export default function ContactSection() {
                 <div>
                   <div className="text-xs text-slate-500 font-semibold uppercase">Main Office Location</div>
                   <strong className="text-sm text-slate-900 block">
-                    {SITE_CONFIG.businessName} — Koti, Hyderabad
+                    {SITE_CONFIG.businessName} — Gachibowli, Hyderabad
                   </strong>
                   <p className="text-xs text-slate-600 mt-0.5">
                     {SITE_CONFIG.address.full} • Hours: {SITE_CONFIG.hours}
