@@ -322,6 +322,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
+                      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
                       window.history.pushState(null, '', `/services/${slug}`);
                       window.dispatchEvent(new PopStateEvent('popstate'));
                     }}

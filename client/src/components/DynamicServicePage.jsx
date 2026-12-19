@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, MessageSquare, Clock, Sparkles, CheckCircle2, ArrowLeft, MapPin, Calendar } from 'lucide-react';
+import { Phone, MessageSquare, Clock, CheckCircle2, ArrowLeft, MapPin, Calendar } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { trackConversionAction } from '../utils/analytics';
 
@@ -65,7 +65,6 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
   const phone = siteSettings?.primaryPhone || SITE_CONFIG.phoneDisplay;
   const waNum = (siteSettings?.whatsappNumber || SITE_CONFIG.whatsappNumber).replace(/\D/g, '');
   const isOnlinePuja = slug === 'online-puja';
-  const isRudrabhishek = slug === 'rudrabhishek-puja-pandit-hyderabad';
 
   if (loading) {
     return (
@@ -173,9 +172,6 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
                   <Clock className="w-3.5 h-3.5" /> {service.duration}
                 </span>
               )}
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-                <Sparkles className="w-3.5 h-3.5" /> {service.price || 'Price ke liye call karein'}
-              </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-[#800020] text-xs font-semibold">
                 ★ {SITE_CONFIG.ratingLabel} ({SITE_CONFIG.reviewCount}+ Reviews)
               </span>
@@ -229,34 +225,6 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
               </a>
             </div>
           </div>
-        </div>
-
-        {/* Pricing & Package Tiers */}
-        <div className="bg-white rounded-2xl border border-[#C59A4E]/25 p-5 sm:p-7 shadow-sm space-y-3">
-          <h2 className="text-xl font-bold text-[#400A15]" style={{ fontFamily: 'var(--font-serif)' }}>
-            Dakshina &amp; Package Details
-          </h2>
-          {isRudrabhishek ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#D4AF37]/40">
-                <div className="text-xs font-bold uppercase text-[#800020]">Standard Package</div>
-                <div className="text-lg font-bold text-slate-900 mt-1">₹2,500 onwards</div>
-                <p className="text-xs text-slate-600 mt-1">Rudrabhishek Puja, Panchamrit Snan &amp; Shukla Yajurveda path.</p>
-              </div>
-              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#D4AF37]/40">
-                <div className="text-xs font-bold uppercase text-[#800020]">With Hawan Package</div>
-                <div className="text-lg font-bold text-slate-900 mt-1">₹5,100</div>
-                <p className="text-xs text-slate-600 mt-1">Complete Rudrabhishek + Vedic Hawan, Purnahuti &amp; Samagri.</p>
-              </div>
-            </div>
-          ) : (
-            <p className="text-sm text-slate-700">
-              <strong>Starting Dakshina:</strong> {service.price || 'Price ke liye call karein'}
-            </p>
-          )}
-          <p className="text-xs sm:text-sm text-slate-600">
-            <strong>Price kis par depend karta hai:</strong> Puja ka prakar, Pandit ji ki sankhya, hawan shamil hai ya nahi, aur samagri package ke hisaab se dakshina tay hoti hai.
-          </p>
         </div>
 
         {/* Full Description & Vidhi Steps */}

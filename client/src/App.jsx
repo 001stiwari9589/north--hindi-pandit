@@ -277,6 +277,12 @@ export default function App() {
   const [selectedPuja, setSelectedPuja] = useState(null);
   const [bookingModal, setBookingModal] = useState({ open: false, puja: '', pandit: '' });
 
+  useEffect(() => {
+    if (serviceSlug || blogSlug) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }, [serviceSlug, blogSlug]);
+
   const handleBookingSuccess = (newBooking) => {
     setBookingCount((prev) => prev + 1);
   };
