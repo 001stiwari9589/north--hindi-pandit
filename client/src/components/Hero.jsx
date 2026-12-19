@@ -646,32 +646,6 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
             {t.heroSub}
           </p>
 
-          <div
-            className="hero-price-pill"
-            style={{
-              display: 'inline-flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '6px',
-              background: 'rgba(255, 248, 236, 0.96)',
-              color: '#400A15',
-              border: '1px solid #D4AF37',
-              borderRadius: '999px',
-              padding: '6px 14px',
-              fontSize: '12.5px',
-              fontWeight: 700,
-              margin: '0 auto 12px',
-              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.14)'
-            }}
-          >
-            <span>🪔 Puja ₹2,100 onwards</span>
-            <span>•</span>
-            <span>Complete Samagri Included</span>
-            <span>•</span>
-            <span>Hyderabad &amp; Secunderabad</span>
-          </div>
-
           {/* 2 Neat Trust Rows */}
           <div className="hero-trust-rows">
             <div className="trust-row">

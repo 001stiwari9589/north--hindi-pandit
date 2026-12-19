@@ -126,18 +126,23 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
         .filter((s) => {
           const slug = String(s?.slug || '').toLowerCase();
           const title = String(s?.title || '').toLowerCase().trim();
-          return slug !== 'kuchh-nhi' && slug !== 'abcd' && title !== 'abcd';
+          return slug !== 'kuchh-nhi' && slug !== 'abcd' && title !== 'abcd' && slug !== 'online-puja';
         })
-        .map((s) => ({
-          title: s.title,
-          slug: s.slug === 'vivah-sanskar-hindi-pandit-hyderabad' ? 'hindu-marriage-pandit-hyderabad' : s.slug,
-          deity: s.price || 'Vedic Ritual',
-          duration: s.duration || '1.5 - 3 Hrs',
-          desc: s.shortDescription || '',
-          icon: '🕉️',
-          image: s.image || '',
-          objectPosition: 'center center'
-        }))
+        .map((s) => {
+          const matchedDefault = defaultServices.find(
+            (d) => d.title.toLowerCase() === String(s.title || '').toLowerCase()
+          );
+          return {
+            title: s.title,
+            slug: s.slug === 'vivah-sanskar-hindi-pandit-hyderabad' ? 'hindu-marriage-pandit-hyderabad' : s.slug,
+            deity: matchedDefault?.deity || 'Vedic Ritual',
+            duration: s.duration || matchedDefault?.duration || '1.5 - 3 Hrs',
+            desc: s.shortDescription || '',
+            icon: '🕉️',
+            image: s.image || '',
+            objectPosition: 'center center'
+          };
+        })
     : null;
 
   const services = apiMappedServices || t.servicesList || defaultServices;

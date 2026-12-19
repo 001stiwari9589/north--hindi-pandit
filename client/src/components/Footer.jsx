@@ -22,23 +22,11 @@ export default function Footer({ onOpenBooking, currentLang = 'en', siteSettings
               {SITE_CONFIG.businessName}
             </span>
           </div>
-          <p style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.78)', lineHeight: '1.7', marginBottom: '12px' }}>
+          <p style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.7)', lineHeight: '1.7', marginBottom: '18px' }}>
             {currentLang === 'en' && siteSettings?.footerText
               ? siteSettings.footerText
               : (t.footerDesc || 'Authentic North Indian, Banarasi Hindi & Vedic rituals performed with devotion, precise Sanskrit uccharan, and complete shastra-sammat Vidhi & Samagri.')}
           </p>
-          <div style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.86)', lineHeight: '1.75', marginBottom: '14px' }}>
-            <div><strong>Address:</strong> {SITE_CONFIG.address.full}</div>
-            <div><strong>Phone:</strong> <a href={`tel:${SITE_CONFIG.phoneRaw}`} style={{ color: '#F7DC6F', textDecoration: 'none', fontWeight: '700' }}>{SITE_CONFIG.phoneDisplay}</a></div>
-            <div><strong>Email:</strong> <a href={`mailto:${SITE_CONFIG.email}`} style={{ color: 'rgba(255,255,255,0.86)', textDecoration: 'none' }}>{SITE_CONFIG.email}</a></div>
-            <div><strong>Hours:</strong> {SITE_CONFIG.hours}</div>
-            <div style={{ color: '#F7DC6F', fontWeight: '600', marginTop: '4px' }}>{SITE_CONFIG.experienceLine}</div>
-            <div style={{ marginTop: '4px' }}>
-              <a href={SITE_CONFIG.googleReviewUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#F7DC6F', textDecoration: 'underline', fontWeight: '600' }}>
-                ★ {SITE_CONFIG.ratingLabel} Google Reviews ({SITE_CONFIG.reviewCount}+) — Read &amp; Review
-              </a>
-            </div>
-          </div>
 
           {/* Quick Contact & Social Channels - Clean Minimal Outline Icons */}
           <div style={{ marginTop: '18px' }}>
