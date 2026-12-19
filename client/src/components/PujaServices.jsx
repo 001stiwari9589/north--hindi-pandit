@@ -13,12 +13,28 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
   const desktopRow2Ref = useRef(null);
 
   const scrollDesktopRow = (ref, direction) => {
-    if (!ref.current) return;
-    const step = 320;
-    ref.current.scrollBy({
-      left: direction === 'left' ? -step : step,
-      behavior: 'smooth'
-    });
+    const el = ref.current;
+    if (!el) return;
+    const distance = direction === 'left' ? -298 : 298;
+    const startX = el.scrollLeft;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const targetX = Math.max(0, Math.min(maxScroll, startX + distance));
+    const change = targetX - startX;
+    if (Math.abs(change) < 1) return;
+
+    const duration = 480;
+    const startTime = performance.now();
+    const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    const animate = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      el.scrollLeft = startX + change * easeInOutCubic(progress);
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      }
+    };
+    requestAnimationFrame(animate);
   };
 
   const defaultServices = [
