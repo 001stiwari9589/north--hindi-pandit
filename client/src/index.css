@@ -5170,7 +5170,7 @@ footer p,
 .team-mobile-stage {
   position: relative;
   width: 100%;
-  min-height: 385px;
+  min-height: 425px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5191,14 +5191,18 @@ footer p,
 }
 
 .team-mobile-card .pandit-card {
-  height: 375px;
-  padding: 16px 16px 18px;
+  height: 405px;
+  padding: 16px 14px 18px;
   border-radius: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: hidden;
   box-sizing: border-box;
+}
+
+.team-mobile-card .pandit-card .btn-pandit {
+  margin-top: auto;
+  flex-shrink: 0;
 }
 
 .team-mobile-card.is-active .pandit-card {
