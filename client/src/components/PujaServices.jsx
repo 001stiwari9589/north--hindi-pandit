@@ -9,6 +9,17 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
   const touchEnd1 = useRef(0);
   const touchStart2 = useRef(0);
   const touchEnd2 = useRef(0);
+  const desktopRow1Ref = useRef(null);
+  const desktopRow2Ref = useRef(null);
+
+  const scrollDesktopRow = (ref, direction) => {
+    if (!ref.current) return;
+    const step = 320;
+    ref.current.scrollBy({
+      left: direction === 'left' ? -step : step,
+      behavior: 'smooth'
+    });
+  };
 
   const defaultServices = [
     {
@@ -257,29 +268,17 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
 
   const renderServiceCard = (item, idx) => (
           <div key={idx} className="service-card" onClick={() => handleBook(item.title)}>
-            {/* Top Deity & Duration Badge */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+            {/* Top Duration Badge Only */}
+            <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginBottom: '10px' }}>
               <span
                 style={{
                   fontSize: '11px',
-                  fontWeight: '700',
-                  color: 'var(--crimson-royal)',
-                  background: 'var(--gold-pale)',
-                  padding: '3px 8px',
-                  borderRadius: '6px',
-                  border: '1px solid rgba(212, 175, 55, 0.3)'
-                }}
-              >
-                {item.deity}
-              </span>
-              <span
-                style={{
-                  fontSize: '10.5px',
                   fontWeight: '600',
                   color: 'var(--text-light)',
                   background: '#F6EFE5',
-                  padding: '2px 7px',
-                  borderRadius: '4px'
+                  padding: '3px 9px',
+                  borderRadius: '6px',
+                  border: '1px solid rgba(212, 175, 55, 0.25)'
                 }}
               >
                 ⏱️ {item.duration}
@@ -372,9 +371,40 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
         </p>
       </div>
 
-      {/* Desktop Auto-Adjusting Grid */}
-      <div className="services-grid">
-        {services.map((item, idx) => renderServiceCard(item, idx))}
+      {/* Desktop: 2 Independent Scrollable Rows with Arrow Controls */}
+      <div className="services-desktop-rows">
+        {[
+          { list: row1Services, ref: desktopRow1Ref, key: 'd-r1', label: 'Row 1' },
+          { list: row2Services, ref: desktopRow2Ref, key: 'd-r2', label: 'Row 2' }
+        ].map((row) => (
+          <div key={row.key} className="services-desktop-row-wrap">
+            <button
+              type="button"
+              className="services-desktop-arrow prev"
+              onClick={() => scrollDesktopRow(row.ref, 'left')}
+              aria-label={`Scroll ${row.label} Left`}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <div className="services-desktop-track" ref={row.ref}>
+              {row.list.map((item, idx) => renderServiceCard(item, `${row.key}-${idx}`))}
+            </div>
+
+            <button
+              type="button"
+              className="services-desktop-arrow next"
+              onClick={() => scrollDesktopRow(row.ref, 'right')}
+              aria-label={`Scroll ${row.label} Right`}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+        ))}
       </div>
 
       {/* Mobile: 2 Independent Center-Focused Peeking Carousels */}
