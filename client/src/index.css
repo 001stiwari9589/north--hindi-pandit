@@ -1732,8 +1732,8 @@ section {
   .services-mobile-rows {
     display: flex;
     flex-direction: column;
-    gap: 28px;
-    margin: 18px 0;
+    gap: 16px;
+    margin: 8px 0 0;
   }
   .service-mobile-carousel-wrap {
     position: relative;
@@ -1741,12 +1741,12 @@ section {
     max-width: 390px;
     margin: 0 auto;
     overflow: hidden;
-    padding: 16px 0;
+    padding: 6px 0;
   }
   .service-mobile-stage {
     position: relative;
     width: 100%;
-    min-height: 490px;
+    min-height: 445px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -4600,11 +4600,17 @@ body.review-modal-active {
   }
   .hero-form-wrap,
   #heroBookingForm {
-    padding-bottom: 24px;
-    margin-bottom: 18px;
+    padding-bottom: 0;
+    margin-bottom: 10px;
+  }
+  #hero {
+    padding-bottom: 24px !important;
+  }
+  section {
+    padding: 26px 12px !important;
   }
   main {
-    padding-bottom: 76px;
+    padding-bottom: 68px;
   }
   .steps-row {
     grid-template-columns: 1fr;
@@ -5164,7 +5170,7 @@ footer p,
 .team-mobile-stage {
   position: relative;
   width: 100%;
-  min-height: 375px;
+  min-height: 385px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5185,7 +5191,7 @@ footer p,
 }
 
 .team-mobile-card .pandit-card {
-  height: 365px;
+  height: 375px;
   padding: 16px 16px 18px;
   border-radius: 20px;
   display: flex;
