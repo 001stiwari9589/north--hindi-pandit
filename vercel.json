@@ -5,6 +5,16 @@
   "outputDirectory": "client/dist",
   "redirects": [
     {
+      "source": "/services/kuchh-nhi",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services/vivah-sanskar-hindi-pandit-hyderabad",
+      "destination": "/services/hindu-marriage-pandit-hyderabad",
+      "permanent": true
+    },
+    {
       "source": "/vivah-puja-in-hyderabad",
       "destination": "https://www.northhindipandit.in/",
       "permanent": true

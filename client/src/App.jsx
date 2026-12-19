@@ -69,6 +69,32 @@ export default function App() {
   const [showAboutPage, setShowAboutPage] = useState(false);
 
   useEffect(() => {
+    // Global delegated tracking for all tel: and WhatsApp clicks across every page
+    const handleGlobalConversionClick = (e) => {
+      const anchor = e.target?.closest?.('a[href]');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href') || '';
+      if (href.startsWith('tel:')) {
+        trackConversionAction({
+          eventName: 'call_click',
+          conversionType: 'phone',
+          label: anchor.textContent?.trim().slice(0, 60) || 'tel_link',
+          url: href
+        });
+      } else if (href.includes('wa.me/') || href.includes('api.whatsapp.com')) {
+        trackConversionAction({
+          eventName: 'whatsapp_click',
+          conversionType: 'whatsapp',
+          label: anchor.textContent?.trim().slice(0, 60) || 'whatsapp_link',
+          url: href
+        });
+      }
+    };
+    document.addEventListener('click', handleGlobalConversionClick);
+    return () => document.removeEventListener('click', handleGlobalConversionClick);
+  }, []);
+
+  useEffect(() => {
     // Prevent auto-scroll on refresh so top shloka & navbar always start at (0, 0)
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';

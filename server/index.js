@@ -1048,14 +1048,48 @@ app.get('/api/media/:id', async (req, res) => {
   }
 });
 
+const isTestService = (s) => {
+  const slug = String(s?.slug || '').toLowerCase();
+  const title = String(s?.title || '').toLowerCase().trim();
+  return slug === 'kuchh-nhi' || slug === 'abcd' || title === 'abcd';
+};
+
 app.get('/api/public/services', async (_req, res) => {
-  const list = await getCollection('services', Service, DEFAULT_SERVICES, { sortOrder: 1 });
-  res.json({ success: true, items: list.filter((s) => s.active !== false) });
+  const rawList = await getCollection('services', Service, DEFAULT_SERVICES, { sortOrder: 1 });
+  const cleaned = rawList
+    .filter((s) => s.active !== false && !isTestService(s))
+    .map((s) =>
+      s.slug === 'vivah-sanskar-hindi-pandit-hyderabad'
+        ? { ...s, slug: 'hindu-marriage-pandit-hyderabad' }
+        : s
+    );
+
+  // Ensure hindu-marriage-pandit-hyderabad and online-puja always exist even if DB was seeded earlier
+  const slugs = new Set(cleaned.map((s) => s.slug));
+  for (const requiredSlug of ['hindu-marriage-pandit-hyderabad', 'online-puja']) {
+    if (!slugs.has(requiredSlug)) {
+      const def = DEFAULT_SERVICES.find((d) => d.slug === requiredSlug);
+      if (def) cleaned.push(def);
+    }
+  }
+  res.json({ success: true, items: cleaned });
 });
 
 app.get('/api/public/services/:slug', async (req, res) => {
+  const reqSlug = String(req.params.slug || '').toLowerCase().trim();
+  if (reqSlug === 'kuchh-nhi' || reqSlug === 'abcd') {
+    return res.status(404).json({ success: false, message: 'Service not found' });
+  }
+  const normalizedSlug = reqSlug === 'vivah-sanskar-hindi-pandit-hyderabad' ? 'hindu-marriage-pandit-hyderabad' : reqSlug;
   const list = await getCollection('services', Service, DEFAULT_SERVICES, { sortOrder: 1 });
-  const found = list.find((s) => s.slug === req.params.slug || s.id === req.params.slug);
+  let found = list.find(
+    (s) =>
+      !isTestService(s) &&
+      (s.slug === normalizedSlug || s.slug === reqSlug || s.id === normalizedSlug)
+  );
+  if (!found) {
+    found = DEFAULT_SERVICES.find((d) => d.slug === normalizedSlug || d.id === normalizedSlug);
+  }
   if (!found || found.active === false) {
     return res.status(404).json({ success: false, message: 'Service not found' });
   }

@@ -1,39 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <!-- Homepage -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.northhindipandit.in/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://www.northhindipandit.in/vedic_pandit_hawan.jpg</image:loc>
-      <image:title>Best North Indian Hindi Pandit in Hyderabad and Near Me</image:title>
-    </image:image>
   </url>
-
-  <!-- About Us -->
   <url>
     <loc>https://www.northhindipandit.in/about</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
-
-  <!-- Contact Us -->
   <url>
     <loc>https://www.northhindipandit.in/contact</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
-
-  <!-- Devotee Reviews -->
   <url>
     <loc>https://www.northhindipandit.in/review</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/griha-pravesh-pandit-hyderabad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/satyanarayan-puja-pandit-hyderabad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/rudrabhishek-puja-pandit-hyderabad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/hindu-marriage-pandit-hyderabad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/ganesh-puja-hawan-pandit-hyderabad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/office-opening-puja-pandit-hyderabad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/vastu-shanti-navagraha-pandit-hyderabad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/maha-lakshmi-kuber-puja-pandit-hyderabad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/namkaran-sanskar-pandit-hyderabad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/maha-mrityunjaya-jaap-pandit-hyderabad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/chandi-hawan-durga-puja-pandit-hyderabad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/custom-vedic-puja-hawan-hyderabad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.northhindipandit.in/services/online-puja</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
 </urlset>

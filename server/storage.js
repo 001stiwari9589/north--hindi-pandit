@@ -105,21 +105,26 @@ export const DEFAULT_SERVICES = [
   },
   {
     id: 'vivah-sanskar',
-    title: 'Marriage / Vivah Sanskar',
-    slug: 'vivah-sanskar-hindi-pandit-hyderabad',
-    shortDescription: 'Authentic North Indian vivah ceremony with saptapadi, kanyadaan, sindoor daan, and mangalashtak by respected senior wedding pandits.',
-    fullDescription: '<p>Complete North Indian, UP, Bihari, and Banarasi wedding ceremony conducted with clear Hindi explanations of every Vedic Mantra and Saptapadi vow.</p>',
+    title: 'Hindu Marriage (Vivah Sanskar) Pandit in Hyderabad',
+    slug: 'hindu-marriage-pandit-hyderabad',
+    shortDescription: 'Authentic North Indian, Banarasi, Bihari & UP Hindu marriage (Vivah Sanskar) with Saptapadi, Kanyadaan, Jaimala, and Vedic Hawan by senior Acharyas.',
+    fullDescription: '<p>Complete North Indian, UP, Bihari, and Banarasi Hindu Wedding (Vivah Sanskar) conducted in Hyderabad & Secunderabad with clear Hindi explanation of every Vedic mantra, Kanyadaan, Panigrahan, and Saptapadi (7 Pheras).</p>',
     image: '/images/marriage_sanskar.jpg',
-    price: 'Custom Package',
-    duration: 'Full Ceremony',
-    samagriList: ['Complete Vivah Hawan Samagri', 'Varmala & Gathbandhan', 'Kalash & Sindoor Daan Samagri'],
-    faqs: [],
+    price: 'Price ke liye call karein',
+    duration: '4.0 - 6.0 Hrs',
+    samagriList: ['Complete Vivah Hawan Samagri', 'Varmala & Gathbandhan', 'Kalash, Haldi, Kumkum & Sindoor Daan Samagri', 'Pure Desi Cow Ghee & Samidha'],
+    faqs: [
+      { q: 'Kya aap North Indian / Bihari / Banarasi Vidhi se Vivah karate hain?', a: 'Haan, hamare Acharya UP, Bihar, Banaras, Uttarakhand aur North Indian sabhi paramparaon se Vivah Sanskar sampann karate hain.' },
+      { q: 'Vivah Sanskar mein kitna samay lagta hai?', a: 'Samanya Vivah Sanskar aur Saptapadi vidhi mein lagbhag 4 se 6 ghante lagte hain.' },
+      { q: 'Kya Vivah Pujan ki samagri aap laate hain?', a: 'Haan, hawan aur mukhya pujan samagri hum laate hain; mandap, phoolmala aur kuch parivarik vastra yajman dwara arrange kiye jaate hain.' },
+      { q: 'Vivah ki dakshina / price kaise tay hoti hai?', a: 'Venue, samay, aur rituals (Tilak, Haldi, Mandap, Vivah) ke hisaab se dakshina tay hoti hai — sahi price ke liye +91 91830 89880 par call karein.' }
+    ],
     active: true,
     sortOrder: 4,
-    metaTitle: 'North Indian Marriage Pandit in Hyderabad | Vivah Sanskar',
-    metaDescription: 'Experienced Hindi & Banarasi Pandits for North Indian Vivah Sanskar in Hyderabad with complete Vedic mantras.',
+    metaTitle: 'Hindu Marriage (Vivah Sanskar) Pandit in Hyderabad | North Hindi Pandit',
+    metaDescription: 'Book experienced North Indian Hindi Pandit for Hindu Marriage (Vivah Sanskar) in Hyderabad with Saptapadi, Kanyadaan & complete Vedic vidhi. Call +91 91830 89880.',
     ogImage: 'https://www.northhindipandit.in/images/marriage_sanskar.jpg',
-    canonicalUrl: 'https://www.northhindipandit.in/services/vivah-sanskar-hindi-pandit-hyderabad'
+    canonicalUrl: 'https://www.northhindipandit.in/services/hindu-marriage-pandit-hyderabad'
   },
   {
     id: 'ganesh-puja-hawan',
@@ -264,6 +269,29 @@ export const DEFAULT_SERVICES = [
     metaDescription: 'Book Hindi Pandit for Sundarkand, Mundan, Janeu & Custom Vedic Puja in Hyderabad.',
     ogImage: 'https://www.northhindipandit.in/images/sundarkand_hanuman.jpg',
     canonicalUrl: 'https://www.northhindipandit.in/services/custom-vedic-puja-hawan-hyderabad'
+  },
+  {
+    id: 'online-puja',
+    title: 'Online Puja (Live Video Call Pandit)',
+    slug: 'online-puja',
+    shortDescription: 'Live video call Vedic Puja & Sankalp conducted by verified North Indian Pandits for families across Hyderabad, India, and abroad.',
+    fullDescription: '<p>Unable to host a Pandit Ji in person? Book an authentic Online Puja via WhatsApp Video, Zoom, or Google Meet. Our senior Acharya performs full Sankalp with your family gotra and guides every ritual step-by-step live.</p>',
+    image: '/images/satyanarayan_puja.jpg',
+    price: 'Price ke liye call karein',
+    duration: '1.0 - 2.0 Hrs',
+    samagriList: ['Kalash & Coconut', 'Diya, Ghee, Agarbatti & Kapur', 'Haldi, Kumkum, Akshat & Flowers', 'Prasad & Fruits'],
+    faqs: [
+      { q: 'Online Puja kis tarah hoti hai?', a: 'Aapke ghar par setup ke baad Pandit Ji live WhatsApp Video / Zoom / Google Meet ke zariye poori vidhi, sankalp aur mantra uchcharan karate hain.' },
+      { q: 'Kaun-kaun si Puja Online ho sakti hai?', a: 'Satyanarayan Katha, Ganesh Puja, Rudrabhishek, Navgraha Jaap, Sundarkand Path, Pitru Tarpan aur Birthday/Anniversary Puja online hoti hain.' },
+      { q: 'Ghar par kya samagri rakhni hogi?', a: 'Booking ke turant baad hum aapko simple PDF/WhatsApp checklist bhejte hain (Kalash, Diya, Phool, Fal, Prasad).' },
+      { q: 'Online Puja ka charge kya hai?', a: 'Puja ke prakar aur samay ke hisaab se dakshina tay hoti hai — sahi jaankari ke liye +91 91830 89880 par call karein.' }
+    ],
+    active: true,
+    sortOrder: 13,
+    metaTitle: 'Online Puja by North Indian Hindi Pandit | Live Video Call Puja',
+    metaDescription: 'Book Online Puja via live video call with verified North Indian Hindi Pandits for Satyanarayan Katha, Rudrabhishek, Jaap & Sankalp. Call +91 91830 89880.',
+    ogImage: 'https://www.northhindipandit.in/images/satyanarayan_puja.jpg',
+    canonicalUrl: 'https://www.northhindipandit.in/services/online-puja'
   }
 ];
 
@@ -349,15 +377,15 @@ export const DEFAULT_PANDITS = [
 
 export const DEFAULT_SETTINGS = {
   key: 'main',
-  businessName: 'Banarasi Pandit - North Hindi Pandit',
+  businessName: 'North Hindi Pandit',
   logoUrl: '/logo.png',
   primaryPhone: '+91 91830 89880',
-  secondaryPhone: '+91 77720 35222',
+  secondaryPhone: '+91 91830 89880',
   whatsappNumber: '919183089880',
-  email: 'contact@northhindipandit.in',
-  address: 'Hyderabad & Secunderabad, Telangana, India',
-  serviceAreas: 'Gachibowli, Kondapur, Madhapur, Kukatpally, Miyapur, Hitec City, Jubilee Hills, Banjara Hills, Secunderabad, Manikonda, Begumpet, Uppal',
-  workingHours: 'Mon - Sun: 5:00 AM - 10:30 PM',
+  email: 'northhindipandit.hyd80@gmail.com',
+  address: 'Sri Bangaru Maisamma Thalli Devalayam, Bogulkunta, Tilak Rd, Ramkoti, Sultan Bazar, Koti, Hyderabad, Telangana 500001',
+  serviceAreas: 'HITEC City, Gachibowli, Kondapur, Madhapur, Kukatpally, Miyapur, Jubilee Hills, Banjara Hills, Secunderabad, Financial District, Manikonda, Tellapur, Narsingi, Kokapet',
+  workingHours: '6:00 AM - 10:00 PM (All Days)',
   socialLinks: {
     facebook: '',
     instagram: '',

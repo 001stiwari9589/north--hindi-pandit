@@ -7,27 +7,27 @@ export default function HowItWorks({ currentLang = 'en' }) {
   const defaultSteps = [
     {
       num: '1',
-      emoji: '🔍',
-      title: 'Select Your Ceremony',
-      desc: 'Choose your puja, preferred auspicious date, and location through our form, direct call, or WhatsApp.'
+      emoji: '📝',
+      title: 'Details Bhejo / Call Karo',
+      desc: 'Apna naam, phone number aur puja form me bhejein ya seedha +91 91830 89880 par call/WhatsApp karein.'
     },
     {
       num: '2',
       emoji: '📞',
-      title: 'Free Muhurat Consultation',
-      desc: 'Our senior Acharya calls you within 5 minutes to check shubh tithi, nakshatra, and custom ritual requirements.'
+      title: 'Free Consultation aur Muhurat',
+      desc: '5 minute me hamare varishtha Acharya call karke Shubh Muhurat, vidhi aur dakshina ki poori jankari dete hain.'
     },
     {
       num: '3',
-      emoji: '📜',
-      title: 'Instant Confirmation',
-      desc: 'Receive instant confirmation with assigned Pandit Ji credentials, ritual timing, and complete samagri details.'
+      emoji: '🪔',
+      title: 'Pandit Ji Samagri Ke Saath Ghar Aate Hain',
+      desc: 'Verified North Indian Acharya samay par poori shuddh Vedic samagri ke saath aapke ghar pahunchte hain.'
     },
     {
       num: '4',
-      emoji: '🪔',
-      title: 'Divine Doorstep Arrival',
-      desc: 'Pandit Ji arrives on time with all fresh samagri and conducts sacred rituals with heartfelt devotion.'
+      emoji: '🙏',
+      title: 'Puja aur Aashirwad',
+      desc: 'Shastra-sammat mantra uchcharan, hawan, aarti aur prasad ke saath poore parivar ko aashirwad milta hai.'
     }
   ];
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { SITE_CONFIG } from '../config/siteConfig';
 import {
   Mail,
   MapPin,
@@ -284,7 +285,7 @@ export default function ContactPage({ onGoHome, onBookNow, currentLang = 'en' })
             </div>
 
             <a
-              href='https://wa.me/919589018011?text=Namaste!%20I%20want%20to%20consult%20regarding%20Puja%20Muhurat%20and%20Booking.'
+              href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=Namaste!%20I%20want%20to%20consult%20regarding%20Puja%20Muhurat%20and%20Booking.`}
               target='_blank'
               rel='noopener noreferrer'
               style={{
@@ -431,10 +432,13 @@ export default function ContactPage({ onGoHome, onBookNow, currentLang = 'en' })
                   {t.contactCardOfficeTitle || 'Operational Office'}
                 </div>
                 <strong style={{ fontSize: '15px', color: '#221C1B', display: 'block', margin: '2px 0', fontWeight: '700' }}>
-                  Hitec City, Madhapur, Hyderabad
+                  Koti, Hyderabad — 500001
                 </strong>
                 <div style={{ fontSize: '12px', color: '#64748B', lineHeight: '1.4' }}>
-                  Near Cyber Towers, Telangana - 500081
+                  {SITE_CONFIG.address.full}
+                </div>
+                <div style={{ fontSize: '12px', color: '#475569', marginTop: '4px', fontWeight: '600' }}>
+                  Phone: {SITE_CONFIG.phoneDisplay} • Hours: {SITE_CONFIG.hours}
                 </div>
               </div>
             </div>

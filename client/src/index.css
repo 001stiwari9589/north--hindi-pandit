@@ -3903,13 +3903,12 @@ body.review-modal-active {
   }
   .hero-sub {
     order: 3;
-    margin: 0 auto 14px auto;
-    font-size: 13px;
-    line-height: 1.45;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    margin: 0 auto 12px auto;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .hero-price-pill {
+    order: 3;
   }
   .hero-action-btns {
     order: 4;
@@ -3928,11 +3927,16 @@ body.review-modal-active {
     padding: 13px 20px;
     border-radius: 14px;
     background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
-    color: #fff;
+    color: #FFFFFF !important;
     font-weight: 700;
     font-size: 15px;
     text-decoration: none;
     box-shadow: 0 8px 22px rgba(180, 83, 9, 0.42);
+  }
+  .btn-hero-book-mobile > * {
+    color: #FFFFFF !important;
+    position: relative;
+    z-index: 3;
   }
   .btn-hero-call {
     background: linear-gradient(135deg, #68001A 0%, #4A0B16 100%) !important;
@@ -4472,7 +4476,20 @@ body.review-modal-active {
   }
   .trust-row span {
     font-size: 11.5px;
-    padding: 4px 8px;
+    padding: 5px 10px;
+    background: rgba(255, 248, 236, 0.95) !important;
+    color: #2A040C !important;
+    border: 1px solid rgba(212, 175, 55, 0.65) !important;
+    font-weight: 700;
+    border-radius: 999px;
+  }
+  .hero-form-wrap,
+  #heroBookingForm {
+    padding-bottom: 24px;
+    margin-bottom: 18px;
+  }
+  main {
+    padding-bottom: 76px;
   }
   .steps-row {
     grid-template-columns: 1fr;

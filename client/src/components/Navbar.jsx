@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import LanguageSwitcher from './LanguageSwitcher';
 import { translations } from '../translations';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 export default function Navbar({ onOpenBooking, onOpenAdmin, onOpenContact, onOpenAbout, onGoHome, bookingCount = 0, currentLang = 'en', onSelectLang }) {
   const [scrolled, setScrolled] = useState(false);
@@ -175,10 +176,10 @@ export default function Navbar({ onOpenBooking, onOpenAdmin, onOpenContact, onOp
             </div>
             <div className="logo-text-wrap">
               <div className="logo-name">
-                Banarasi Pandit
+                {SITE_CONFIG.businessName}
               </div>
               <div className="logo-tagline">
-                North Hindi Pandit | Vedic Rituals
+                {SITE_CONFIG.tagline}
               </div>
               <div className="logo-underline"></div>
             </div>

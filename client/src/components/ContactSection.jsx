@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, MessageSquare } from 'lucide-react';
 import { validateDevoteeName, validateDevoteePhone } from '../data/security';
 import { trackFormLead } from '../utils/analytics';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -126,10 +127,10 @@ export default function ContactSection() {
                 <div>
                   <div className="text-xs text-slate-500 font-semibold uppercase">Main Office Location</div>
                   <strong className="text-sm text-slate-900 block">
-                    Hitec City, Hyderabad
+                    {SITE_CONFIG.businessName} — Koti, Hyderabad
                   </strong>
                   <p className="text-xs text-slate-600 mt-0.5">
-                    Hitec City, Madhapur, Near Cyber Towers, Hyderabad, Telangana: 500081
+                    {SITE_CONFIG.address.full} • Hours: {SITE_CONFIG.hours}
                   </p>
                 </div>
               </div>

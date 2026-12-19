@@ -479,7 +479,7 @@ export default function Testimonials({ currentLang = 'en' }) {
               <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.14-1.55.38-2.27V6.58H1.25C.45 8.17 0 9.97 0 12s.45 3.83 1.25 5.42l4.03-3.15z" />
               <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z" />
             </svg>
-            <span className="google-score">5.0</span>
+            <span className="google-score">4.9</span>
             <span className="google-stars">★★★★★</span>
             <span className="google-label">Google Reviews</span>
           </div>

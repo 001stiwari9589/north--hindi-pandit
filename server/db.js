@@ -151,7 +151,7 @@ const gallerySchema = new mongoose.Schema({
 
 const siteSettingSchema = new mongoose.Schema({
   key: { type: String, default: 'main', unique: true },
-  businessName: { type: String, default: 'Banarasi Pandit - North Hindi Pandit' },
+  businessName: { type: String, default: 'North Hindi Pandit' },
   logoUrl: { type: String, default: '/logo.png' },
   primaryPhone: { type: String, default: '+91 91830 89880' },
   secondaryPhone: { type: String, default: '+91 77720 35222' },

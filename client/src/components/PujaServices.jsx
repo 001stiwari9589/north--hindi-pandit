@@ -122,16 +122,22 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
   ];
 
   const apiMappedServices = Array.isArray(dynamicServices) && dynamicServices.length > 0
-    ? dynamicServices.map((s) => ({
-        title: s.title,
-        slug: s.slug,
-        deity: s.price || 'Vedic Ritual',
-        duration: s.duration || '1.5 - 3 Hrs',
-        desc: s.shortDescription || '',
-        icon: '🕉️',
-        image: s.image || '',
-        objectPosition: 'center center'
-      }))
+    ? dynamicServices
+        .filter((s) => {
+          const slug = String(s?.slug || '').toLowerCase();
+          const title = String(s?.title || '').toLowerCase().trim();
+          return slug !== 'kuchh-nhi' && slug !== 'abcd' && title !== 'abcd';
+        })
+        .map((s) => ({
+          title: s.title,
+          slug: s.slug === 'vivah-sanskar-hindi-pandit-hyderabad' ? 'hindu-marriage-pandit-hyderabad' : s.slug,
+          deity: s.price || 'Vedic Ritual',
+          duration: s.duration || '1.5 - 3 Hrs',
+          desc: s.shortDescription || '',
+          icon: '🕉️',
+          image: s.image || '',
+          objectPosition: 'center center'
+        }))
     : null;
 
   const services = apiMappedServices || t.servicesList || defaultServices;
@@ -301,7 +307,8 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
                 'Grihapravesh & Vastu Shanti Puja': 'griha-pravesh-pandit-hyderabad',
                 'Satyanarayan Puja & Katha': 'satyanarayan-puja-pandit-hyderabad',
                 'Maha Rudrabhishek Puja': 'rudrabhishek-puja-pandit-hyderabad',
-                'Marriage / Vivah Sanskar': 'vivah-sanskar-hindi-pandit-hyderabad'
+                'Marriage / Vivah Sanskar': 'hindu-marriage-pandit-hyderabad',
+                'Hindu Marriage (Vivah Sanskar) Pandit in Hyderabad': 'hindu-marriage-pandit-hyderabad'
               };
               const slug = item.slug || slugMap[item.title] || item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
               return (

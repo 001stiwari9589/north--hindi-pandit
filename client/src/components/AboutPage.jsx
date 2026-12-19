@@ -419,7 +419,7 @@ export default function AboutPage({ onGoHome, onBookNow, currentLang = 'en' }) {
                   {currentLang === 'hi' ? 'काशी विद्वत परिषद परंपरा' : 'Vedic Kashi Vidwath Tradition'}
                 </span>
                 <span style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.85)' }}>
-                  ★ 4.98/5 Rated
+                  ★ 4.9/5 Rated
                 </span>
               </div>
             </div>
@@ -553,8 +553,8 @@ export default function AboutPage({ onGoHome, onBookNow, currentLang = 'en' }) {
             </h3>
             <p style={{ fontSize: '12.5px', color: '#64748B', lineHeight: '1.6', margin: 0 }}>
               {currentLang === 'hi'
-                ? 'Google पर 4.98/5 स्टार रेटिंग और 10+ वर्षों से परिवारों का अटूट विश्वास।'
-                : 'Rated 4.98/5 on Google Reviews with enduring trust across thousands of households.'}
+                ? 'Google पर 4.9/5 स्टार रेटिंग और 2011 से परिवारों का अटूट विश्वास।'
+                : 'Rated 4.9/5 on Google Reviews • Business since 2011 • Pandit ji ka anubhav 20+ saal.'}
             </p>
           </div>
 
@@ -687,7 +687,7 @@ export default function AboutPage({ onGoHome, onBookNow, currentLang = 'en' }) {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'rgba(250, 247, 240, 0.75)' }}>
               <MapPin style={{ width: '13px', height: '13px', color: '#C59A4E' }} />
-              <span>Hitec City, Madhapur, Hyderabad, Telangana</span>
+              <span>Sri Bangaru Maisamma Thalli Devalayam, Bogulkunta, Tilak Rd, Ramkoti, Sultan Bazar, Koti, Hyderabad, Telangana 500001</span>
             </div>
           </div>
 

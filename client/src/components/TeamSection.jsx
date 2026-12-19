@@ -88,13 +88,13 @@ export default function TeamSection({ onSelectPandit, currentLang = 'en', dynami
     ? dynamicPandits.map((p, i) => ({
         name: p.name,
         title: (p.specialities || []).slice(0, 2).join(' & ') || 'Vedic Acharya & Purohit',
-        origin: 'Varanasi',
+        origin: (Array.isArray(p.areasCovered) && p.areasCovered[0]) || 'Hyderabad & Secunderabad',
         stationed: (p.areasCovered || []).slice(0, 3).join(', ') || 'Hyderabad & Secunderabad',
         exp: p.experience || '15+ Years Exp',
         avatarColor: ['#4E0A17', '#997312', '#B45309', '#731224'][i % 4],
         languages: Array.isArray(p.languages) && p.languages.length > 0 ? p.languages : ['Hindi', 'Sanskrit'],
         pujasConducted: '500+ Pujas',
-        rating: '4.98'
+        rating: '4.9'
       }))
     : null;
 

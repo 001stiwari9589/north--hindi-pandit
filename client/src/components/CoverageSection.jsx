@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { translations } from '../translations';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 const CITY_CONFIG = {
   Hyderabad: {
@@ -199,25 +200,15 @@ export default function CoverageSection({ currentLang = 'en' }) {
         </p>
       </div>
 
-      {/* High-Intent SEO Keywords & Traditions Served */}
+      {/* High-Intent Hyderabad Area Chips */}
       <div className="coverage-keywords" style={{ display: 'flex', gap: '8px', marginBottom: '22px', flexWrap: 'wrap', justifyContent: 'center' }}>
-        {[
-          { label: 'North Indian Pandit Near Me', icon: '🪔' },
-          { label: 'Hindi Pandit in Hyderabad', icon: '📍' },
-          { label: 'Bihari Pandit in Hyderabad', icon: '🌾' },
-          { label: 'Banaras Pandit in Hyderabad', icon: '🔱' },
-          { label: 'Marathi Pandit in Hyderabad', icon: '🚩' },
-          { label: 'Pandit Near Me', icon: '🙏' },
-          { label: 'Bihar Pandit Near Me', icon: '✨' },
-          { label: 'Banaras Pandit Near Me', icon: '🔔' },
-          { label: 'Marathi Pandit Near Me', icon: '🕉️' }
-        ].map((kw, i) => (
+        {SITE_CONFIG.serviceAreas.map((area) => (
           <span
-            key={i}
+            key={area}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '6px',
+              gap: '5px',
               padding: '5px 13px',
               borderRadius: '20px',
               fontSize: '12px',
@@ -228,10 +219,27 @@ export default function CoverageSection({ currentLang = 'en' }) {
               letterSpacing: '0.2px'
             }}
           >
-            <span>{kw.icon}</span>
-            <span>{kw.label}</span>
+            <span>📍</span>
+            <span>{area}</span>
           </span>
         ))}
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '5px',
+            padding: '5px 14px',
+            borderRadius: '20px',
+            fontSize: '12px',
+            fontWeight: '700',
+            background: '#4E0A17',
+            border: '1px solid #D4AF37',
+            color: '#F7DC6F'
+          }}
+        >
+          <span>✨</span>
+          <span>Poora Hyderabad aur Secunderabad</span>
+        </span>
       </div>
 
       {/* City Switcher Buttons */}
