@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import LanguageSwitcher from './LanguageSwitcher';
 import { translations } from '../translations';
 import { SITE_CONFIG } from '../config/siteConfig';
@@ -6,7 +6,31 @@ import { SITE_CONFIG } from '../config/siteConfig';
 export default function Navbar({ onOpenBooking, onOpenAdmin, onOpenContact, onOpenAbout, onGoHome, bookingCount = 0, currentLang = 'en', onSelectLang }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerMasterRef = useRef(null);
   const t = translations[currentLang] || translations.en;
+
+  // Keep --header-total-height exactly matched to rendered header height on ALL screens (eliminates white gap under navbar)
+  useEffect(() => {
+    const el = headerMasterRef.current;
+    if (!el || typeof window === 'undefined') return;
+    const syncHeaderHeight = () => {
+      const h = Math.floor(el.getBoundingClientRect().height);
+      if (h > 0) {
+        document.documentElement.style.setProperty('--header-total-height', `${h}px`);
+      }
+    };
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
+    let ro = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(syncHeaderHeight);
+      ro.observe(el);
+    }
+    return () => {
+      window.removeEventListener('resize', syncHeaderHeight);
+      if (ro) ro.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,7 +44,7 @@ export default function Navbar({ onOpenBooking, onOpenAdmin, onOpenContact, onOp
   }, []);
 
   return (
-    <div className="sticky-header-master">
+    <div ref={headerMasterRef} className="sticky-header-master">
       {/* Sacred Top Shloka Ticker Banner */}
       <div className="shloka-ticker">
         <div className="shloka-track">
