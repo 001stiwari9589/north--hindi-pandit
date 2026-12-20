@@ -178,9 +178,6 @@ export default function Navbar({ onOpenBooking, onOpenAdmin, onOpenContact, onOp
               <div className="logo-name">
                 {SITE_CONFIG.businessName}
               </div>
-              <div className="logo-tagline">
-                {SITE_CONFIG.tagline}
-              </div>
               <div className="logo-underline"></div>
             </div>
           </a>
