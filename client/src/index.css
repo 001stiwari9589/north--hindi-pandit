@@ -5977,17 +5977,24 @@ footer p,
   }
 }
 
-/* Keep laptop/desktop static as previously requested */
+/* Keep laptop/desktop identical to original #cta-final design */
 @media (min-width: 769px) {
+  #cta-final {
+    background: linear-gradient(135deg, #250910 0%, #400A15 45%, #5C1322 100%);
+  }
   .sun-bg-rays-center,
   .sun-bg-horizon,
   .sun-bg-orb-center {
     display: none;
   }
+  .sun-bg-mandala-center {
+    width: 600px;
+    height: 600px;
+  }
   .sun-bg-mandala-rotate {
     animation: none !important;
     transform: rotate(0deg);
-    opacity: 0.28;
+    opacity: 0.14;
   }
 }
 
