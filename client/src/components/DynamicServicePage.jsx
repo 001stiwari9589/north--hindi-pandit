@@ -11,6 +11,244 @@ const RELATED_SERVICES = [
   { title: 'Online Puja (Video Call)', slug: 'online-puja' }
 ];
 
+const SERVICE_DETAILS = {
+  'satyanarayan-puja-pandit-hyderabad': {
+    vidhi: [
+      'Sankalp: Parivar ke naam, gotra aur manokamna ke saath Vedic Sankalp.',
+      'Ganesh & Gauri Pujan: Pratham pujya Lord Ganesha aur Mata Gauri ki sthapana व aahwan.',
+      'Kalash Sthapana & Navagraha Pujan: Pavitra kalash, nariyal aur nau grahon ka poojan.',
+      'Shri Satyanarayan Katha (5 Adhyay): Shuddh Hindi/Sanskrit me paanchon adhyay ka paath.',
+      'Hawan & Purnahuti: Ghee aur samidha se hawan (yadi shamil ho).',
+      'Aarti & Prasad Vitaran: Kapoor aarti aur panchamrit / panjiri prasad.'
+    ],
+    panditBrings: [
+      'Shri Satyanarayan Bhagwan Chitra / Pustak',
+      'Kalash Sthapana Samagri (Roli, Moli, Akshat, Supari, Janeu)',
+      'Dhoop, Kapoor, Agarbatti, Chandan & Kumkum',
+      'Hawan Samagri & Samidha (Hawan package me)'
+    ],
+    familyArranges: [
+      'Panjiri / Sooji ka Halwa aur 5 prakar ke fal (Prasad)',
+      'Panchamrit (Doodh, Dahi, Shahad, Ghee, Shakkar) & Tulsi Patta',
+      'Taaze Phool, Phoolmala aur Aam ke Patte',
+      'Chowki, Peela Vastra, Aasan aur Thali / Diya'
+    ]
+  },
+  'griha-pravesh-pandit-hyderabad': {
+    vidhi: [
+      'Dwar Puja & Kalash Yatra: Naye ghar ke mukhya darwaje par puja aur nariyal-kalash ke saath pravesh.',
+      'Doodh Ubalna (Shubh Shagun): Naye chulhe par doodh ubal kar sukh-samriddhi ka shagun.',
+      'Ganapati & Vastu Purush Pujan: Ghar ke vastu dosh nivaran hetu Vastu Mandal puja.',
+      'Navagraha Shanti Pujan: Nau grahon ki anukulta aur shanti ke liye mantrochchar.',
+      'Maha Hawan & Purnahuti: Shuddh desi ghee aur navagraha samidha se aahuti.',
+      'Griha Parikrama, Aarti & Aashirwad: Poore ghar me pavitra jal/dhuni aur aarti.'
+    ],
+    panditBrings: [
+      'Vastu & Navagraha Mandal Pujan Samagri',
+      'Complete Hawan Samagri, Samidha, Jau, Til & Navadhanya',
+      'Kalash, Roli, Moli, Sindoor, Chandan, Kapoor & Dhoop',
+      'Pure Desi Cow Ghee (package ke anusaar) & Gangajal'
+    ],
+    familyArranges: [
+      'Naya Doodh ka bartan aur 1–2 Litre taaza doodh',
+      'Taaze Phool, Toran (Aam ke patte / Genda mala) & 5 prakar ke fal',
+      'Puja Chowki, Peela/Laal vastra aur parivar ke liye aasan',
+      'Prasad / Mithai aur nariyal (2–3)'
+    ]
+  },
+  'rudrabhishek-puja-pandit-hyderabad': {
+    vidhi: [
+      'Sankalp: Parivar ke naam, gotra aur swasthya/shanti kamna ke saath Sankalp.',
+      'Ganesh & Kalash Pujan: Pooja ki nirvighna sampannata ke liye aahwan.',
+      'Panchamrit & Dravya Abhishek: Shivling par jal, doodh, dahi, shahad, ghee aur ganna ras se abhishek.',
+      'Rudri Path (Namakam & Chamakam): Shukla Yajurveda Rudrashtadhyayi mantron ka uchcharan.',
+      'Bilva Patra, Bhasma & Shringar Arpan: Bhagwan Shiv ko bilva patra, dhatura, bhasma aur pushpa arpan.',
+      'Hawan (Package ke hisaab se) & Maha Aarti: Bilva/til hawan aur Shiv aarti.'
+    ],
+    panditBrings: [
+      'Rudrashtadhyayi Pujan Samagri, Bhasma & Rudraksha',
+      'Roli, Moli, Chandan, Abir, Gulal, Kapoor & Dhoop',
+      'Shringi (Abhishek patra) & Gangajal',
+      'Hawan Samagri & Samidha (Hawan package ke hisaab se)'
+    ],
+    familyArranges: [
+      'Shivling (agar ghar me na ho to bata dein) aur jal ki balti/lota',
+      'Taaza Doodh, Dahi, Shahad, Desi Ghee aur Ganna ras (optional)',
+      'Taaze Bilva Patra, Safed Phool, Dhatura / Aak ke phool',
+      'Fal, Mithai prasad aur bethne ke aasan'
+    ]
+  },
+  'hindu-marriage-pandit-hyderabad': {
+    vidhi: [
+      'Ganapati, Gauri & Kalash Pujan: Vivah ki shubh shuruwat aur kuldevta aahwan.',
+      'Varmala & Madhupark: Var-Vadhu dwara jaimala aur swagat vidhi.',
+      'Kanyadaan & Hastamilap: Mata-pita dwara kanyadaan ka pavitra sankalp.',
+      'Gathbandhan & Panigrahan: Dono parivaron ke bandhan aur Vedic mantra uchcharan.',
+      'Mangal Pheras & Saptapadi (7 Vachan): Agni ko sakshi maan kar saath vachan.',
+      'Sindoor Daan, Mangalsutra & Aashirwad: Vivah sampann kar varishthon se aashirwad.'
+    ],
+    panditBrings: [
+      'Complete Vivah Hawan Samagri, Samidha & Navadhanya',
+      'Sindoor, Roli, Moli, Haldi, Kumkum, Supari & Kapoor',
+      'Kalash, Gathbandhan Samagri & Vedic Vivah Pustak',
+      'Pavitra Gangajal & Chhote Pujan Patra'
+    ],
+    familyArranges: [
+      'Vivah Mandap, Havan Kund, Kursiyan aur Aasan',
+      'Varmala (Jaimala), Taaze Phool aur Fal-Mithai',
+      'Mangalsutra, Sindoor Dibbi, Chunari aur Vivah Vastra',
+      'Desi Ghee (Hawan hetu), Doodh aur Laja (Kheel)'
+    ]
+  },
+  'ganesh-puja-hawan-pandit-hyderabad': {
+    vidhi: [
+      'Sankalp & Shuddhikaran: Nayi shuruwat ya karya siddhi hetu pavitra sankalp.',
+      'Ganapati Aahwan & Shodashopchar Pujan: Panchamrit snan, tilak, janeu aur vastra arpan.',
+      'Durva, Laal Pushpa & Modak Arpan: Bhagwan Ganesh ko 21 durva aur priya bhog arpan.',
+      'Ganesh Atharvashirsha / Stotra Path: Vighna nivaran aur buddhi-vriddhi hetu paath.',
+      'Ganapati Hawan & Aarti: Ghee-modak/samidha aahuti aur kapoor aarti.'
+    ],
+    panditBrings: [
+      'Kalash, Roli, Moli, Sindoor, Chandan & Akshat',
+      'Supari, Laung, Elaichi, Kapoor, Dhoop & Janeu',
+      'Hawan Samagri & Samidha'
+    ],
+    familyArranges: [
+      'Ganesh Murti / Chitra, Durva Ghaas & Laal Phool',
+      'Modak / Besan Ladoo prasad aur Fal',
+      'Chowki, Laal/Peela vastra, Diya aur Desi Ghee'
+    ]
+  },
+  'office-opening-puja-pandit-hyderabad': {
+    vidhi: [
+      'Dwar Swastik & Shuddhikaran: Office / shop ke pravesh dwar par swastik aur kalash pujan.',
+      'Ganesh & Lakshmi-Kuber Pujan: Vyapar me barkat aur dhan-samriddhi ke liye archana.',
+      'Bahi-Khata / Laptop / Machine Pujan: Karyasthal ke upkaranon par tilak aur moli.',
+      'Vastu Shanti & Hawan: Nakaratmak urja door karne hetu hawan.',
+      'Aarti & Prasad Vitaran: Staff aur parivar ke saath aarti.'
+    ],
+    panditBrings: [
+      'Kalash, Roli, Moli, Sindoor, Haldi, Kumkum & Akshat',
+      'Pujan Supari, Kamal Gatta, Kauri & Gomti Chakra (package ke anusaar)',
+      'Hawan Samagri, Samidha & Kapoor'
+    ],
+    familyArranges: [
+      'Taaze Phool, Genda Mala (dwar toran) aur Aam ke patte',
+      'Mithai / Prasad, Fal aur 2 Nariyal',
+      'Chowki, Laal vastra, Diya aur Desi Ghee'
+    ]
+  },
+  'vastu-shanti-navagraha-pandit-hyderabad': {
+    vidhi: [
+      'Sankalp & Ganesh Pujan: Vastu aur grah dosh nivaran hetu sankalp.',
+      'Vastu Purush Mandal Pujan: Dishaon aur panchatatvon ki shanti hetu puja.',
+      'Navagraha Mandal Sthapana: Sabhi 9 grahon (Surya se Ketu tak) ki alag-alag archana.',
+      'Navagraha Samidha Hawan: Har grah ki vishesh samidha (Aak, Palash, Khair, Pipal aadi) se aahuti.',
+      'Purnahuti, Aarti & Aashirwad: Ghar/office me shanti aur sakaratmak urja ka sanchar.'
+    ],
+    panditBrings: [
+      'Navagraha Samidha (9 prakar ki lakdi) & Hawan Samagri',
+      'Navadhanya, Kala Til, Jau, Roli, Moli & Gangajal',
+      'Kalash, Supari, Chandan, Kapoor & Dhoop'
+    ],
+    familyArranges: [
+      'Taaze Phool, 5 prakar ke fal aur prasad/mithai',
+      'Desi Cow Ghee (hawan hetu) aur Doodh',
+      'Chowki, Aasan, Diya aur Thali'
+    ]
+  },
+  'maha-lakshmi-kuber-puja-pandit-hyderabad': {
+    vidhi: [
+      'Sankalp & Ganesh Pujan: Dhan-samriddhi aur aarthik sthira hetu sankalp.',
+      'Kalash & Mahalakshmi Sthapana: Kamalasana Mata Lakshmi aur Bhagwan Kuber ki sthapana.',
+      'Shree Suktam & Kanakadhara Path: Shuddh Vedic mantron se Lakshmi archana.',
+      'Kuber Mantra & Kamal Gatta Hawan: Vyapar vridhi aur karj mukti kamna hetu aahuti.',
+      'Aarti & Prasad Vitaran: Kapoor aarti aur kheer/mithai prasad.'
+    ],
+    panditBrings: [
+      'Roli, Moli, Sindoor, Chandan, Kamal Gatta & Haldi',
+      'Kalash Samagri, Kapoor, Dhoop & Hawan Samagri'
+    ],
+    familyArranges: [
+      'Kamal / Gulab ke phool, Kheer ya Safed Mithai prasad',
+      'Fal, Nariyal, Desi Ghee aur Diya',
+      'Chowki, Laal vastra aur bethne ka aasan'
+    ]
+  },
+  'namkaran-sanskar-pandit-hyderabad': {
+    vidhi: [
+      'Sankalp & Ganesh Pujan: Navjat shishu ke uttam swasthya aur dirghayu hetu sankalp.',
+      'Kalash, Navagraha & Ayushya Hawan: Bachche ki raksha aur shubh bhavishya hetu hawan.',
+      'Nakshatra & Naam Vichar: Janm tithi/nakshatra ke anusaar shubh naam ka uchcharan.',
+      'Karna-Naam Sanskar: Pita/Pandit ji dwara bachche ke kaan me shubh naam bolna.',
+      'Aarti, Tilak & Aashirwad: Parivar dwara shishu ko aashirwad aur prasad.'
+    ],
+    panditBrings: [
+      'Kalash, Roli, Moli, Haldi, Kumkum, Supari & Gangajal',
+      'Ayushya Hawan Samagri, Samidha & Kapoor'
+    ],
+    familyArranges: [
+      'Kans/Peetal ki thali (kacche chawal bhar kar naam likhne hetu)',
+      'Taaze Phool, Fal, Mithai prasad aur Desi Ghee',
+      'Chowki, Aasan aur bachche ke naye vastra'
+    ]
+  },
+  'maha-mrityunjaya-jaap-pandit-hyderabad': {
+    vidhi: [
+      'Sankalp: Rog mukti, dirghayu aur raksha kamna ke saath yajman sankalp.',
+      'Ganesh, Kalash & Shivling Pujan: Bhagwan Shiv ka aahwan aur abhishek.',
+      'Maha Mrityunjaya Mantra Jaap: Sankhya ke anusaar nishchit jaap (1,100 / 11,000 / 1.25 lakh).',
+      'Dashansh Hawan (Giloy, Til & Ghee): Aarogya vardhan hetu pavitra aahuti.',
+      'Purnahuti, Aarti & Aashirwad: Roga-nivarana aur parivar ki suraksha kamna.'
+    ],
+    panditBrings: [
+      'Shiv Pujan & Jaap Mala, Bhasma, Roli, Moli & Gangajal',
+      'Hawan Samagri, Samidha, Jau, Til & Kapoor'
+    ],
+    familyArranges: [
+      'Doodh, Dahi, Shahad, Bilva Patra aur Safed Phool',
+      'Desi Cow Ghee (hawan hetu), Fal aur Prasad',
+      'Shivling (yadi uplabdh ho), Chowki aur Aasan'
+    ]
+  },
+  'chandi-hawan-durga-puja-pandit-hyderabad': {
+    vidhi: [
+      'Sankalp, Ganesh & Kalash Sthapana: Shakti upasana hetu shuddh sankalp aur kalash sthapana.',
+      'Navadurga / Devi Aahwan & Shringar: Mata Durga ko chunari, sindoor aur pushpa arpan.',
+      'Durga Saptashati (Chandi Path): Shuddh uchcharan ke saath sampurna paath.',
+      'Chandi Hawan & Purnahuti: Ghee, kamal gatta, kheer/panchmeva aur samidha se aahuti.',
+      'Kanya Pujan (optional), Aarti & Prasad: Maa Jagdamba ki aarti aur aashirwad.'
+    ],
+    panditBrings: [
+      'Durga Saptashati Pustak, Roli, Sindoor, Chandan & Kapoor',
+      'Hawan Samagri, Samidha, Navadhanya & Gangajal'
+    ],
+    familyArranges: [
+      'Laal Chunari, Laal Phool/Mala, Nariyal & Panchmeva',
+      'Desi Cow Ghee, Halwa-Puri / Chana Prasad aur Fal',
+      'Chowki, Laal vastra, Diya aur Aasan'
+    ]
+  },
+  'online-puja': {
+    vidhi: [
+      'Pre-Puja Setup: Video call link (WhatsApp / Zoom / Google Meet) aur ghar ki simple samagri list share ki jaati hai.',
+      'Live Sankalp: Shubh muhurat par Acharya ji aapke naam, gotra aur manokamna ke saath live sankalp karate hain.',
+      'Step-by-Step Pujan & Mantra: Live guide karte hue Kalash sthapana, tilak, pushpa aur mukhya puja karayi jaati hai.',
+      'Aarti & Aashirwad: Kapoor aarti, prasad arpan aur shubh aashirwad ke saath puja sampann hoti hai.'
+    ],
+    panditBrings: [
+      'Live Video Guidance (WhatsApp Video / Zoom / Google Meet)',
+      'Acharya ji dwara shuddh Vedic Sankalp & Mantra Uchcharan',
+      'Booking ke baad simple WhatsApp Samagri Checklist PDF'
+    ],
+    familyArranges: [
+      'Ghar par Kalash (lota), Nariyal, Diya (batti + ghee) aur Agarbatti',
+      'Haldi, Kumkum, Chawal (Akshat), Supari aur Paan ke patte',
+      'Taaze Phool, Fal, Prasad aur Stable Internet wala Phone/Laptop'
+    ]
+  }
+};
+
 export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSettings }) {
   const [service, setService] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -65,6 +303,7 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
   const phone = siteSettings?.primaryPhone || SITE_CONFIG.phoneDisplay;
   const waNum = (siteSettings?.whatsappNumber || SITE_CONFIG.whatsappNumber).replace(/\D/g, '');
   const isOnlinePuja = slug === 'online-puja';
+  const details = SERVICE_DETAILS[slug] || null;
 
   if (loading) {
     return (
@@ -97,19 +336,24 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
       ? service.title
       : `${service.title} in Hyderabad`;
 
-  const vidhiSteps = isOnlinePuja
-    ? [
-        'Puja se pehle video call link (WhatsApp / Zoom / Google Meet) aur ghar par rakhne wali samagri list share ki jaati hai.',
-        'Shubh muhurat par Acharya ji aapke parivar ke naam aur gotra ke saath Sankalp karate hain.',
-        'Step-by-step live mantra uchcharan, Kalash sthapana aur mukhya puja vidhi karayi jaati hai.',
-        'Ant me Aarti, Ashirwad aur prasad vidhi ke saath puja sampann hoti hai.'
-      ]
-    : [
-        'Shubh Muhurat par Acharya ji samagri ke saath aapke ghar pahunchte hain aur puja sthan shuddh karate hain.',
-        'Ganapati Pujan, Kalash Sthapana aur parivar ke gotra ke saath Vedic Sankalp karaya jaata hai.',
-        'Shastra-sammat Sanskrit mantron aur Hindi arth ke saath mukhya puja / katha / abhishek sampann hota hai.',
-        'Navagraha / mukhya Hawan, Purnahuti, Aarti aur prasad vitaran ke saath aashirwad diya jaata hai.'
-      ];
+  const vidhiSteps = details?.vidhi || [
+    'Shubh Muhurat par Acharya ji samagri ke saath aapke ghar pahunchte hain aur puja sthan shuddh karate hain.',
+    'Ganapati Pujan, Kalash Sthapana aur parivar ke gotra ke saath Vedic Sankalp karaya jaata hai.',
+    'Shastra-sammat Sanskrit mantron aur Hindi arth ke saath mukhya puja / katha / abhishek sampann hota hai.',
+    'Mukhya Hawan, Purnahuti, Aarti aur prasad vitaran ke saath aashirwad diya jaata hai.'
+  ];
+
+  const panditSamagri =
+    details?.panditBrings ||
+    (Array.isArray(service.samagriList) && service.samagriList.length > 0
+      ? service.samagriList
+      : ['Kalash, Roli, Moli & Akshat', 'Pure Desi Cow Ghee & Kapur', 'Vedic Hawan Samidha & Herbs']);
+
+  const familySamagri = details?.familyArranges || [
+    'Taaze Phool, Phoolmala aur Aam ke Patte',
+    'Doodh, Dahi, Panchamrit aur Fal-Prasad',
+    'Puja Chowki, Aasan aur Thali / Lota'
+  ];
 
   const defaultFaqs = [
     {
@@ -139,6 +383,7 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
 
   const navigateToService = (e, targetSlug) => {
     e.preventDefault();
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     window.history.pushState(null, '', `/services/${targetSlug}`);
     window.dispatchEvent(new PopStateEvent('popstate'));
   };
@@ -227,7 +472,7 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
           </div>
         </div>
 
-        {/* Full Description & Vidhi Steps */}
+        {/* Authentic Puja-Specific Vidhi Steps */}
         <div className="bg-white rounded-2xl border border-[#C59A4E]/25 p-5 sm:p-7 shadow-sm space-y-4">
           <h2 className="text-xl font-bold text-[#400A15]" style={{ fontFamily: 'var(--font-serif)' }}>
             Vedic Vidhi &amp; Puja Steps
@@ -250,7 +495,7 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
           </ol>
         </div>
 
-        {/* Two-part Samagri List */}
+        {/* Authentic Two-Part Samagri List */}
         <div className="bg-white rounded-2xl border border-[#C59A4E]/25 p-5 sm:p-7 shadow-sm space-y-4">
           <h2 className="text-xl font-bold text-[#400A15]" style={{ fontFamily: 'var(--font-serif)' }}>
             Puja Samagri Breakdown
@@ -260,10 +505,7 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
               <h3 className="text-sm font-bold text-emerald-900">
                 {isOnlinePuja ? 'Acharya Ji Guidance & Mantra' : 'Hum Laate Hain (Pandit Ji)'}
               </h3>
-              {(Array.isArray(service.samagriList) && service.samagriList.length > 0
-                ? service.samagriList
-                : ['Kalash, Roli, Moli & Akshat', 'Pure Desi Cow Ghee & Kapur', 'Vedic Hawan Samidha & Herbs']
-              ).map((item, idx) => (
+              {panditSamagri.map((item, idx) => (
                 <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>{item}</span>
@@ -272,11 +514,7 @@ export default function DynamicServicePage({ slug, onGoHome, onBookNow, siteSett
             </div>
             <div className="p-4 rounded-xl bg-amber-50/50 border border-amber-200/70 space-y-2">
               <h3 className="text-sm font-bold text-amber-900">Aapko Arrange Karna Hai (Ghar Par)</h3>
-              {[
-                'Taaze Phool, Phoolmala aur Aam ke Patte',
-                'Doodh, Dahi, Panchamrit aur Fal-Prasad',
-                'Puja Chowki, Aasan aur Thali / Lota'
-              ].map((item, idx) => (
+              {familySamagri.map((item, idx) => (
                 <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
                   <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
                   <span>{item}</span>

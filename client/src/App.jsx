@@ -218,7 +218,7 @@ export default function App() {
     const ogImage = document.querySelector('meta[property="og:image"]');
 
     if (seoEntry) {
-      if (seoEntry.metaTitle) document.title = seoEntry.metaTitle;
+      if (pageKey !== 'home' && seoEntry.metaTitle) document.title = seoEntry.metaTitle;
       if (metaDesc && seoEntry.metaDescription) metaDesc.setAttribute('content', seoEntry.metaDescription);
       if (canonicalLink && seoEntry.canonicalUrl) canonicalLink.setAttribute('href', seoEntry.canonicalUrl);
       if (ogImage && seoEntry.ogImage) ogImage.setAttribute('content', seoEntry.ogImage);
