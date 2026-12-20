@@ -381,12 +381,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
-      {siteSettings?.announcementEnabled && siteSettings?.announcementText && (
-        <div className="bg-gradient-to-r from-[#800020] via-[#EA580C] to-[#800020] text-white text-center text-xs sm:text-sm font-semibold py-2 px-4">
-          {siteSettings.announcementText}
-        </div>
-      )}
-
       {/* 1. Header with Sacred Mantra Ticker, Crest Logo, Om, Language Switcher, and Call button */}
       <Navbar
         onOpenBooking={() => {
