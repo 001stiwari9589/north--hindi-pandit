@@ -89,9 +89,9 @@ p {
   width: 100%;
 }
 
-/* Page content starts directly under fixed header */
+/* Page content starts directly under sticky header with zero gap */
 main {
-  padding-top: var(--header-total-height, 88px);
+  padding-top: 0;
 }
 
 /* Custom Scrollbar */
@@ -135,9 +135,9 @@ main {
   100% { transform: translateX(-50%); }
 }
 
-/* ---- PERMANENT FIXED MASTER HEADER (Top Bar + Navbar) ---- */
+/* ---- PERMANENT STICKY MASTER HEADER (Top Bar + Navbar) ---- */
 .sticky-header-master {
-  position: fixed;
+  position: sticky;
   top: 0;
   left: 0;
   right: 0;
