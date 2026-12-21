@@ -81,37 +81,16 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
   const [calOpenUpwards, setCalOpenUpwards] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
   const [isMobileView, setIsMobileView] = useState(() => (typeof window !== 'undefined' ? window.innerWidth <= 768 : false));
-  const [isMobileHero, setIsMobileHero] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 768 : false));
-  const [disableHeroVideo, setDisableHeroVideo] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-    return prefersReduced || saveData;
-  });
   const [deviceType, setDeviceType] = useState('desktop'); // 'android' | 'ios' | 'desktop'
   const dropdownRef = useRef(null);
   const calendarRef = useRef(null);
   const lastFocusedPujaRef = useRef(null);
-  const heroVideoRef = useRef(null);
-
-  // Ensure muted autoplay always starts reliably on mobile & desktop DevTools
-  useEffect(() => {
-    const vid = heroVideoRef.current;
-    if (!vid || !isMobileHero || disableHeroVideo) return;
-    vid.muted = true;
-    vid.defaultMuted = true;
-    const playPromise = vid.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {});
-    }
-  }, [isMobileHero, disableHeroVideo]);
 
   // Detect Device Type: iPhone vs Android vs Desktop
   useEffect(() => {
     const detectDevice = () => {
       if (typeof window === 'undefined') return;
       setIsMobileView(window.innerWidth <= 768);
-      setIsMobileHero(window.innerWidth < 768);
       const ua = navigator.userAgent || '';
       if (/android/i.test(ua)) {
         setDeviceType('android');
@@ -125,26 +104,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
     };
     detectDevice();
     window.addEventListener('resize', detectDevice);
-    const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-    const handleMotionChange = () => {
-      const prefersReduced = Boolean(mq && mq.matches);
-      const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-      setDisableHeroVideo(prefersReduced || saveData);
-    };
-    handleMotionChange();
-    if (mq && mq.addEventListener) {
-      mq.addEventListener('change', handleMotionChange);
-    } else if (mq && mq.addListener) {
-      mq.addListener(handleMotionChange);
-    }
-    return () => {
-      window.removeEventListener('resize', detectDevice);
-      if (mq && mq.removeEventListener) {
-        mq.removeEventListener('change', handleMotionChange);
-      } else if (mq && mq.removeListener) {
-        mq.removeListener(handleMotionChange);
-      }
-    };
+    return () => window.removeEventListener('resize', detectDevice);
   }, []);
 
   // Auto-placement check: dynamically flip between opening downwards vs upwards
@@ -567,659 +527,568 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
     setSubmitted(false);
   };
 
-  const heroFormElement = (
-    <div id="heroBookingForm" className={`hero-form-wrap ${(dropdownOpen || calendarOpen) ? 'dropdown-active' : ''}`} style={{ zIndex: (dropdownOpen || calendarOpen) ? 2500 : undefined }}>
-      <div className={`form-card ${(dropdownOpen || calendarOpen) ? 'dropdown-active' : ''}`} style={{ zIndex: (dropdownOpen || calendarOpen) ? 2501 : undefined }}>
-        <div className="form-header">
-          <div className="form-om">ॐ</div>
-          <div className="form-title">{t.formTitle}</div>
-          <div className="form-sub">{t.formSubtitle}</div>
+  return (
+    <section id="hero">
+      {/* Background Canvas: Strictly bounds rotating mandala, rays & sparks */}
+      <div className="hero-bg-canvas">
+        {/* Bespoke Dual-Ring Sacred Mandala Yantra SVG with Subtle Surya Chakra */}
+        <svg className="mandala-bg" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(400,400)">
+            {/* 1. Outer Large Mandala Geometry */}
+            <circle r="380" stroke="#D97706" strokeWidth="1" fill="none" opacity="0.22" />
+            <circle r="330" stroke="#D97706" strokeWidth="0.5" strokeDasharray="6 4" fill="none" opacity="0.18" />
+            <circle r="270" stroke="#D97706" strokeWidth="1" fill="none" opacity="0.22" />
+            <circle r="210" stroke="#D97706" strokeWidth="0.5" fill="none" opacity="0.18" />
+
+            {/* 16 Sacred Lotus Petals */}
+            <g id="mandala-petals">
+              {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180, 202.5, 225, 247.5, 270, 292.5, 315, 337.5].map((angle) => (
+                <ellipse
+                  key={angle}
+                  cx="0"
+                  cy="-300"
+                  rx="18"
+                  ry="55"
+                  fill="#D97706"
+                  opacity="0.14"
+                  transform={`rotate(${angle})`}
+                />
+              ))}
+            </g>
+
+            {/* Ashtakon (Sacred Octagram Interlocking Squares) */}
+            <rect x="-180" y="-180" width="360" height="360" stroke="#D97706" strokeWidth="0.75" fill="none" opacity="0.22" />
+            <rect x="-180" y="-180" width="360" height="360" stroke="#D97706" strokeWidth="0.75" fill="none" opacity="0.22" transform="rotate(45)" />
+
+            {/* 2. Rotating Surya Chakra Around Om (Soft, Light & Subtle Watermark) */}
+            <g className="hero-rotating-surya-chakra">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0"
+                to="360"
+                dur="50s"
+                repeatCount="indefinite"
+              />
+              {/* 24 Radiating Sun Rays (Soft Warm Gold with Light Opacity) */}
+              {[0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345].map((deg, i) => {
+                const isMajor = i % 2 === 0;
+                return isMajor ? (
+                  <path
+                    key={`hero-ray-${deg}`}
+                    d="M -5 -62 Q -1.5 -78 0 -92 Q 1.5 -78 5 -62 Z"
+                    fill="#D97706"
+                    opacity="0.18"
+                    transform={`rotate(${deg})`}
+                  />
+                ) : (
+                  <path
+                    key={`hero-ray-${deg}`}
+                    d="M -3 -62 L 0 -80 L 3 -62 Z"
+                    fill="#D97706"
+                    opacity="0.12"
+                    transform={`rotate(${deg})`}
+                  />
+                );
+              })}
+
+              {/* Connecting Outer Ring & 24 Golden Solar Beads (Very Light) */}
+              <circle cx="0" cy="0" r="62" fill="none" stroke="#D97706" strokeWidth="1.2" strokeOpacity="0.22" />
+              <circle cx="0" cy="0" r="64.5" fill="none" stroke="#D97706" strokeWidth="0.6" strokeDasharray="2 3" strokeOpacity="0.18" />
+              {[0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345].map((deg) => (
+                <circle
+                  key={`hero-bead-${deg}`}
+                  cx="0"
+                  cy="-62"
+                  r="1.8"
+                  fill="#D97706"
+                  opacity="0.18"
+                  transform={`rotate(${deg})`}
+                />
+              ))}
+            </g>
+
+            {/* 3. Static Central Divine Om Crest (Very Light Warm Golden Aura - No Dark Navy) */}
+            <g className="hero-static-om-crest">
+              <circle r="48" fill="#FEF3C7" fillOpacity="0.22" stroke="#D97706" strokeWidth="1" strokeOpacity="0.24" />
+              <circle r="42" fill="none" stroke="#D97706" strokeWidth="0.6" strokeDasharray="2 3" strokeOpacity="0.18" />
+              <text
+                textAnchor="middle"
+                dominantBaseline="central"
+                y="2"
+                fontSize="38"
+                fill="#92400E"
+                fillOpacity="0.32"
+                fontWeight="bold"
+                fontFamily="'Cormorant Garamond', Georgia, serif"
+                style={{ userSelect: 'none' }}
+              >
+                ॐ
+              </text>
+            </g>
+          </g>
+        </svg>
+
+        {/* Rotating Conic Gold Rays */}
+        <div className="rays"></div>
+
+        {/* Floating Golden Sparks */}
+        <div className="particles">
+          {[...Array(30)].map((_, i) => (
+            <div
+              key={i}
+              className="particle"
+              style={{
+                left: `${(i * 3.33 + 1.5) % 100}%`,
+                bottom: `${(i * 4) % 45}%`,
+                '--dur': `${6 + (i % 6)}s`,
+                '--delay': `${(i * 0.35) % 4.5}s`,
+                '--drift': `${((i % 5) - 2) * 22}px`,
+                width: `${2 + (i % 3)}px`,
+                height: `${2 + (i % 3)}px`,
+                opacity: 0.35 + (i % 4) * 0.18
+              }}
+            />
+          ))}
         </div>
 
-        {submitted ? (
-          <div style={{ textAlign: 'center', padding: '24px 12px', color: '#FAF7F2' }}>
-            <div style={{ fontSize: '42px', marginBottom: '8px' }}>🙏</div>
-            <div
-              style={{
-                fontSize: '11px',
-                color: '#E8C37D',
-                fontWeight: 700,
-                letterSpacing: '1.5px',
-                textTransform: 'uppercase',
-                marginBottom: '6px'
-              }}
-            >
-              ॐ DIVINE AUSPICIOUS BLESSINGS
-            </div>
-            <h3
-              style={{
-                fontFamily: 'var(--font-serif)',
-                fontSize: '21px',
-                color: '#FFFFFF',
-                marginBottom: '8px',
-                fontWeight: 700
-              }}
-            >
-              {t.successHarHar || 'Request Successfully Received!'}
-            </h3>
-            <p
-              style={{
-                fontSize: '13.5px',
-                color: 'rgba(250, 247, 242, 0.82)',
-                marginBottom: '16px',
-                lineHeight: '1.5',
-                maxWidth: '340px',
-                margin: '0 auto 16px'
-              }}
-            >
-              {t.successSub || 'Our senior Acharya team will contact you within 5 minutes.'}
-            </p>
+        {/* Floating Sacred Emblems */}
+        <div className="float-obj" style={{ top: '16%', left: '4%', fontSize: '46px', '--bob': '4.5s' }}>🪔</div>
+        <div className="float-obj" style={{ top: '68%', left: '3%', fontSize: '32px', '--bob': '5.5s', animationDelay: '1.2s' }}>🌸</div>
+        <div className="float-obj" style={{ top: '15%', right: '6%', fontSize: '40px', '--bob': '5s', animationDelay: '0.6s', opacity: 0.28 }}>🔔</div>
+        <div className="float-obj" style={{ top: '74%', right: '4%', fontSize: '36px', '--bob': '4.2s', animationDelay: '1.8s' }}>🪷</div>
+      </div>
 
-            {/* Clean WhatsApp Chat Action with Pre-filled Devotee Details (No Booking ID clutter) */}
+      {/* Centralized Responsive Container */}
+      <div className="hero-container">
+        {/* Left Column: Hero Content */}
+        <div className="hero-content">
+          <div className="hero-badge">
+            <div className="badge-dot"></div>
+            <span>{t.heroBadge}</span>
+          </div>
+
+          <h1 className="hero-h1">
+            {t.heroH1Prefix}
+            <span className="accent">{t.heroH1Accent}</span>
+            {t.heroH1Suffix}
+          </h1>
+
+          <p className="hero-sub">
+            {t.heroSub}
+          </p>
+
+          {/* 2 Neat Trust Rows */}
+          <div className="hero-trust-rows">
+            <div className="trust-row">
+              <span>{t.trustRating}</span>
+              <span>{t.trustFamilies}</span>
+              <span>{t.trustExp}</span>
+            </div>
+            <div className="trust-row">
+              <span>{t.trustPandits}</span>
+              <span>{t.trustSamagri}</span>
+            </div>
+          </div>
+
+          {/* Hero Action CTA Buttons (matching reference screenshot) */}
+          <div className="hero-action-btns">
             <a
-              href={`https://wa.me/919183089880?text=${encodeURIComponent(
-                `*Namaste! New Puja Booking Request*\n\n` +
-                `*Devotee Name:* ${formData.name.trim()}\n` +
-                `*Phone:* ${formData.phone.trim()}\n` +
-                `*Puja Type:* ${formData.puja_type || 'Satyanarayan Puja'}\n\n` +
-                `Please confirm Pandit Ji's availability and auspicious Shubh Muhurat. Thank you!`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-form-consult"
-              style={{
-                textDecoration: 'none',
-                background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
-                boxShadow: '0 4px 14px rgba(37,211,102,0.4)',
-                color: 'white',
-                height: '44px',
-                fontSize: '13.5px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: '10px',
-                fontWeight: 600,
-                marginTop: '0'
+              href="#heroBookingForm"
+              onClick={(e) => {
+                e.preventDefault();
+                const el = document.getElementById('heroBookingForm');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
+              className="btn-hero-book-mobile btn-shine"
+              id="heroBookMobileBtn"
             >
-              💬 {t.successWaBtn || 'Chat on WhatsApp'}
+              <span>🪔 {t.btnBookPuja || 'Book Your Puja'}</span>
             </a>
 
-            <button
-              type="button"
-              onClick={resetForm}
-              style={{
-                marginTop: '14px',
-                background: 'transparent',
-                border: 'none',
-                color: 'rgba(250, 247, 242, 0.7)',
-                fontSize: '12px',
-                cursor: 'pointer',
-                textDecoration: 'underline',
-                display: 'block',
-                width: '100%',
-                fontWeight: 500
-              }}
-            >
-              ← {t.successNewBooking || 'Submit another inquiry'}
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} noValidate autoComplete="off">
-            {/* Invisible Honeypot Security Field (Catches spambots) */}
-            <input
-              type="text"
-              name="brij_hp_check"
-              value={formData.hp_trap || ''}
-              onChange={(e) => setFormData((prev) => ({ ...prev, hp_trap: e.target.value }))}
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              style={{ display: 'none', position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }}
-            />
+            <a href="tel:+919183089880" className="btn-hero-call btn-call-ring" id="heroCallBtn">
+              <span className="call-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                </svg>
+              </span>
+              <span className="desktop-call-label">{t.btnHeroCall}</span>
+              <span className="mobile-call-label">Call +91 91830 89880</span>
+            </a>
 
-            {/* Field 1: YOUR NAME */}
-            <div className={`form-group ${errors.name && touched.name ? 'has-error' : ''}`}>
-              <label>{t.labelName}</label>
+            <a
+              href="https://wa.me/919183089880?text=Namaste!%20I%20want%20to%20book%20a%20North%20Indian%20Hindi%20Pandit%20for%20Puja."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-hero-wa btn-wa-pulse"
+              id="heroWaBtn"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.07c-.24.68-1.2 1.25-1.66 1.33-.42.08-.96.11-2.8-.62-2.35-.93-3.86-3.32-3.98-3.48-.11-.15-.96-1.28-.96-2.45 0-1.16.61-1.74.83-1.97.21-.24.47-.3.62-.3.16 0 .31 0 .45.01.14.01.34-.05.53.41.2.48.68 1.66.74 1.78.06.12.1.26.02.42-.08.16-.12.26-.24.4-.12.14-.25.32-.36.43-.12.12-.24.25-.1.49.14.24.63 1.04 1.35 1.68.93.83 1.71 1.09 1.95 1.21.24.12.38.1.52-.06.14-.17.61-.71.77-.96.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.11.06.63-.18 1.31z" />
+              </svg>
+              <span>{t.btnHeroWa}</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Right Column: Clean & Stylish Luxury Glass Consultation Form */}
+        <div id="heroBookingForm" className={`hero-form-wrap ${(dropdownOpen || calendarOpen) ? 'dropdown-active' : ''}`} style={{ zIndex: (dropdownOpen || calendarOpen) ? 2500 : undefined }}>
+        <div className={`form-card ${(dropdownOpen || calendarOpen) ? 'dropdown-active' : ''}`} style={{ zIndex: (dropdownOpen || calendarOpen) ? 2501 : undefined }}>
+          <div className="form-header">
+            <div className="form-om">ॐ</div>
+            <div className="form-title">{t.formTitle}</div>
+            <div className="form-sub">{t.formSubtitle}</div>
+          </div>
+
+          {submitted ? (
+            <div style={{ textAlign: 'center', padding: '24px 12px', color: '#FAF7F2' }}>
+              <div style={{ fontSize: '42px', marginBottom: '8px' }}>🙏</div>
+              <div
+                style={{
+                  fontSize: '11px',
+                  color: '#E8C37D',
+                  fontWeight: 700,
+                  letterSpacing: '1.5px',
+                  textTransform: 'uppercase',
+                  marginBottom: '6px'
+                }}
+              >
+                ॐ DIVINE AUSPICIOUS BLESSINGS
+              </div>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: '21px',
+                  color: '#FFFFFF',
+                  marginBottom: '8px',
+                  fontWeight: 700
+                }}
+              >
+                {t.successHarHar || 'Request Successfully Received!'}
+              </h3>
+              <p
+                style={{
+                  fontSize: '13.5px',
+                  color: 'rgba(250, 247, 242, 0.82)',
+                  marginBottom: '16px',
+                  lineHeight: '1.5',
+                  maxWidth: '340px',
+                  margin: '0 auto 16px'
+                }}
+              >
+                {t.successSub || 'Our senior Acharya team will contact you within 5 minutes.'}
+              </p>
+
+              {/* Clean WhatsApp Chat Action with Pre-filled Devotee Details (No Booking ID clutter) */}
+              <a
+                href={`https://wa.me/919183089880?text=${encodeURIComponent(
+                  `*Namaste! New Puja Booking Request*\n\n` +
+                  `*Devotee Name:* ${formData.name.trim()}\n` +
+                  `*Phone:* ${formData.phone.trim()}\n` +
+                  `*Puja Type:* ${formData.puja_type || 'Satyanarayan Puja'}\n\n` +
+                  `Please confirm Pandit Ji's availability and auspicious Shubh Muhurat. Thank you!`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-form-consult"
+                style={{
+                  textDecoration: 'none',
+                  background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+                  boxShadow: '0 4px 14px rgba(37,211,102,0.4)',
+                  color: 'white',
+                  height: '44px',
+                  fontSize: '13.5px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: '10px',
+                  fontWeight: 600,
+                  marginTop: '0'
+                }}
+              >
+                💬 {t.successWaBtn || 'Chat on WhatsApp'}
+              </a>
+
+              <button
+                type="button"
+                onClick={resetForm}
+                style={{
+                  marginTop: '14px',
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'rgba(250, 247, 242, 0.7)',
+                  fontSize: '12px',
+                  cursor: 'pointer',
+                  textDecoration: 'underline',
+                  display: 'block',
+                  width: '100%',
+                  fontWeight: 500
+                }}
+              >
+                ← {t.successNewBooking || 'Submit another inquiry'}
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} noValidate autoComplete="off">
+              {/* Invisible Honeypot Security Field (Catches spambots) */}
               <input
                 type="text"
-                placeholder={t.placeholderName || "Enter your full name"}
-                value={formData.name}
-                onChange={handleNameChange}
-                onBlur={() => handleBlur('name')}
-                maxLength={50}
+                name="brij_hp_check"
+                value={formData.hp_trap || ''}
+                onChange={(e) => setFormData((prev) => ({ ...prev, hp_trap: e.target.value }))}
+                tabIndex={-1}
                 autoComplete="off"
-                spellCheck="false"
+                aria-hidden="true"
+                style={{ display: 'none', position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }}
               />
-              {errors.name && touched.name && (
-                <div className="form-error-msg">
-                  <AlertCircle size={12} />
-                  <span>{errors.name}</span>
-                </div>
-              )}
-            </div>
 
-            {/* Field 2: PHONE NUMBER */}
-            <div className={`form-group ${errors.phone && touched.phone ? 'has-error' : ''}`}>
-              <label>{t.labelPhone}</label>
-              <input
-                type="tel"
-                placeholder="Enter your number"
-                value={formData.phone}
-                onChange={handlePhoneChange}
-                onBlur={() => handleBlur('phone')}
-                maxLength={10}
-                autoComplete="off"
-              />
-              {errors.phone && touched.phone && (
-                <div className="form-error-msg">
-                  <AlertCircle size={12} />
-                  <span>{errors.phone}</span>
-                </div>
-              )}
-            </div>
-
-            {/* Field 3: YOUR LOCATION / CITY (Desktop / Laptop only) */}
-            {!isMobileView && (
-              <div className={`form-group ${errors.location && touched.location ? 'has-error' : ''}`}>
-                <label>{t.labelLocation}</label>
+              {/* Field 1: YOUR NAME */}
+              <div className={`form-group ${errors.name && touched.name ? 'has-error' : ''}`}>
+                <label>{t.labelName}</label>
                 <input
                   type="text"
-                  placeholder={t.placeholderLocation || "Enter your location"}
-                  value={formData.location}
-                  onChange={handleLocationChange}
-                  onBlur={() => handleBlur('location')}
-                  maxLength={80}
+                  placeholder={t.placeholderName || "Enter your full name"}
+                  value={formData.name}
+                  onChange={handleNameChange}
+                  onBlur={() => handleBlur('name')}
+                  maxLength={50}
                   autoComplete="off"
                   spellCheck="false"
                 />
-                {errors.location && touched.location && (
+                {errors.name && touched.name && (
                   <div className="form-error-msg">
                     <AlertCircle size={12} />
-                    <span>{errors.location}</span>
+                    <span>{errors.name}</span>
                   </div>
                 )}
               </div>
-            )}
 
-            {/* Field 4: TYPE OF PUJA - iPhone Popover Modal & Responsive Dropdown */}
-            <div className={`form-group puja-form-group ${errors.puja_type && touched.puja_type ? 'has-error' : ''}`} ref={dropdownRef}>
-              <label>{t.labelPuja}</label>
-
-              <div className="puja-select-container" style={{ position: 'relative' }}>
-                {deviceType === 'ios' ? (
-                  <>
-                    {/* Visual Trigger (Exact same Royal Maroon & Temple Gold look) */}
-                    <div className="custom-select-trigger" aria-hidden="true">
-                      <span className={`selected-puja-label ${!formData.puja_type ? 'is-placeholder' : ''}`}>
-                        {formData.puja_type || t.selectPujaPlaceholder || 'Choose a Vedic Puja...'}
-                      </span>
-                      <ChevronDown size={18} className="dropdown-chevron" />
-                    </div>
-
-                    {/* Native iOS System <select> (Opens Apple's default picker for iOS 13/14/15/16/18+) */}
-                    <select
-                      aria-label={t.labelPuja || 'Select Puja / Ceremony'}
-                      value={formData.puja_type}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setFormData((prev) => ({ ...prev, puja_type: val }));
-                        setErrors((prev) => ({ ...prev, puja_type: val ? '' : prev.puja_type }));
-                        setTouched((prev) => ({ ...prev, puja_type: true }));
-                      }}
-                      onBlur={() => handleBlur('puja_type')}
-                      style={{
-                        position: 'absolute',
-                        inset: 0,
-                        width: '100%',
-                        height: '100%',
-                        opacity: 0,
-                        fontSize: '16px',
-                        cursor: 'pointer',
-                        zIndex: 5,
-                        WebkitAppearance: 'menulist'
-                      }}
-                    >
-                      <option value="">{t.selectPujaPlaceholder || 'Choose a Vedic Puja...'}</option>
-                      {pujaOptionsList.map((puja) => (
-                        <option key={puja} value={puja}>
-                          {puja}
-                        </option>
-                      ))}
-                    </select>
-                  </>
-                ) : (
-                  <>
-                    {/* Visible Select Trigger (Royal Maroon & Temple Gold) */}
-                    <div
-                      className={`custom-select-trigger ${dropdownOpen ? 'is-open' : ''}`}
-                      onClick={toggleDropdown}
-                      role="button"
-                      aria-expanded={dropdownOpen}
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          toggleDropdown();
-                        }
-                      }}
-                    >
-                      <span className={`selected-puja-label ${!formData.puja_type ? 'is-placeholder' : ''}`}>
-                        {formData.puja_type || t.selectPujaPlaceholder || 'Choose a Vedic Puja...'}
-                      </span>
-                      <ChevronDown
-                        size={18}
-                        className={`dropdown-chevron ${dropdownOpen ? 'chevron-up' : ''}`}
-                      />
-                    </div>
-
-                    {/* Dropdown Modal (Android & Desktop unchanged) */}
-                    {dropdownOpen && (
-                      <div className="ios-modal-wrapper">
-                        <div
-                          className="ios-modal-backdrop"
-                          onClick={() => setDropdownOpen(false)}
-                          aria-label="Close"
-                        />
-
-                        <div
-                          className={`ios-modal-card ${deviceType === 'android' ? 'android-dialog-card' : ''} ${openUpwards ? 'open-upwards' : ''}`}
-                          role="dialog"
-                          aria-modal="true"
-                        >
-                          <div className={`ios-modal-header ${deviceType === 'android' ? 'android-dialog-header' : ''}`}>
-                            <span>{deviceType === 'android' ? 'Choose a Vedic Puja...' : (t.labelPuja || 'Select Puja / Ceremony')}</span>
-                            <button
-                              type="button"
-                              className="ios-modal-close-btn"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setDropdownOpen(false);
-                              }}
-                              aria-label="Close"
-                              title="Close"
-                            >
-                              <X size={deviceType === 'android' ? 18 : 16} strokeWidth={2.4} />
-                            </button>
-                          </div>
-
-                          <div className={`ios-modal-list ${deviceType === 'android' ? 'android-dialog-list' : ''}`}>
-                            {pujaOptionsList.map((puja) => {
-                              const isSelected = formData.puja_type === puja;
-                              return (
-                                <div
-                                  key={puja}
-                                  className={`ios-modal-item ${deviceType === 'android' ? 'android-dialog-item' : ''} ${isSelected ? 'is-selected' : ''}`}
-                                  onClick={() => {
-                                    setFormData((prev) => ({ ...prev, puja_type: puja }));
-                                    setErrors((prev) => ({ ...prev, puja_type: '' }));
-                                    setTouched((prev) => ({ ...prev, puja_type: true }));
-                                    setDropdownOpen(false);
-                                  }}
-                                >
-                                  {deviceType === 'android' ? (
-                                    <>
-                                      <span className="android-item-text">{puja}</span>
-                                      <span className={`android-radio-circle ${isSelected ? 'is-checked' : ''}`}>
-                                        {isSelected && <span className="android-radio-dot" />}
-                                      </span>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <span className="ios-modal-text">{puja}</span>
-                                      {isSelected && (
-                                        <span className="ios-modal-check">
-                                          <Check size={18} strokeWidth={2.5} color="#E8C37D" />
-                                        </span>
-                                      )}
-                                    </>
-                                  )}
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </>
+              {/* Field 2: PHONE NUMBER */}
+              <div className={`form-group ${errors.phone && touched.phone ? 'has-error' : ''}`}>
+                <label>{t.labelPhone}</label>
+                <input
+                  type="tel"
+                  placeholder="Enter your number"
+                  value={formData.phone}
+                  onChange={handlePhoneChange}
+                  onBlur={() => handleBlur('phone')}
+                  maxLength={10}
+                  autoComplete="off"
+                />
+                {errors.phone && touched.phone && (
+                  <div className="form-error-msg">
+                    <AlertCircle size={12} />
+                    <span>{errors.phone}</span>
+                  </div>
                 )}
               </div>
 
-              {errors.puja_type && touched.puja_type && (
-                <div className="form-error-msg">
-                  <AlertCircle size={12} />
-                  <span>{errors.puja_type}</span>
+              {/* Field 3: YOUR LOCATION / CITY (Desktop / Laptop only) */}
+              {!isMobileView && (
+                <div className={`form-group ${errors.location && touched.location ? 'has-error' : ''}`}>
+                  <label>{t.labelLocation}</label>
+                  <input
+                    type="text"
+                    placeholder={t.placeholderLocation || "Enter your location"}
+                    value={formData.location}
+                    onChange={handleLocationChange}
+                    onBlur={() => handleBlur('location')}
+                    maxLength={80}
+                    autoComplete="off"
+                    spellCheck="false"
+                  />
+                  {errors.location && touched.location && (
+                    <div className="form-error-msg">
+                      <AlertCircle size={12} />
+                      <span>{errors.location}</span>
+                    </div>
+                  )}
                 </div>
               )}
-            </div>
 
-            {/* Submit Button */}
-            <button type="submit" className="btn-form-consult" disabled={loading}>
-              {loading ? (
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                  <span
-                    style={{
-                      display: 'inline-block',
-                      width: '16px',
-                      height: '16px',
-                      border: '2.5px solid rgba(255,255,255,0.3)',
-                      borderTopColor: 'white',
-                      borderRadius: '50%',
-                      animation: 'spin 0.8s linear infinite'
-                    }}
-                  />
-                  {t.btnSubmitting || 'Booking Pandit Ji...'}
-                </span>
-              ) : (
-                <span>🔥 {t.btnBookNow || 'Book Now'}</span>
-              )}
-            </button>
-          </form>
-        )}
+              {/* Field 4: TYPE OF PUJA - iPhone Popover Modal & Responsive Dropdown */}
+              <div className={`form-group puja-form-group ${errors.puja_type && touched.puja_type ? 'has-error' : ''}`} ref={dropdownRef}>
+                <label>{t.labelPuja}</label>
 
-        <div className="form-trust-row">
-          <span>🔒 100% Private</span>
-          <span>⚡ Instant Callback</span>
-          <span>✅ No Obligation</span>
+                <div className="puja-select-container" style={{ position: 'relative' }}>
+                  {deviceType === 'ios' ? (
+                    <>
+                      {/* Visual Trigger (Exact same Royal Maroon & Temple Gold look) */}
+                      <div className="custom-select-trigger" aria-hidden="true">
+                        <span className={`selected-puja-label ${!formData.puja_type ? 'is-placeholder' : ''}`}>
+                          {formData.puja_type || t.selectPujaPlaceholder || 'Choose a Vedic Puja...'}
+                        </span>
+                        <ChevronDown size={18} className="dropdown-chevron" />
+                      </div>
+
+                      {/* Native iOS System <select> (Opens Apple's default picker for iOS 13/14/15/16/18+) */}
+                      <select
+                        aria-label={t.labelPuja || 'Select Puja / Ceremony'}
+                        value={formData.puja_type}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setFormData((prev) => ({ ...prev, puja_type: val }));
+                          setErrors((prev) => ({ ...prev, puja_type: val ? '' : prev.puja_type }));
+                          setTouched((prev) => ({ ...prev, puja_type: true }));
+                        }}
+                        onBlur={() => handleBlur('puja_type')}
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          width: '100%',
+                          height: '100%',
+                          opacity: 0,
+                          fontSize: '16px',
+                          cursor: 'pointer',
+                          zIndex: 5,
+                          WebkitAppearance: 'menulist'
+                        }}
+                      >
+                        <option value="">{t.selectPujaPlaceholder || 'Choose a Vedic Puja...'}</option>
+                        {pujaOptionsList.map((puja) => (
+                          <option key={puja} value={puja}>
+                            {puja}
+                          </option>
+                        ))}
+                      </select>
+                    </>
+                  ) : (
+                    <>
+                      {/* Visible Select Trigger (Royal Maroon & Temple Gold) */}
+                      <div
+                        className={`custom-select-trigger ${dropdownOpen ? 'is-open' : ''}`}
+                        onClick={toggleDropdown}
+                        role="button"
+                        aria-expanded={dropdownOpen}
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            toggleDropdown();
+                          }
+                        }}
+                      >
+                        <span className={`selected-puja-label ${!formData.puja_type ? 'is-placeholder' : ''}`}>
+                          {formData.puja_type || t.selectPujaPlaceholder || 'Choose a Vedic Puja...'}
+                        </span>
+                        <ChevronDown
+                          size={18}
+                          className={`dropdown-chevron ${dropdownOpen ? 'chevron-up' : ''}`}
+                        />
+                      </div>
+
+                      {/* Dropdown Modal (Android & Desktop unchanged) */}
+                      {dropdownOpen && (
+                        <div className="ios-modal-wrapper">
+                          <div
+                            className="ios-modal-backdrop"
+                            onClick={() => setDropdownOpen(false)}
+                            aria-label="Close"
+                          />
+
+                          <div
+                            className={`ios-modal-card ${deviceType === 'android' ? 'android-dialog-card' : ''} ${openUpwards ? 'open-upwards' : ''}`}
+                            role="dialog"
+                            aria-modal="true"
+                          >
+                            <div className={`ios-modal-header ${deviceType === 'android' ? 'android-dialog-header' : ''}`}>
+                              <span>{deviceType === 'android' ? 'Choose a Vedic Puja...' : (t.labelPuja || 'Select Puja / Ceremony')}</span>
+                              <button
+                                type="button"
+                                className="ios-modal-close-btn"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setDropdownOpen(false);
+                                }}
+                                aria-label="Close"
+                                title="Close"
+                              >
+                                <X size={deviceType === 'android' ? 18 : 16} strokeWidth={2.4} />
+                              </button>
+                            </div>
+
+                            <div className={`ios-modal-list ${deviceType === 'android' ? 'android-dialog-list' : ''}`}>
+                              {pujaOptionsList.map((puja) => {
+                                const isSelected = formData.puja_type === puja;
+                                return (
+                                  <div
+                                    key={puja}
+                                    className={`ios-modal-item ${deviceType === 'android' ? 'android-dialog-item' : ''} ${isSelected ? 'is-selected' : ''}`}
+                                    onClick={() => {
+                                      setFormData((prev) => ({ ...prev, puja_type: puja }));
+                                      setErrors((prev) => ({ ...prev, puja_type: '' }));
+                                      setTouched((prev) => ({ ...prev, puja_type: true }));
+                                      setDropdownOpen(false);
+                                    }}
+                                  >
+                                    {deviceType === 'android' ? (
+                                      <>
+                                        <span className="android-item-text">{puja}</span>
+                                        <span className={`android-radio-circle ${isSelected ? 'is-checked' : ''}`}>
+                                          {isSelected && <span className="android-radio-dot" />}
+                                        </span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <span className="ios-modal-text">{puja}</span>
+                                        {isSelected && (
+                                          <span className="ios-modal-check">
+                                            <Check size={18} strokeWidth={2.5} color="#E8C37D" />
+                                          </span>
+                                        )}
+                                      </>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+
+                {errors.puja_type && touched.puja_type && (
+                  <div className="form-error-msg">
+                    <AlertCircle size={12} />
+                    <span>{errors.puja_type}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Submit Button */}
+              <button type="submit" className="btn-form-consult" disabled={loading}>
+                {loading ? (
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        width: '16px',
+                        height: '16px',
+                        border: '2.5px solid rgba(255,255,255,0.3)',
+                        borderTopColor: 'white',
+                        borderRadius: '50%',
+                        animation: 'spin 0.8s linear infinite'
+                      }}
+                    />
+                    {t.btnSubmitting || 'Booking Pandit Ji...'}
+                  </span>
+                ) : (
+                  <span>🔥 {t.btnBookNow || 'Book Now'}</span>
+                )}
+              </button>
+            </form>
+          )}
+
+          <div className="form-trust-row">
+            <span>🔒 100% Private</span>
+            <span>⚡ Instant Callback</span>
+            <span>✅ No Obligation</span>
+          </div>
         </div>
       </div>
     </div>
-  );
-
-  const heroActionButtonsElement = (
-    <div className="hero-action-btns">
-      <a
-        href="#heroBookingForm"
-        onClick={(e) => {
-          e.preventDefault();
-          const el = document.getElementById('heroBookingForm');
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }}
-        className="btn-hero-book-mobile btn-shine"
-        id="heroBookMobileBtn"
-      >
-        <span>🪔 {t.btnBookPuja || 'Book Your Puja'}</span>
-      </a>
-
-      <a href="tel:+919183089880" className="btn-hero-call btn-call-ring" id="heroCallBtn">
-        <span className="call-icon">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-          </svg>
-        </span>
-        <span className="desktop-call-label">{t.btnHeroCall}</span>
-        <span className="mobile-call-label">Call +91 91830 89880</span>
-      </a>
-
-      <a
-        href="https://wa.me/919183089880?text=Namaste!%20I%20want%20to%20book%20a%20North%20Indian%20Hindi%20Pandit%20for%20Puja."
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn-hero-wa btn-wa-pulse"
-        id="heroWaBtn"
-      >
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.07c-.24.68-1.2 1.25-1.66 1.33-.42.08-.96.11-2.8-.62-2.35-.93-3.86-3.32-3.98-3.48-.11-.15-.96-1.28-.96-2.45 0-1.16.61-1.74.83-1.97.21-.24.47-.3.62-.3.16 0 .31 0 .45.01.14.01.34-.05.53.41.2.48.68 1.66.74 1.78.06.12.1.26.02.42-.08.16-.12.26-.24.4-.12.14-.25.32-.36.43-.12.12-.24.25-.1.49.14.24.63 1.04 1.35 1.68.93.83 1.71 1.09 1.95 1.21.24.12.38.1.52-.06.14-.17.61-.71.77-.96.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.11.06.63-.18 1.31z" />
-        </svg>
-        <span>{t.btnHeroWa}</span>
-      </a>
-    </div>
-  );
-
-  return (
-    <section id="hero" className={isMobileHero ? 'hero-mobile-split' : undefined}>
-      {isMobileHero ? (
-        <>
-          {/* MOBILE BAND 1: Independent Hero Section with HD Puja Video Background */}
-          <div className="hero-mobile-video-band">
-            <div className="hero-mobile-video-wrap" aria-hidden="true">
-              {disableHeroVideo ? (
-                <img
-                  src="/videos/hero-puja-poster.jpg"
-                  alt=""
-                  className="hero-mobile-video"
-                />
-              ) : (
-                <video
-                  ref={heroVideoRef}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  poster="/videos/hero-puja-poster.jpg"
-                  className="hero-mobile-video"
-                >
-                  <source src="/videos/hero-puja.mp4" type="video/mp4" />
-                  <source src="/videos/hero-puja.webm" type="video/webm" />
-                </video>
-              )}
-              <div className="hero-mobile-video-overlay" />
-            </div>
-
-            <div className="hero-mobile-band-inner">
-              <div className="hero-badge">
-                <div className="badge-dot"></div>
-                <span>{t.heroBadge}</span>
-              </div>
-
-              <h1 className="hero-h1">
-                {t.heroH1Prefix}
-                <span className="accent">{t.heroH1Accent}</span>
-                {t.heroH1Suffix}
-              </h1>
-
-              <p className="hero-sub">
-                {t.heroSub}
-              </p>
-
-              {heroActionButtonsElement}
-            </div>
-
-            {/* Clean curved transition into the cream/yellow form section */}
-            <svg
-              className="hero-mobile-wave"
-              viewBox="0 0 1440 48"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M0,22 C360,52 1080,0 1440,28 L1440,48 L0,48 Z"
-                fill="#FAF7F0"
-              />
-            </svg>
-          </div>
-
-          {/* MOBILE BAND 2: Separate Cream/Yellow Consultation Form Section (No Video) */}
-          <div className="hero-mobile-form-band">
-            {heroFormElement}
-
-            <div className="hero-trust-rows">
-              <div className="trust-row">
-                <span>{t.trustRating}</span>
-                <span>{t.trustFamilies}</span>
-                <span>{t.trustExp}</span>
-              </div>
-              <div className="trust-row">
-                <span>{t.trustPandits}</span>
-                <span>{t.trustSamagri}</span>
-              </div>
-            </div>
-          </div>
-        </>
-      ) : (
-        <>
-          {/* Background Canvas: Strictly bounds rotating mandala, rays & sparks */}
-          <div className="hero-bg-canvas">
-            {/* Bespoke Dual-Ring Sacred Mandala Yantra SVG with Subtle Surya Chakra */}
-            <svg className="mandala-bg" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g transform="translate(400,400)">
-                {/* 1. Outer Large Mandala Geometry */}
-                <circle r="380" stroke="#D97706" strokeWidth="1" fill="none" opacity="0.22" />
-                <circle r="330" stroke="#D97706" strokeWidth="0.5" strokeDasharray="6 4" fill="none" opacity="0.18" />
-                <circle r="270" stroke="#D97706" strokeWidth="1" fill="none" opacity="0.22" />
-                <circle r="210" stroke="#D97706" strokeWidth="0.5" fill="none" opacity="0.18" />
-
-                {/* 16 Sacred Lotus Petals */}
-                <g id="mandala-petals">
-                  {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180, 202.5, 225, 247.5, 270, 292.5, 315, 337.5].map((angle) => (
-                    <ellipse
-                      key={angle}
-                      cx="0"
-                      cy="-300"
-                      rx="18"
-                      ry="55"
-                      fill="#D97706"
-                      opacity="0.14"
-                      transform={`rotate(${angle})`}
-                    />
-                  ))}
-                </g>
-
-                {/* Ashtakon (Sacred Octagram Interlocking Squares) */}
-                <rect x="-180" y="-180" width="360" height="360" stroke="#D97706" strokeWidth="0.75" fill="none" opacity="0.22" />
-                <rect x="-180" y="-180" width="360" height="360" stroke="#D97706" strokeWidth="0.75" fill="none" opacity="0.22" transform="rotate(45)" />
-
-                {/* 2. Rotating Surya Chakra Around Om (Soft, Light & Subtle Watermark) */}
-                <g className="hero-rotating-surya-chakra">
-                  <animateTransform
-                    attributeName="transform"
-                    type="rotate"
-                    from="0"
-                    to="360"
-                    dur="50s"
-                    repeatCount="indefinite"
-                  />
-                  {/* 24 Radiating Sun Rays (Soft Warm Gold with Light Opacity) */}
-                  {[0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345].map((deg, i) => {
-                    const isMajor = i % 2 === 0;
-                    return isMajor ? (
-                      <path
-                        key={`hero-ray-${deg}`}
-                        d="M -5 -62 Q -1.5 -78 0 -92 Q 1.5 -78 5 -62 Z"
-                        fill="#D97706"
-                        opacity="0.18"
-                        transform={`rotate(${deg})`}
-                      />
-                    ) : (
-                      <path
-                        key={`hero-ray-${deg}`}
-                        d="M -3 -62 L 0 -80 L 3 -62 Z"
-                        fill="#D97706"
-                        opacity="0.12"
-                        transform={`rotate(${deg})`}
-                      />
-                    );
-                  })}
-
-                  {/* Connecting Outer Ring & 24 Golden Solar Beads (Very Light) */}
-                  <circle cx="0" cy="0" r="62" fill="none" stroke="#D97706" strokeWidth="1.2" strokeOpacity="0.22" />
-                  <circle cx="0" cy="0" r="64.5" fill="none" stroke="#D97706" strokeWidth="0.6" strokeDasharray="2 3" strokeOpacity="0.18" />
-                  {[0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345].map((deg) => (
-                    <circle
-                      key={`hero-bead-${deg}`}
-                      cx="0"
-                      cy="-62"
-                      r="1.8"
-                      fill="#D97706"
-                      opacity="0.18"
-                      transform={`rotate(${deg})`}
-                    />
-                  ))}
-                </g>
-
-                {/* 3. Static Central Divine Om Crest (Very Light Warm Golden Aura - No Dark Navy) */}
-                <g className="hero-static-om-crest">
-                  <circle r="48" fill="#FEF3C7" fillOpacity="0.22" stroke="#D97706" strokeWidth="1" strokeOpacity="0.24" />
-                  <circle r="42" fill="none" stroke="#D97706" strokeWidth="0.6" strokeDasharray="2 3" strokeOpacity="0.18" />
-                  <text
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    y="2"
-                    fontSize="38"
-                    fill="#92400E"
-                    fillOpacity="0.32"
-                    fontWeight="bold"
-                    fontFamily="'Cormorant Garamond', Georgia, serif"
-                    style={{ userSelect: 'none' }}
-                  >
-                    ॐ
-                  </text>
-                </g>
-              </g>
-            </svg>
-
-            {/* Rotating Conic Gold Rays */}
-            <div className="rays"></div>
-
-            {/* Floating Golden Sparks */}
-            <div className="particles">
-              {[...Array(30)].map((_, i) => (
-                <div
-                  key={i}
-                  className="particle"
-                  style={{
-                    left: `${(i * 3.33 + 1.5) % 100}%`,
-                    bottom: `${(i * 4) % 45}%`,
-                    '--dur': `${6 + (i % 6)}s`,
-                    '--delay': `${(i * 0.35) % 4.5}s`,
-                    '--drift': `${((i % 5) - 2) * 22}px`,
-                    width: `${2 + (i % 3)}px`,
-                    height: `${2 + (i % 3)}px`,
-                    opacity: 0.35 + (i % 4) * 0.18
-                  }}
-                />
-              ))}
-            </div>
-
-            {/* Floating Sacred Emblems */}
-            <div className="float-obj" style={{ top: '16%', left: '4%', fontSize: '46px', '--bob': '4.5s' }}>🪔</div>
-            <div className="float-obj" style={{ top: '68%', left: '3%', fontSize: '32px', '--bob': '5.5s', animationDelay: '1.2s' }}>🌸</div>
-            <div className="float-obj" style={{ top: '15%', right: '6%', fontSize: '40px', '--bob': '5s', animationDelay: '0.6s', opacity: 0.28 }}>🔔</div>
-            <div className="float-obj" style={{ top: '74%', right: '4%', fontSize: '36px', '--bob': '4.2s', animationDelay: '1.8s' }}>🪷</div>
-          </div>
-
-          {/* Centralized Responsive Container */}
-          <div className="hero-container">
-            {/* Left Column: Hero Content */}
-            <div className="hero-content">
-              <div className="hero-badge">
-                <div className="badge-dot"></div>
-                <span>{t.heroBadge}</span>
-              </div>
-
-              <h1 className="hero-h1">
-                {t.heroH1Prefix}
-                <span className="accent">{t.heroH1Accent}</span>
-                {t.heroH1Suffix}
-              </h1>
-
-              <p className="hero-sub">
-                {t.heroSub}
-              </p>
-
-              {/* 2 Neat Trust Rows */}
-              <div className="hero-trust-rows">
-                <div className="trust-row">
-                  <span>{t.trustRating}</span>
-                  <span>{t.trustFamilies}</span>
-                  <span>{t.trustExp}</span>
-                </div>
-                <div className="trust-row">
-                  <span>{t.trustPandits}</span>
-                  <span>{t.trustSamagri}</span>
-                </div>
-              </div>
-
-              {/* Hero Action CTA Buttons (matching reference screenshot) */}
-              {heroActionButtonsElement}
-            </div>
-
-            {/* Right Column: Clean & Stylish Luxury Glass Consultation Form */}
-            {heroFormElement}
-          </div>
-        </>
-      )}
 
     {/* Interactive WhatsApp Confirmation Prompt Modal */}
     {showWaPrompt && (
