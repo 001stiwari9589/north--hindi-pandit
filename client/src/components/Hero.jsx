@@ -669,13 +669,23 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
           </div>
 
           <h1 className="hero-h1">
-            {t.heroH1Prefix}
-            <span className="accent">{t.heroH1Accent}</span>
-            {t.heroH1Suffix}
+            {isMobileView && currentLang === 'en' ? (
+              <>
+                Book <span className="accent">Hindi &amp; Banarasi Pandit</span> in Hyderabad
+              </>
+            ) : (
+              <>
+                {t.heroH1Prefix}
+                <span className="accent">{t.heroH1Accent}</span>
+                {t.heroH1Suffix}
+              </>
+            )}
           </h1>
 
           <p className="hero-sub">
-            {t.heroSub}
+            {isMobileView && currentLang === 'en'
+              ? '20+ yrs experienced Vedic Pandits for all Pujas & Hawan with 100% pure Samagri.'
+              : t.heroSub}
           </p>
 
           {/* 2 Neat Trust Rows */}
