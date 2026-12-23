@@ -16,8 +16,30 @@ export default function Footer({ onOpenBooking, currentLang = 'en', siteSettings
       <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '40px', paddingBottom: '40px', borderBottom: '1px solid rgba(232, 195, 125, 0.18)' }}>
         {/* Brand Column */}
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-            <span style={{ fontSize: '28px', color: 'var(--gold-light)' }}>ॐ</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
+            <img
+              src="/logo.webp"
+              alt={SITE_CONFIG.businessName}
+              width="48"
+              height="48"
+              loading="lazy"
+              decoding="async"
+              style={{
+                width: '48px',
+                height: '48px',
+                borderRadius: '50%',
+                objectFit: 'cover',
+                border: '1.5px solid rgba(232, 195, 125, 0.5)',
+                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.35)',
+                flexShrink: 0
+              }}
+              onError={(e) => {
+                if (!e.currentTarget.dataset.fallback) {
+                  e.currentTarget.dataset.fallback = '1';
+                  e.currentTarget.src = '/logo.png';
+                }
+              }}
+            />
             <span style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', fontWeight: '700', color: 'white' }}>
               {SITE_CONFIG.businessName}
             </span>
