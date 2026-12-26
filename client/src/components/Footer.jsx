@@ -315,15 +315,15 @@ export default function Footer({ onOpenBooking, currentLang = 'en', siteSettings
       </div>
 
       {/* Bottom white box */}
-      <div className="px-4 md:px-[5%] pb-28" style={{ maxWidth: '1200px', margin: '0 auto' }}>
+      <div className="px-0 md:px-[5%] pb-[76px] md:pb-28" style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <div
-          className="bg-white px-6 py-2 md:py-0 md:h-[42px] flex flex-col md:flex-row items-center justify-between gap-1 text-center md:text-left"
+          className="bg-white px-3 md:px-6 py-2.5 md:py-0 md:h-[42px] flex flex-col md:flex-row items-center justify-between gap-1 text-center md:text-left"
           style={{ fontFamily: "'Poppins', sans-serif" }}
         >
-          <p className="text-sm font-semibold text-gray-900">
+          <p className="text-[12px] md:text-sm font-semibold text-gray-900 whitespace-nowrap">
             © 2026 North Hindi Pandit. All rights reserved.
           </p>
-          <p className="text-sm font-semibold text-gray-700">
+          <p className="text-[12px] md:text-sm font-semibold text-gray-700 whitespace-nowrap">
             Founder &amp; Developer:{' '}
             <a
               href="https://wa.me/919589018011?text=Hello%20Satyam%2C%20mujhe%20website%20ke%20baare%20mein%20baat%20karni%20hai"

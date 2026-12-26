@@ -5829,6 +5829,6 @@ footer p,
   }
   footer > div:first-child {
     gap: 20px !important;
-    padding: 28px 16px 20px !important;
+    padding: 24px 16px 14px !important;
   }
 }
