@@ -12,8 +12,8 @@ export default function Footer({ onOpenBooking, currentLang = 'en', siteSettings
   };
 
   return (
-    <footer style={{ background: 'linear-gradient(180deg, #250910 0%, #170408 100%)', color: '#FFF8EC', borderTop: '2px solid rgba(232, 195, 125, 0.35)', padding: '60px 5% 40px' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '40px', paddingBottom: '40px', borderBottom: '1px solid rgba(232, 195, 125, 0.18)' }}>
+    <footer style={{ background: 'linear-gradient(180deg, #250910 0%, #170408 100%)', color: '#FFF8EC', borderTop: '2px solid rgba(232, 195, 125, 0.35)', padding: 0 }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '40px', padding: '56px 5% 40px' }}>
         {/* Brand Column */}
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
@@ -314,29 +314,26 @@ export default function Footer({ onOpenBooking, currentLang = 'en', siteSettings
         </div>
       </div>
 
-      {/* Copyright Bar */}
-      <div style={{ maxWidth: '1200px', margin: '24px auto 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)' }}>
-        <div>
-          <div>© 2026 North Hindi Pandit. All Rights Reserved.</div>
-          <div style={{ marginTop: '5px' }}>
+      {/* Bottom white box */}
+      <div className="max-w-5xl mx-auto px-6 pb-28">
+        <div
+          className="bg-white px-6 py-2 md:py-0 md:h-[42px] flex flex-col md:flex-row items-center justify-between gap-1 text-center md:text-left"
+          style={{ fontFamily: "'Poppins', sans-serif" }}
+        >
+          <p className="text-sm font-semibold text-gray-900">
+            © 2026 North Hindi Pandit. All rights reserved.
+          </p>
+          <p className="text-sm font-semibold text-gray-700">
+            Founder &amp; Developer:{' '}
             <a
-              href="https://wa.me/919589018011?text=Hello%20Satyam%2C%20I%20saw%20your%20work%20on%20northhindpandit.in%20and%20want%20to%20discuss%20website%20development."
+              href="https://wa.me/919589018011?text=Hello%20Satyam%2C%20mujhe%20website%20ke%20baare%20mein%20baat%20karni%20hai"
               target="_blank"
               rel="noopener noreferrer"
-              className="footer-dev-link"
-              title="Click to chat with Founder & Developer Satyam Tiwari on WhatsApp"
+              className="font-bold text-[#4a0e17] no-underline hover:text-amber-700 transition-colors cursor-pointer"
             >
-              <span>Founder & Developer: </span>
-              <span className="footer-dev-name">Satyam Tiwari</span>
+              Satyam Tiwari
             </a>
-          </div>
-        </div>
-        <div style={{ display: 'flex', gap: '16px' }}>
-          <span>Vedic Tradition</span>
-          <span>•</span>
-          <span>100% Shastra Sammat</span>
-          <span>•</span>
-          <span>Pure Samagri</span>
+          </p>
         </div>
       </div>
     </footer>
