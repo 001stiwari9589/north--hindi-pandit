@@ -4912,6 +4912,29 @@ footer p,
 
 /* Explicit Laptop / Desktop Media Query to ensure maximum crispness */
 @media (min-width: 769px) {
+  #hero {
+    min-height: auto;
+    padding: 22px 5% 92px;
+  }
+  .hero-badge {
+    margin-bottom: 10px;
+  }
+  .hero-h1 {
+    font-size: clamp(26px, 3.3vw, 44px);
+    margin-bottom: 10px;
+  }
+  .hero-sub {
+    margin-bottom: 14px;
+  }
+  .hero-action-btns {
+    margin-top: 16px;
+  }
+  .form-card {
+    padding: 16px 18px 14px;
+  }
+  .form-header {
+    margin-bottom: 10px;
+  }
   p,
   .hero-sub,
   .section-sub,
