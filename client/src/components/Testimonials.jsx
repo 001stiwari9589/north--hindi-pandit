@@ -783,7 +783,7 @@ export default function Testimonials({ currentLang = 'en' }) {
                           loading="lazy"
                           onError={(e) => {
                             e.currentTarget.onerror = null;
-                            e.currentTarget.src = '/images/satyanarayan_puja.jpg';
+                            e.currentTarget.src = '/images/satyanarayan_puja.webp';
                           }}
                         />
                       </a>

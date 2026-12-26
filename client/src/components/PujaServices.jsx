@@ -44,7 +44,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
       duration: '3.5 - 4.5 Hrs',
       desc: 'Sacred house warming ceremony with Vastu Shanti, Navagraha Homa, and Hawan to sanctify your new home with divine energy, health, and prosperity.',
       icon: '🏠',
-      image: '/images/grihapravesh_puja.jpg',
+      image: '/images/grihapravesh_puja.webp',
       objectPosition: 'center 45%'
     },
     {
@@ -53,7 +53,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
       duration: '2.0 - 2.5 Hrs',
       desc: 'Lord Vishnu katha, panchamrit snan, and prasad vidhi for family wellbeing, mental peace, milestone celebrations, and fulfillment of heartfelt wishes.',
       icon: '✨',
-      image: '/images/satyanarayan_puja.jpg',
+      image: '/images/satyanarayan_puja.webp',
       objectPosition: 'center 45%'
     },
     {
@@ -62,7 +62,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
       duration: '2.5 - 3.0 Hrs',
       desc: 'Potent Vedic abhishek of Shivling with milk, honey, sugarcane juice, and sacred bel patra while chanting Namakam & Chamakam stotrams.',
       icon: '🔱',
-      image: '/images/rudrabhishek_puja.jpg',
+      image: '/images/rudrabhishek_puja.webp',
       objectPosition: 'center 60%'
     },
     {
@@ -71,7 +71,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
       duration: 'Full Ceremony',
       desc: 'Authentic North Indian vivah ceremony with saptapadi, kanyadaan, sindoor daan, and mangalashtak by respected senior wedding pandits.',
       icon: '💍',
-      image: '/images/marriage_sanskar.jpg',
+      image: '/images/marriage_sanskar.webp',
       objectPosition: 'center 50%'
     },
     {
@@ -80,7 +80,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
       duration: '1.5 - 2.0 Hrs',
       desc: 'Invoking Lord Ganesha to dissolve obstacles, bless new vehicles, academic endeavors, and bring auspicious beginnings to every venture.',
       icon: '🐘',
-      image: '/images/ganesh_hawan.jpg',
+      image: '/images/ganesh_hawan.webp',
       objectPosition: 'center 40%'
     },
     {
@@ -89,7 +89,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
       duration: '2.5 - 3.0 Hrs',
       desc: 'Vastu archana, Ganapati homa, and Lakshmi puja to purify commercial spaces, attract positive footfall, and ensure prosperous business growth.',
       icon: '🏢',
-      image: '/images/office_opening_puja.jpg',
+      image: '/images/office_opening_puja.webp',
       objectPosition: 'center 55%'
     },
     {
@@ -98,7 +98,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
       duration: '2.5 - 3.0 Hrs',
       desc: 'Calm malefic planetary afflictions (doshas) and invoke favorable celestial blessings through specialized herb ahutis and navagraha homa.',
       icon: '🪐',
-      image: '/images/navagraha_puja.jpg',
+      image: '/images/navagraha_puja.webp',
       objectPosition: 'center 50%'
     },
     {
@@ -107,7 +107,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
       duration: '2.0 - 2.5 Hrs',
       desc: 'Special Vedic archana with Shree Suktam path, lotus offerings, and Kuber mantra chanting for persistent financial abundance and business wealth.',
       icon: '🪙',
-      image: '/images/lakshmi_kuber_puja.jpg',
+      image: '/images/lakshmi_kuber_puja.webp',
       objectPosition: 'center 45%'
     },
     {
@@ -116,7 +116,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
       duration: '1.5 - 2.0 Hrs',
       desc: 'Auspicious newborn naming ceremony with astrological nakshatra calculation, ayushya hawan, and divine blessings for a vibrant future.',
       icon: '👶',
-      image: '/images/namkaran_sanskar.jpg',
+      image: '/images/namkaran_sanskar.webp',
       objectPosition: 'center 45%'
     },
     {
@@ -125,7 +125,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
       duration: '3.0 - 4.0 Hrs',
       desc: 'Potent Vedic chant and sacred hawan for rapid recovery from prolonged illness, negative energies, and long, healthy life protection.',
       icon: '🕉️',
-      image: '/images/mrityunjaya_hawan.jpg',
+      image: '/images/mrityunjaya_hawan.webp',
       objectPosition: 'center 50%'
     },
     {
@@ -134,7 +134,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
       duration: '4.0 - 5.0 Hrs',
       desc: 'Grand Shakti yagya for overcoming complex obstacles, legal matters, family harmony, and enveloping your family in divine protection.',
       icon: '🔥',
-      image: '/images/chandi_durga_puja.jpg',
+      image: '/images/chandi_durga_puja.webp',
       objectPosition: 'center 50%'
     },
     {
@@ -143,7 +143,7 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
       duration: 'Flexible',
       desc: 'Looking for a specific ritual? We conduct Mundan, Janeu, Shradh, Sundarkand Path, and all regional UP/Bihar/Rajasthan family anushthans.',
       icon: '🪔',
-      image: '/images/sundarkand_hanuman.jpg',
+      image: '/images/sundarkand_hanuman.webp',
       objectPosition: 'center 45%'
     }
   ];
@@ -304,6 +304,8 @@ export default function PujaServices({ onSelectPuja, currentLang = 'en', dynamic
                 <img
                   src={item.image}
                   alt={item.title}
+                  width="640"
+                  height="480"
                   loading="lazy"
                   decoding="async"
                   style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}

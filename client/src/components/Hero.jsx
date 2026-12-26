@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import confetti from 'canvas-confetti';
 import { Phone, AlertCircle, Check, ChevronDown, X, Calendar } from 'lucide-react';
 import { trackFormLead, trackConversionAction } from '../utils/analytics';
 import { translations } from '../translations';
@@ -484,6 +483,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
         cityArea: chosenLocation
       });
       try {
+        const { default: confetti } = await import('canvas-confetti');
         confetti({
           particleCount: 100,
           spread: 80,
@@ -854,8 +854,9 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
 
               {/* Field 1: YOUR NAME */}
               <div className={`form-group ${errors.name && touched.name ? 'has-error' : ''}`}>
-                <label>{t.labelName}</label>
+                <label htmlFor="hero-devotee-name">{t.labelName}</label>
                 <input
+                  id="hero-devotee-name"
                   type="text"
                   placeholder={t.placeholderName || "Enter your full name"}
                   value={formData.name}
@@ -875,8 +876,9 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
 
               {/* Field 2: PHONE NUMBER */}
               <div className={`form-group ${errors.phone && touched.phone ? 'has-error' : ''}`}>
-                <label>{t.labelPhone}</label>
+                <label htmlFor="hero-devotee-phone">{t.labelPhone}</label>
                 <input
+                  id="hero-devotee-phone"
                   type="tel"
                   placeholder="Enter your number"
                   value={formData.phone}
@@ -896,8 +898,9 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
               {/* Field 3: YOUR LOCATION / CITY (Desktop / Laptop only) */}
               {!isMobileView && (
                 <div className={`form-group ${errors.location && touched.location ? 'has-error' : ''}`}>
-                  <label>{t.labelLocation}</label>
+                  <label htmlFor="hero-devotee-location">{t.labelLocation}</label>
                   <input
+                    id="hero-devotee-location"
                     type="text"
                     placeholder={t.placeholderLocation || "Enter your location"}
                     value={formData.location}
@@ -969,6 +972,7 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
                         className={`custom-select-trigger ${dropdownOpen ? 'is-open' : ''}`}
                         onClick={toggleDropdown}
                         role="button"
+                        aria-label={t.labelPuja || 'Select Puja / Ceremony'}
                         aria-expanded={dropdownOpen}
                         tabIndex={0}
                         onKeyDown={(e) => {

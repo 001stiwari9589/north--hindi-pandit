@@ -15,11 +15,11 @@ import {
 import { translations } from '../translations';
 
 const HERO_SLIDES = [
-  { url: '/vedic_pandit_hawan.jpg', title: 'Sacred Hawan & Vedic Acharyas' },
-  { url: '/images/grihapravesh_puja.jpg', title: 'Grihapravesh Vastu Puja' },
-  { url: '/images/rudrabhishek_puja.jpg', title: 'Rudrabhishek & Shiv Puja' },
-  { url: '/images/satyanarayan_puja.jpg', title: 'Satyanarayan Katha' },
-  { url: '/images/ganesh_hawan.jpg', title: 'Ganesh Pujan & Hawan' }
+  { url: '/vedic_pandit_hawan.webp', title: 'Sacred Hawan & Vedic Acharyas' },
+  { url: '/images/grihapravesh_puja.webp', title: 'Grihapravesh Vastu Puja' },
+  { url: '/images/rudrabhishek_puja.webp', title: 'Rudrabhishek & Shiv Puja' },
+  { url: '/images/satyanarayan_puja.webp', title: 'Satyanarayan Katha' },
+  { url: '/images/ganesh_hawan.webp', title: 'Ganesh Pujan & Hawan' }
 ];
 
 export default function ContactPage({ onGoHome, onBookNow, currentLang = 'en' }) {

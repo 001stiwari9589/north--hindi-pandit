@@ -15,11 +15,11 @@ import {
 import { translations } from '../translations';
 
 const HERO_SLIDES = [
-  { url: '/vedic_pandit_hawan.jpg', title: 'Sacred Hawan & Vedic Acharyas' },
-  { url: '/images/grihapravesh_puja.jpg', title: 'Grihapravesh Vastu Puja' },
-  { url: '/images/rudrabhishek_puja.jpg', title: 'Maha Rudrabhishek' },
-  { url: '/images/satyanarayan_puja.jpg', title: 'Satyanarayan Katha' },
-  { url: '/images/ganesh_hawan.jpg', title: 'Ganesh Pujan & Hawan' }
+  { url: '/vedic_pandit_hawan.webp', title: 'Sacred Hawan & Vedic Acharyas' },
+  { url: '/images/grihapravesh_puja.webp', title: 'Grihapravesh Vastu Puja' },
+  { url: '/images/rudrabhishek_puja.webp', title: 'Maha Rudrabhishek' },
+  { url: '/images/satyanarayan_puja.webp', title: 'Satyanarayan Katha' },
+  { url: '/images/ganesh_hawan.webp', title: 'Ganesh Pujan & Hawan' }
 ];
 
 export default function AboutPage({ onGoHome, onBookNow, currentLang = 'en' }) {
@@ -387,7 +387,7 @@ export default function AboutPage({ onGoHome, onBookNow, currentLang = 'en' }) {
               border: '2px solid rgba(212, 166, 64, 0.45)'
             }}>
               <img
-                src="/vedic_pandit_hawan.jpg"
+                src="/vedic_pandit_hawan.webp"
                 alt="North Hindi Pandit Sacred Rituals"
                 className="about-mission-img"
                 style={{
@@ -579,7 +579,7 @@ export default function AboutPage({ onGoHome, onBookNow, currentLang = 'en' }) {
           }}>
             <div style={{ height: '170px', overflow: 'hidden', position: 'relative' }}>
               <img
-                src="/images/rudrabhishek_puja.jpg"
+                src="/images/rudrabhishek_puja.webp"
                 alt="Rudrabhishek & Shiva Aradhana"
                 style={{
                   width: '100%',
@@ -627,7 +627,7 @@ export default function AboutPage({ onGoHome, onBookNow, currentLang = 'en' }) {
           }}>
             <div style={{ height: '170px', overflow: 'hidden', position: 'relative' }}>
               <img
-                src="/images/satyanarayan_puja.jpg"
+                src="/images/satyanarayan_puja.webp"
                 alt="Satyanarayan Katha & Puja"
                 style={{
                   width: '100%',

@@ -10,8 +10,10 @@ export default function AboutSection({ onBookClick }) {
           <div className="lg:col-span-6 relative">
             <div className="rounded-2xl overflow-hidden shadow-xl border-4 border-white">
               <img
-                src="/vedic_pandit_hawan.jpg"
+                src="/vedic_pandit_hawan.webp"
                 alt="Book North Indian Pandit In Hyderabad"
+                width="1200"
+                height="669"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-[380px] sm:h-[450px] object-cover hover:scale-105 transition-transform duration-700"

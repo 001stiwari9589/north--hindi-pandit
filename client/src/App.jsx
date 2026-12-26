@@ -1,8 +1,9 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import PujaServices from './components/PujaServices';
 import { trackConversionAction, trackPageView } from './utils/analytics';
+
+const PujaServices = lazy(() => import('./components/PujaServices'));
 
 const ContactPage = lazy(() => import('./components/ContactPage'));
 const AboutPage = lazy(() => import('./components/AboutPage'));
@@ -470,8 +471,10 @@ export default function App() {
               siteSettings={siteSettings}
             />
 
-            {/* 3. Popular Puja Services Showcase - Eagerly rendered */}
-            <PujaServices onSelectPuja={handleSelectPuja} currentLang={lang} dynamicServices={dynamicServices} />
+            {/* 3. Popular Puja Services Showcase - Lazy loaded below the fold */}
+            <Suspense fallback={<div style={{ minHeight: '420px' }} />}>
+              <PujaServices onSelectPuja={handleSelectPuja} currentLang={lang} dynamicServices={dynamicServices} />
+            </Suspense>
 
             {/* Below-the-fold lazy sections */}
             <Suspense fallback={<div style={{ minHeight: '400px' }} />}>

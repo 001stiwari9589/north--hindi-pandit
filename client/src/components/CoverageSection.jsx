@@ -378,7 +378,7 @@ export default function CoverageSection({ currentLang = 'en' }) {
               fontSize="10"
               fill="#997312"
               letterSpacing="2.5"
-              textTransform="uppercase"
+              style={{ textTransform: 'uppercase' }}
               fontWeight="700"
               opacity="0.9"
             >
