@@ -229,7 +229,7 @@ export default function ContactPage({ onGoHome, onBookNow, currentLang = 'en' })
       </section>
 
       {/* SECTION 2: EXACTLY 3 MANAGED CONTACT CARDS (WIDTH CONTROLLED, NO FILLER PARAGRAPHS) */}
-      <section style={{ maxWidth: '680px', margin: '0 auto', padding: '36px 16px 50px', width: '100%', boxSizing: 'border-box' }}>
+      <section style={{ maxWidth: '680px', margin: '0 auto', padding: '36px 16px 92px', width: '100%', boxSizing: 'border-box' }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <h2 style={{
             fontFamily: "'Playfair Display', Georgia, serif",
@@ -461,41 +461,6 @@ export default function ContactPage({ onGoHome, onBookNow, currentLang = 'en' })
           </div>
         </div>
 
-        {/* BOTTOM: Quick Home Page Lead Form Link */}
-        <div style={{ textAlign: 'center', marginTop: '28px' }}>
-          <button
-            onClick={() => {
-              if (onBookNow) onBookNow();
-              else handleReturnHome();
-            }}
-            style={{
-              padding: '10px 24px',
-              borderRadius: '100px',
-              background: 'linear-gradient(135deg, #250910 0%, #221C1B 100%)',
-              color: '#FFF8E7',
-              border: '1.5px solid #C59A4E',
-              fontWeight: '700',
-              fontSize: '13px',
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '7px',
-              boxShadow: '0 4px 14px rgba(7, 21, 43, 0.2)',
-              transition: 'all 0.2s ease'
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#C59A4E';
-              e.currentTarget.style.color = '#250910';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'linear-gradient(135deg, #250910 0%, #221C1B 100%)';
-              e.currentTarget.style.color = '#FFF8E7';
-            }}
-          >
-            <span>{currentLang === 'hi' ? 'होम पेज पूजा बुकिंग फॉर्म पर जाएं' : 'Go to Home Page Booking Form'}</span>
-            <ArrowRight style={{ width: '14px', height: '14px' }} />
-          </button>
-        </div>
       </section>
     </div>
   );
