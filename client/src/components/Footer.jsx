@@ -315,7 +315,7 @@ export default function Footer({ onOpenBooking, currentLang = 'en', siteSettings
       </div>
 
       {/* Bottom white box */}
-      <div className="max-w-5xl mx-auto px-6 pb-28">
+      <div className="px-4 md:px-[5%] pb-28" style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <div
           className="bg-white px-6 py-2 md:py-0 md:h-[42px] flex flex-col md:flex-row items-center justify-between gap-1 text-center md:text-left"
           style={{ fontFamily: "'Poppins', sans-serif" }}
