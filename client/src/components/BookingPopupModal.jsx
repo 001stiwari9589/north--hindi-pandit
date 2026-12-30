@@ -195,7 +195,7 @@ export default function BookingPopupModal({
       if (onBookingSuccess && data?.booking) {
         onBookingSuccess(data.booking);
       }
-      trackFormLead({ pujaType: chosenPuja, cityArea: chosenLocation, bookingId: ref });
+      trackFormLead({ formSource: 'popup_modal', pujaType: chosenPuja, cityArea: chosenLocation, bookingId: ref, phoneNumber: formData.phone.trim() });
     } catch {
       setBookingRef('NHP-' + Math.floor(100000 + Math.random() * 900000));
     } finally {

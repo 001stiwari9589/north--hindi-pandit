@@ -480,7 +480,8 @@ export default function Hero({ onBookingSuccess, currentLang = 'en', selectedPuj
         formSource: 'hero_form',
         pujaType: chosenPuja,
         pujaDate: new Date().toISOString().split('T')[0],
-        cityArea: chosenLocation
+        cityArea: chosenLocation,
+        phoneNumber: formData.phone.trim()
       });
       try {
         const { default: confetti } = await import('canvas-confetti');

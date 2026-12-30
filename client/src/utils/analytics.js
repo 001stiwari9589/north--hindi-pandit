@@ -9,7 +9,7 @@ export function pushDataLayer(payload) {
   window.dataLayer.push(payload);
 }
 
-export function trackFormLead({ formSource = 'hero_form', pujaType = '', pujaDate = '', cityArea = '' } = {}) {
+export function trackFormLead({ formSource = 'hero_form', pujaType = '', pujaDate = '', cityArea = '', phoneNumber = '' } = {}) {
   const pagePath = typeof window !== 'undefined' ? window.location.pathname : '/';
   const cleanPuja = pujaType || 'General Consultation';
   const eventData = {
@@ -26,6 +26,12 @@ export function trackFormLead({ formSource = 'hero_form', pujaType = '', pujaDat
   pushDataLayer({ ...eventData, event: 'generate_lead' });
 
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    const digits = String(phoneNumber || '').replace(/\D/g, '').slice(-10);
+    if (digits.length === 10) {
+      window.gtag('set', 'user_data', {
+        phone_number: `+91${digits}`
+      });
+    }
     window.gtag('event', 'conversion', {
       send_to: 'AW-18449141883/sxxCCN_o2tgdEPugnt1E',
       value: 1.0,
