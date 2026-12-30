@@ -26,6 +26,11 @@ export function trackFormLead({ formSource = 'hero_form', pujaType = '', pujaDat
   pushDataLayer({ ...eventData, event: 'generate_lead' });
 
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', 'conversion', {
+      send_to: 'AW-18449141883/sxxCCN_o2tgdEPugnt1E',
+      value: 1.0,
+      currency: 'INR'
+    });
     window.gtag('event', 'lead_form_submit', {
       event_category: 'Conversion',
       event_label: `${formSource} - ${cleanPuja}`,
